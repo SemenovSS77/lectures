@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Чек-лист на 14 дней — Подготовка к экзамену по БД</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exam-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8; --accent-soft:#eff6ff;
+  --line:#e5e7eb; --paper:#eef2f7; --card:#ffffff;
+  --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+  --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+  --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+  --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+  --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+  --note-bg:#fffbeb; --note-border:#fde68a;
+  --btn-ink:#ffffff; --accent-strong:#1e40af;
+  --mark-bg:#fde68a; --mark-ink:#1f2937;
+}
+
+html[data-theme="dark"]{
+  --ink:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554;
+  --line:#334155; --paper:#0b1120; --card:#111827;
+  --min:#34d399; --min-bg:#0f2e24; --plus:#60a5fa; --plus-bg:#10233f;
+  --lead:#cbd5e1; --bar-bg:#1e293b; --badge-bg:#1e293b; --badge-ink:#94a3b8;
+  --source-bg:#0f172a; --source-border:#475569; --source-ink:#94a3b8;
+  --add-bg:#2a1a0f; --add-border:#f97316; --add-ink:#fdba74;
+  --code-bg:#0f172a; --pre-bg:#0b1220; --th-bg:#0f172a;
+  --note-bg:#2a2410; --note-border:#a16207;
+  --btn-ink:#0b1120; --accent-strong:#3b82f6;
+  --mark-bg:#854d0e; --mark-ink:#fff7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:130px}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+  max-width:900px; margin:0 auto; padding:14px 24px 0;
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  font-size:14px; color:var(--muted);
+}
+.topbar a{font-weight:600}
+.page{
+  max-width:900px; margin:18px auto 40px; background:var(--card);
+  padding:44px 52px 56px; border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.06);
+}
+h1{font-size:2rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+h2{
+  font-size:1.32rem; line-height:1.3; margin:2.4rem 0 .8rem;
+  padding-top:1.2rem; border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.1rem; margin:1.6rem 0 .5rem}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0; padding-left:1.5rem}
+li{margin:.28rem 0}
+strong{font-weight:650}
+code{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:5px;
+  padding:.08em .35em; font-size:.9em;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+pre{
+  background:var(--pre-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow:auto; line-height:1.5; margin:1rem 0;
+}
+pre code{background:none; border:0; padding:0; font-size:.88em; white-space:pre}
+blockquote{
+  margin:1rem 0; padding:.4rem 0 .4rem 1rem; border-left:3px solid var(--line);
+  color:var(--muted);
+}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
+th{background:var(--th-bg); font-weight:650}
+.callout{
+  border-left:4px solid; border-radius:10px; padding:14px 18px; margin:1.1rem 0;
+  break-inside:avoid;
+}
+.callout p{margin:.3rem 0}
+.callout-title{
+  font-size:.74rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout.min{background:var(--min-bg); border-color:var(--min)}
+.callout.min .callout-title{color:var(--min)}
+.callout.plus{background:var(--plus-bg); border-color:var(--plus)}
+.callout.plus .callout-title{color:var(--plus)}
+.callout.source{background:var(--source-bg); border-color:var(--source-border)}
+.callout.source .callout-title{color:var(--source-ink)}
+.callout.add{background:var(--add-bg); border-color:var(--add-border)}
+.callout.add .callout-title{color:var(--add-ink)}
+.footer{
+  max-width:900px; margin:0 auto 32px; padding:0 24px;
+  font-size:13px; color:var(--muted); text-align:center;
+}
+.theme-toggle{
+  position:fixed; right:20px; bottom:20px; z-index:50;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:.82rem; font-weight:650; cursor:pointer;
+  box-shadow:0 6px 20px rgba(15,23,42,.12);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle .theme-icon{font-size:1rem; line-height:1}
+.theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* index */
+.hero{padding-bottom:8px}
+.eyebrow{
+  font-size:.76rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+.lead{font-size:1.06rem; color:var(--lead); max-width:640px}
+.progress{
+  display:flex; align-items:center; gap:14px; margin:1.6rem 0 .4rem;
+  font-size:.9rem; color:var(--muted);
+}
+.bar{flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:linear-gradient(90deg,#1d4ed8,#3b82f6); border-radius:99px}
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:1.2rem 0 2rem}
+.card{
+  border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  background:var(--card); transition:border-color .15s, box-shadow .15s;
+}
+.card.ready:hover{border-color:var(--accent); box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.card h3{margin:0 0 4px; font-size:1.02rem}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+.badge{
+  display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px; margin-bottom:10px;
+}
+.badge.ready{background:var(--min-bg); color:var(--min)}
+.badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
+.card.soon{opacity:.72}
+.plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
+.note{
+  background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
+  padding:14px 18px; font-size:.92rem; margin:1.2rem 0;
+}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0}
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:9px; font-weight:650;
+  font-size:.92rem; border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-ink)}
+.btn.primary:hover{background:var(--accent-strong); text-decoration:none}
+
+/* site search */
+.search{position:relative; max-width:640px; margin:1.4rem 0 .2rem}
+.search-box{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card);
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{flex:none; color:var(--muted)}
+.search-box:focus-within .search-icon{color:var(--accent)}
+.search-input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; padding:2px 0;
+}
+.search-input::placeholder{color:var(--muted); opacity:.85}
+.search-kbd{
+  flex:none; font:inherit; font-size:.72rem; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+  padding:1px 7px; background:var(--th-bg);
+}
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:80;
+  margin:0; padding:6px; list-style:none; max-height:min(70vh, 460px); overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.search-results[hidden]{display:none}
+.search-results li{margin:0}
+.search-results a{display:block; padding:9px 12px; border-radius:8px; color:var(--ink)}
+.search-results li.active a,.search-results a:hover{background:var(--accent-soft); text-decoration:none}
+.search-results mark{background:var(--mark-bg); color:var(--mark-ink); border-radius:3px; padding:0 1px}
+.sr-title{display:block; font-weight:650; font-size:.95rem; line-height:1.35}
+.sr-meta{display:block; font-size:.78rem; color:var(--muted); margin-top:2px}
+.sr-snippet{display:block; font-size:.82rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.search-empty{padding:10px 12px; font-size:.9rem; color:var(--muted)}
+
+/* chapter audio player */
+.chapter-audio{
+  position:sticky; top:0; z-index:60; max-width:900px; margin:18px auto 0;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px 14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.12);
+}
+.ca-top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.ca-badge{
+  display:inline-block; font-size:.7rem; font-weight:750; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px;
+  background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+}
+.ca-now{
+  flex:1; min-width:120px; font-weight:650; font-size:.94rem;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ca-open{font-size:.8rem; white-space:nowrap}
+.ca-controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ca-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:8px; padding:7px 11px; font:inherit; font-weight:650; cursor:pointer;
+}
+.ca-btn:hover{border-color:var(--accent)}
+.ca-btn.play{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); min-width:42px}
+.ca-track{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.84rem;
+  max-width:340px;
+}
+#ca-seek{flex:1; min-width:120px; accent-color:var(--accent)}
+.ca-time{
+  font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ca-speed{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.8rem;
+}
+
+@media (max-width:700px){
+  .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 16px 0}
+  .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
+  html{scroll-padding-top:190px}
+  .chapter-audio{margin:10px 10px 0; padding:10px 12px 12px; border-radius:10px}
+  .ca-now{min-width:100%; order:3; white-space:normal}
+  .ca-track{max-width:none; width:100%; order:2}
+  #ca-seek{min-width:80px}
+  .search-kbd{display:none}
+}
+
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  html[data-theme="dark"]{
+    --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8;
+    --line:#e5e7eb; --paper:#ffffff; --card:#ffffff;
+    --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+    --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+    --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+    --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+    --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+    --note-bg:#fffbeb; --note-border:#fde68a;
+    --btn-ink:#ffffff; --accent-strong:#1e40af;
+    --mark-bg:#fde68a; --mark-ink:#1f2937;
+  }
+  body{background:#fff; font-size:11pt; line-height:1.5; color:#1f2937}
+  .page{max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; background:#fff}
+  .topbar,.footer,.no-print,.theme-toggle,.chapter-audio,.search{display:none!important}
+  h1{font-size:20pt}
+  h2{font-size:14pt; break-after:avoid}
+  h3{break-after:avoid}
+  p,li{orphans:3; widows:3}
+  .callout,table,pre,blockquote{break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+  .print-section{break-before:page}
+  .print-section:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">← Все материалы</a><span>План на 14 дней</span></nav>
+
+<main class="page">
+<h1>Чек-лист на 14 дней</h1>
+<blockquote><p>Рассчитан на 60–90 минут в день. Шесть учебных дней в неделю плюс буфер. Если пропустил день — не догоняй в тот же день, используй Д7 или Д14.</p></blockquote>
+<h2 id="ezhednevnyy-ritual-60-90-minut">Ежедневный ритуал (60–90 минут)</h2>
+<div class="table-wrap"><table><thead><tr><th>Этап</th><th>Время</th><th>Что делать</th></tr></thead><tbody><tr><td>Чтение</td><td>15 мин</td><td>Прочитать материал по вопросам дня</td></tr><tr><td>Вспоминание</td><td>15 мин</td><td>Закрыть материал и ответить вслух по 5 пунктам</td></tr><tr><td>Практика</td><td>30 мин</td><td>Задача, SQL, схема или карточки</td></tr><tr><td>Самопроверка</td><td>10 мин</td><td>Ответить на 2–3 контрольных вопроса</td></tr><tr><td>Отметка</td><td>1 мин</td><td>Поставить галочку и записать, что забыл</td></tr></tbody></table></div>
+<p><strong>Правило:</strong> перечитывание не считается. Считается только попытка вспомнить без подсказки.</p>
+<h2 id="nedelya-1-baza-i-praktika">Неделя 1. База и практика</h2>
+<h3>Д1. Основы БД и ИС</h3>
+<ul><li>☐ Прочитать вопросы 1–4.</li><li>☐ Выучить разницу: данные — информация — знания; БД — СУБД — ИС.</li><li>☐ Нарисовать схему «пользователь → приложение → СУБД → БД».</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Чем БД отличается от ИС?</li><li>Из чего состоит банк данных?</li><li>Назови три уровня архитектуры ИС.</li><li>Перечисли функции СУБД.</li></ol>
+<h3>Д2. Банк данных, архитектура, СУБД</h3>
+<ul><li>☐ Прочитать вопросы 5–8.</li><li>☐ Сравнить файл-сервер, двух- и трёхзвенную архитектуру.</li><li>☐ Выписать 5 функций СУБД и примеры СУБД.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Что такое банк данных и чем он шире БД?</li><li>Зачем нужен сервер приложений?</li><li>Чем настольная СУБД отличается от серверной?</li><li>Что такое ACID?</li></ol>
+<h3>Д3. Модели данных</h3>
+<ul><li>☐ Прочитать вопросы 9–12.</li><li>☐ Заполнить таблицу: модель — структура — плюсы — минусы — пример.</li><li>☐ Нарисовать дерево и граф.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Чем иерархическая модель отличается от сетевой?</li><li>Почему в реляционной модели M:N требует промежуточной таблицы?</li><li>Что такое постреляционная модель?</li><li>Для чего нужен многомерный куб?</li></ol>
+<h3>Д4. Модели данных и типы</h3>
+<ul><li>☐ Прочитать вопросы 13, 25.</li><li>☐ Сравнить объектную модель с реляционной.</li><li>☐ Выписать типы данных и примеры использования.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Что такое класс, объект, метод?</li><li>Чем ORM отличается от объектной СУБД?</li><li>Когда использовать DECIMAL, а когда FLOAT?</li><li>Чем CHAR отличается от VARCHAR?</li></ol>
+<h3>Д5. Нормализация и задача 2</h3>
+<ul><li>☐ Прочитать вопрос 14 и разбор задачи 2.</li><li>☐ Разобрать накладную: ключ, функциональные зависимости, 1НФ–3НФ.</li><li>☐ Записать итоговые таблицы.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Что такое функциональная зависимость?</li><li>Чем 2НФ отличается от 3НФ?</li><li>Почему стоимость — вычисляемый атрибут?</li><li>Что делать, если цена зависит от поставщика?</li></ol>
+<h3>Д6. Ключи, индексы, связи, целостность</h3>
+<ul><li>☐ Прочитать вопросы 15–18.</li><li>☐ Нарисовать схему связей 1:1, 1:M, M:N.</li><li>☐ Выписать действия ON DELETE.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Чем кандидатный ключ отличается от первичного?</li><li>Когда индекс вредит?</li><li>Как реализовать M:N?</li><li>Что такое ссылочная целостность?</li></ol>
+<h3>Д7. Буфер</h3>
+<ul><li>☐ Догнать пропущенное или отдохнуть.</li><li>☐ Повторить карточки за неделю.</li><li>☐ Если всё сделано — закрыть ноутбук и не мучиться чувством вины.</li></ul>
+<h2 id="nedelya-2-zadachi-i-povtorenie">Неделя 2. Задачи и повторение</h2>
+<h3>Д8. SQL</h3>
+<ul><li>☐ Прочитать вопросы 19, 20.</li><li>☐ Написать 10 запросов: SELECT, WHERE, JOIN, GROUP BY, ORDER BY.</li><li>☐ Разобрать порядок выполнения SELECT.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Чем DDL отличается от DML?</li><li>Что делает GROUP BY?</li><li>Чем WHERE отличается от HAVING?</li><li>Чем DELETE отличается от TRUNCATE и DROP?</li></ol>
+<h3>Д9. Проектирование и задача 1</h3>
+<ul><li>☐ Прочитать вопросы 21–22.</li><li>☐ Разобрать ER-модель фитнес-клуба.</li><li>☐ Нарисовать сущности и связи, подписать кардинальность.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Чем концептуальная модель отличается от логической?</li><li>Как сущность превращается в таблицу?</li><li>Как реализуется M:N?</li><li>Где хранить историю цен?</li></ol>
+<h3>Д10. ER на других доменах</h3>
+<ul><li>☐ Придумать 2 предметные области: библиотека и больница.</li><li>☐ Для каждой выделить 5–7 сущностей и связи.</li><li>☐ Проверить, есть ли сущности-события: выдача, приём, оплата.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Какие сущности-события есть в библиотеке?</li><li>Как связаны врач, пациент и приём?</li><li>Где в больнице может возникнуть M:N?</li><li>Какие атрибуты нужны для истории?</li></ol>
+<h3>Д11. Базы знаний и ИИ</h3>
+<ul><li>☐ Прочитать вопросы 26–29.</li><li>☐ Заполнить таблицу моделей знаний.</li><li>☐ Разобрать пример прямого и обратного вывода.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Чем база знаний отличается от базы данных?</li><li>Назови 5 направлений ИИ.</li><li>Чем продукционная модель отличается от семантической сети?</li><li>Чем прямой вывод отличается от обратного?</li></ol>
+<h3>Д12. Прогон задач</h3>
+<ul><li>☐ Решить задачу 1 на время: 25 минут.</li><li>☐ Решить задачу 2 на время: 20 минут.</li><li>☐ Сверить с разборами и записать ошибки.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Успел ли нарисовать ER-схему за 25 минут?</li><li>Нашёл ли составной ключ в накладной?</li><li>Объяснил ли, почему таблицы в 3НФ?</li><li>Назвал ли действия ON DELETE?</li></ol>
+<h3>Д13. Мок-экзамен</h3>
+<ul><li>☐ Взять два случайных вопроса и одну задачу.</li><li>☐ Ответить письменно за 40 минут без подсказок.</li><li>☐ Проверить по материалам, выписать пробелы.</li></ul>
+<p><strong>Самопроверка:</strong></p>
+<ol><li>Получился ли ответ по структуре?</li><li>Хватило ли 7–10 минут на вопрос?</li><li>Не забыл ли пример?</li><li>Что было самым слабым?</li></ol>
+<h3>Д14. Повторение и отдых</h3>
+<ul><li>☐ Прочитать только таблицы «Быстрое повторение».</li><li>☐ Проговорить вслух 5 самых сложных вопросов.</li><li>☐ Собрать вещи, лечь спать вовремя.</li></ul>
+<p><strong>Ничего нового не учить.</strong> Новый материал в последний день только повышает тревогу.</p>
+<h2 id="avariynyy-plan">Аварийный план</h2>
+<p>Если первая неделя провалена:</p>
+<div class="table-wrap"><table><thead><tr><th>День</th><th>Что делать</th></tr></thead><tbody><tr><td>1</td><td>Задача 2: разобрать и решить накладную</td></tr><tr><td>2</td><td>Задача 1: разобрать ER фитнес-клуба и нарисовать свою</td></tr><tr><td>3</td><td>Вопросы 1–6: читать только «минимум на тройку»</td></tr><tr><td>4</td><td>Вопросы 7–13: таблица моделей</td></tr><tr><td>5</td><td>Вопросы 14–18 и SQL: ключи, нормализация, 10 запросов</td></tr><tr><td>6</td><td>Вопросы 26–29: базы знаний и вывод</td></tr><tr><td>7</td><td>Прогон двух задач и пяти случайных вопросов</td></tr></tbody></table></div>
+<p>На тройку этого хватит. На четвёрку нужны решённые задачи и уверенные ответы по 3НФ и ER.</p>
+<h2 id="taktika-na-ekzamene">Тактика на экзамене</h2>
+<ol><li>Прочитал билет — 2 минуты на план.</li><li>Если задача типовая — сначала задача, потом вопрос.</li><li>Ответ по пунктам: определение, состав, как работает, пример, вывод.</li><li>В задаче проговаривай шаги: ключ, зависимости, разбиение, проверка.</li><li>Не молчи. Даже частичный структурированный ответ лучше молчания.</li></ol>
+<h2 id="karta-materialov">Карта материалов</h2>
+<div class="table-wrap"><table><thead><tr><th>Файл</th><th>Что внутри</th></tr></thead><tbody><tr><td><code>00_shablon_otveta</code></td><td>каркас ответа и тактика</td></tr><tr><td><code>01_osnovy_bd</code></td><td>вопросы 1–6</td></tr><tr><td><code>02_modeli_dannyh</code></td><td>вопросы 7–13</td></tr><tr><td><code>03_relyacionnaya_teoriya</code></td><td>вопросы 14–18</td></tr><tr><td><code>04_sql</code></td><td>вопросы 19, 20, 25</td></tr><tr><td><code>05_proektirovanie</code></td><td>вопросы 21–22</td></tr><tr><td><code>06_bazy_znaniy</code></td><td>вопросы 26–29</td></tr><tr><td><code>razbor_zadachi_1_er</code></td><td>задача 1</td></tr><tr><td><code>razbor_zadachi_2_3nf</code></td><td>задача 2</td></tr><tr><td><code>index.html</code></td><td>навигация и прогресс</td></tr><tr><td><code>all.html</code></td><td>печать всех материалов</td></tr></tbody></table></div>
+</main>
+<footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
+<button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">
+  <span class="theme-icon" aria-hidden="true">☾</span>
+  <span class="theme-label">Тёмная тема</span>
+</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  var key = 'exam-theme';
+  function isDark() { return root.dataset.theme === 'dark'; }
+  function render() {
+    var dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function save(t) {
+    try { localStorage.setItem(key, t); } catch (e) {}
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    save(next);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

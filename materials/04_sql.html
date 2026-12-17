@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SQL — Подготовка к экзамену по БД</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exam-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8; --accent-soft:#eff6ff;
+  --line:#e5e7eb; --paper:#eef2f7; --card:#ffffff;
+  --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+  --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+  --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+  --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+  --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+  --note-bg:#fffbeb; --note-border:#fde68a;
+  --btn-ink:#ffffff; --accent-strong:#1e40af;
+  --mark-bg:#fde68a; --mark-ink:#1f2937;
+}
+
+html[data-theme="dark"]{
+  --ink:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554;
+  --line:#334155; --paper:#0b1120; --card:#111827;
+  --min:#34d399; --min-bg:#0f2e24; --plus:#60a5fa; --plus-bg:#10233f;
+  --lead:#cbd5e1; --bar-bg:#1e293b; --badge-bg:#1e293b; --badge-ink:#94a3b8;
+  --source-bg:#0f172a; --source-border:#475569; --source-ink:#94a3b8;
+  --add-bg:#2a1a0f; --add-border:#f97316; --add-ink:#fdba74;
+  --code-bg:#0f172a; --pre-bg:#0b1220; --th-bg:#0f172a;
+  --note-bg:#2a2410; --note-border:#a16207;
+  --btn-ink:#0b1120; --accent-strong:#3b82f6;
+  --mark-bg:#854d0e; --mark-ink:#fff7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:130px}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+  max-width:900px; margin:0 auto; padding:14px 24px 0;
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  font-size:14px; color:var(--muted);
+}
+.topbar a{font-weight:600}
+.page{
+  max-width:900px; margin:18px auto 40px; background:var(--card);
+  padding:44px 52px 56px; border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.06);
+}
+h1{font-size:2rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+h2{
+  font-size:1.32rem; line-height:1.3; margin:2.4rem 0 .8rem;
+  padding-top:1.2rem; border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.1rem; margin:1.6rem 0 .5rem}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0; padding-left:1.5rem}
+li{margin:.28rem 0}
+strong{font-weight:650}
+code{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:5px;
+  padding:.08em .35em; font-size:.9em;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+pre{
+  background:var(--pre-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow:auto; line-height:1.5; margin:1rem 0;
+}
+pre code{background:none; border:0; padding:0; font-size:.88em; white-space:pre}
+blockquote{
+  margin:1rem 0; padding:.4rem 0 .4rem 1rem; border-left:3px solid var(--line);
+  color:var(--muted);
+}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
+th{background:var(--th-bg); font-weight:650}
+.callout{
+  border-left:4px solid; border-radius:10px; padding:14px 18px; margin:1.1rem 0;
+  break-inside:avoid;
+}
+.callout p{margin:.3rem 0}
+.callout-title{
+  font-size:.74rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout.min{background:var(--min-bg); border-color:var(--min)}
+.callout.min .callout-title{color:var(--min)}
+.callout.plus{background:var(--plus-bg); border-color:var(--plus)}
+.callout.plus .callout-title{color:var(--plus)}
+.callout.source{background:var(--source-bg); border-color:var(--source-border)}
+.callout.source .callout-title{color:var(--source-ink)}
+.callout.add{background:var(--add-bg); border-color:var(--add-border)}
+.callout.add .callout-title{color:var(--add-ink)}
+.footer{
+  max-width:900px; margin:0 auto 32px; padding:0 24px;
+  font-size:13px; color:var(--muted); text-align:center;
+}
+.theme-toggle{
+  position:fixed; right:20px; bottom:20px; z-index:50;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:.82rem; font-weight:650; cursor:pointer;
+  box-shadow:0 6px 20px rgba(15,23,42,.12);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle .theme-icon{font-size:1rem; line-height:1}
+.theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* index */
+.hero{padding-bottom:8px}
+.eyebrow{
+  font-size:.76rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+.lead{font-size:1.06rem; color:var(--lead); max-width:640px}
+.progress{
+  display:flex; align-items:center; gap:14px; margin:1.6rem 0 .4rem;
+  font-size:.9rem; color:var(--muted);
+}
+.bar{flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:linear-gradient(90deg,#1d4ed8,#3b82f6); border-radius:99px}
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:1.2rem 0 2rem}
+.card{
+  border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  background:var(--card); transition:border-color .15s, box-shadow .15s;
+}
+.card.ready:hover{border-color:var(--accent); box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.card h3{margin:0 0 4px; font-size:1.02rem}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+.badge{
+  display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px; margin-bottom:10px;
+}
+.badge.ready{background:var(--min-bg); color:var(--min)}
+.badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
+.card.soon{opacity:.72}
+.plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
+.note{
+  background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
+  padding:14px 18px; font-size:.92rem; margin:1.2rem 0;
+}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0}
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:9px; font-weight:650;
+  font-size:.92rem; border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-ink)}
+.btn.primary:hover{background:var(--accent-strong); text-decoration:none}
+
+/* site search */
+.search{position:relative; max-width:640px; margin:1.4rem 0 .2rem}
+.search-box{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card);
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{flex:none; color:var(--muted)}
+.search-box:focus-within .search-icon{color:var(--accent)}
+.search-input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; padding:2px 0;
+}
+.search-input::placeholder{color:var(--muted); opacity:.85}
+.search-kbd{
+  flex:none; font:inherit; font-size:.72rem; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+  padding:1px 7px; background:var(--th-bg);
+}
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:80;
+  margin:0; padding:6px; list-style:none; max-height:min(70vh, 460px); overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.search-results[hidden]{display:none}
+.search-results li{margin:0}
+.search-results a{display:block; padding:9px 12px; border-radius:8px; color:var(--ink)}
+.search-results li.active a,.search-results a:hover{background:var(--accent-soft); text-decoration:none}
+.search-results mark{background:var(--mark-bg); color:var(--mark-ink); border-radius:3px; padding:0 1px}
+.sr-title{display:block; font-weight:650; font-size:.95rem; line-height:1.35}
+.sr-meta{display:block; font-size:.78rem; color:var(--muted); margin-top:2px}
+.sr-snippet{display:block; font-size:.82rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.search-empty{padding:10px 12px; font-size:.9rem; color:var(--muted)}
+
+/* chapter audio player */
+.chapter-audio{
+  position:sticky; top:0; z-index:60; max-width:900px; margin:18px auto 0;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px 14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.12);
+}
+.ca-top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.ca-badge{
+  display:inline-block; font-size:.7rem; font-weight:750; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px;
+  background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+}
+.ca-now{
+  flex:1; min-width:120px; font-weight:650; font-size:.94rem;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ca-open{font-size:.8rem; white-space:nowrap}
+.ca-controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ca-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:8px; padding:7px 11px; font:inherit; font-weight:650; cursor:pointer;
+}
+.ca-btn:hover{border-color:var(--accent)}
+.ca-btn.play{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); min-width:42px}
+.ca-track{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.84rem;
+  max-width:340px;
+}
+#ca-seek{flex:1; min-width:120px; accent-color:var(--accent)}
+.ca-time{
+  font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ca-speed{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.8rem;
+}
+
+@media (max-width:700px){
+  .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 16px 0}
+  .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
+  html{scroll-padding-top:190px}
+  .chapter-audio{margin:10px 10px 0; padding:10px 12px 12px; border-radius:10px}
+  .ca-now{min-width:100%; order:3; white-space:normal}
+  .ca-track{max-width:none; width:100%; order:2}
+  #ca-seek{min-width:80px}
+  .search-kbd{display:none}
+}
+
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  html[data-theme="dark"]{
+    --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8;
+    --line:#e5e7eb; --paper:#ffffff; --card:#ffffff;
+    --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+    --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+    --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+    --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+    --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+    --note-bg:#fffbeb; --note-border:#fde68a;
+    --btn-ink:#ffffff; --accent-strong:#1e40af;
+    --mark-bg:#fde68a; --mark-ink:#1f2937;
+  }
+  body{background:#fff; font-size:11pt; line-height:1.5; color:#1f2937}
+  .page{max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; background:#fff}
+  .topbar,.footer,.no-print,.theme-toggle,.chapter-audio,.search{display:none!important}
+  h1{font-size:20pt}
+  h2{font-size:14pt; break-after:avoid}
+  h3{break-after:avoid}
+  p,li{orphans:3; widows:3}
+  .callout,table,pre,blockquote{break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+  .print-section{break-before:page}
+  .print-section:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">← Все материалы</a><span>Вопросы 19, 20, 25</span></nav>
+
+<div class="chapter-audio no-print" id="chapter-audio">
+  <div class="ca-top">
+    <span class="ca-badge">Аудио · Светлана</span>
+    <span class="ca-now" id="ca-now">Введение</span>
+    <a class="ca-open" href="../audio/svetlana/04_sql/04_sql.mp3" download>Скачать MP3</a>
+  </div>
+  <div class="ca-controls">
+    <button class="ca-btn" id="ca-prev" type="button" aria-label="Предыдущая">◀</button>
+    <button class="ca-btn play" id="ca-play" type="button" aria-label="Играть">▶</button>
+    <button class="ca-btn" id="ca-next" type="button" aria-label="Следующая">▶|</button>
+    <select class="ca-track" id="ca-track" aria-label="Дорожка"><option value="0">Введение</option><option value="1">Вопрос 19. Общая характеристика языка SQL</option><option value="2">Вопрос 20. Основные операторы SQL</option><option value="3">Вопрос 25. Типы данных</option><option value="4">Быстрое повторение</option></select>
+    <input id="ca-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка">
+    <span class="ca-time" id="ca-time">0:00 / 0:00</span>
+    <select class="ca-speed" id="ca-speed" aria-label="Скорость">
+      <option value="0.75">0.75×</option>
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </div>
+  <audio id="ca-audio" preload="metadata"></audio>
+</div>
+<script>window.__CHAPTER_AUDIO__ = {"chapter": "04_sql", "voice": "Светлана", "tracks": [{"title": "Введение", "file": "../audio/svetlana/04_sql/00_intro.mp3", "duration": 11.0, "anchor": ""}, {"title": "Вопрос 19. Общая характеристика языка SQL", "file": "../audio/svetlana/04_sql/19_vopros_19.mp3", "duration": 150.6, "anchor": "vopros-19"}, {"title": "Вопрос 20. Основные операторы SQL", "file": "../audio/svetlana/04_sql/20_vopros_20.mp3", "duration": 240.1, "anchor": "vopros-20"}, {"title": "Вопрос 25. Типы данных", "file": "../audio/svetlana/04_sql/25_vopros_25.mp3", "duration": 202.7, "anchor": "vopros-25"}, {"title": "Быстрое повторение", "file": "../audio/svetlana/04_sql/04_summary.mp3", "duration": 57.3, "anchor": "summary"}]};</script>
+<script>
+(function(){
+  var data = window.__CHAPTER_AUDIO__;
+  if (!data || !data.tracks || !data.tracks.length) return;
+
+  var audio = document.getElementById('ca-audio');
+  var playBtn = document.getElementById('ca-play');
+  var prevBtn = document.getElementById('ca-prev');
+  var nextBtn = document.getElementById('ca-next');
+  var select = document.getElementById('ca-track');
+  var seek = document.getElementById('ca-seek');
+  var timeEl = document.getElementById('ca-time');
+  var nowEl = document.getElementById('ca-now');
+  var speedEl = document.getElementById('ca-speed');
+  var current = 0;
+  var pendingTime = 0;
+  var lastSaved = 0;
+  var storageKey = 'exam-chapter-audio-' + data.chapter;
+
+  function fmt(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        track: current,
+        time: audio.currentTime || 0
+      }));
+    } catch(e){}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(storageKey);
+      if (!raw) return {track: 0, time: 0};
+      var s = JSON.parse(raw);
+      var track = Number(s.track);
+      if (!isFinite(track)) track = 0;
+      track = Math.max(0, Math.min(data.tracks.length - 1, track));
+      return {track: track, time: Number(s.time) || 0};
+    } catch(e){
+      return {track: 0, time: 0};
+    }
+  }
+
+  function setActive(){
+    select.value = String(current);
+    nowEl.textContent = data.tracks[current].title;
+  }
+
+  function load(i, autoplay, scroll){
+    current = (i + data.tracks.length) % data.tracks.length;
+    var track = data.tracks[current];
+    audio.src = track.file;
+    audio.load();
+    pendingTime = 0;
+    setActive();
+    if (scroll && track.anchor) {
+      var el = document.getElementById(track.anchor);
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    if (autoplay) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+  }
+
+  function toggle(){
+    if (!audio.src) {
+      load(current, true, false);
+      return;
+    }
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){});
+    } else {
+      audio.pause();
+    }
+  }
+
+  function updatePlay(){
+    playBtn.textContent = audio.paused ? '▶' : '❚❚';
+    playBtn.setAttribute('aria-label', audio.paused ? 'Играть' : 'Пауза');
+  }
+
+  function updateTime(){
+    var duration = audio.duration || data.tracks[current].duration || 0;
+    timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(duration);
+    if (duration > 0) seek.value = String(Math.round(audio.currentTime / duration * 1000));
+  }
+
+  audio.addEventListener('loadedmetadata', function(){
+    if (pendingTime > 0 && pendingTime < (audio.duration || 0) - 2) {
+      audio.currentTime = pendingTime;
+    }
+    pendingTime = 0;
+    updateTime();
+  });
+
+  audio.addEventListener('timeupdate', function(){
+    updateTime();
+    var now = Date.now();
+    if (now - lastSaved > 3000) {
+      lastSaved = now;
+      save();
+    }
+  });
+
+  audio.addEventListener('play', updatePlay);
+  audio.addEventListener('pause', function(){ updatePlay(); save(); });
+  audio.addEventListener('ended', function(){
+    save();
+    if (current < data.tracks.length - 1) {
+      load(current + 1, true, true);
+    } else {
+      audio.currentTime = 0;
+      updatePlay();
+    }
+  });
+
+  playBtn.addEventListener('click', toggle);
+  prevBtn.addEventListener('click', function(){
+    if (audio.currentTime > 5) {
+      audio.currentTime = 0;
+    } else {
+      load(current - 1, !audio.paused, true);
+    }
+  });
+  nextBtn.addEventListener('click', function(){
+    load(current + 1, !audio.paused, true);
+  });
+  select.addEventListener('change', function(){
+    load(Number(select.value), true, true);
+  });
+  seek.addEventListener('input', function(){
+    var duration = audio.duration || 0;
+    if (duration > 0) audio.currentTime = Number(seek.value) / 1000 * duration;
+  });
+  speedEl.addEventListener('change', function(){
+    audio.playbackRate = parseFloat(speedEl.value);
+    try { localStorage.setItem('exam-audio-speed', speedEl.value); } catch(e){}
+  });
+  window.addEventListener('beforeunload', save);
+
+  try {
+    var speed = localStorage.getItem('exam-audio-speed');
+    if (speed) {
+      speedEl.value = speed;
+      audio.playbackRate = parseFloat(speed);
+    }
+  } catch(e){}
+
+  var saved = restoreState();
+  load(saved.track, false, false);
+  pendingTime = saved.time;
+  updatePlay();
+  updateTime();
+})();
+</script>
+
+<main class="page">
+<h1>SQL</h1>
+<h2 id="vopros-19">Вопрос 19. Общая характеристика языка SQL</h2>
+<p><strong>Определение.</strong> SQL — структурированный язык запросов, основанный на реляционном исчислении с переменными кортежами. Применяется для работы с БД: определения структуры, манипулирования данными и выборки.</p>
+<p><strong>Стандарты.</strong> Наиболее известны SQL-89 и SQL-92. Современные СУБД поддерживают более поздние стандарты и собственные расширения.</p>
+<p><strong>Диалекты.</strong> PostgreSQL использует SERIAL, JSONB, RETURNING; MySQL — AUTO_INCREMENT, LIMIT; SQL Server — TOP, IDENTITY; Oracle — SEQUENCE, ROWNUM, PL/SQL. Стандарт задаёт основу, но конкретные типы и функции различаются.</p>
+<p><strong>Подсистемы SQL:</strong></p>
+<ul><li><strong>DDL</strong> — определение объектов БД: CREATE, ALTER, DROP.</li><li><strong>DML</strong> — манипулирование данными: SELECT, INSERT, UPDATE, DELETE.</li><li><strong>DCL</strong> — управление правами: GRANT, REVOKE.</li><li><strong>TCL</strong> — управление транзакциями: COMMIT, ROLLBACK.</li></ul>
+<p><strong>Особенности:</strong></p>
+<ul><li>SQL — декларативный язык: описывает, что нужно получить, а не как это сделать;</li><li>работает с множествами строк;</li><li>может использоваться как интерактивный язык запросов и как встраиваемый язык программирования;</li><li>поддерживает реляционную алгебру: выборку, проекцию, соединение, объединение, разность.</li></ul>
+<p><strong>ORM.</strong> ORM — объектно-реляционное отображение, технология, которая связывает объекты приложения с таблицами БД. Плюсы: меньше кода, не нужно писать SQL вручную, удобная объектная модель. Минусы: скрывает особенности СУБД, может порождать неэффективные запросы, добавляет сложность.</p>
+<p><strong>Пример.</strong> <code>SELECT name, phone FROM client WHERE active = true ORDER BY name;</code> — запрос описывает результат, способ выполнения выбирает СУБД.</p>
+<p><strong>Не путать.</strong> SQL — язык, а не СУБД. PostgreSQL, MySQL и Oracle — СУБД, которые поддерживают SQL со своими расширениями.</p>
+<h2 id="vopros-20">Вопрос 20. Основные операторы SQL</h2>
+<p><strong>DDL — структура:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Оператор</th><th>Назначение</th></tr></thead><tbody><tr><td>CREATE DATABASE</td><td>создать БД</td></tr><tr><td>DROP DATABASE</td><td>удалить БД</td></tr><tr><td>CREATE TABLE</td><td>создать таблицу</td></tr><tr><td>ALTER TABLE</td><td>изменить таблицу</td></tr><tr><td>DROP TABLE</td><td>удалить таблицу</td></tr><tr><td>CREATE DOMAIN</td><td>создать домен</td></tr><tr><td>ALTER DOMAIN</td><td>изменить домен</td></tr><tr><td>DROP DOMAIN</td><td>удалить домен</td></tr><tr><td>CREATE VIEW</td><td>создать представление</td></tr><tr><td>DROP VIEW</td><td>удалить представление</td></tr></tbody></table></div>
+<p><strong>DML — данные:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Оператор</th><th>Назначение</th></tr></thead><tbody><tr><td>SELECT</td><td>выбрать строки</td></tr><tr><td>INSERT</td><td>добавить строки</td></tr><tr><td>UPDATE</td><td>изменить строки</td></tr><tr><td>DELETE</td><td>удалить строки</td></tr></tbody></table></div>
+<pre><code>INSERT INTO client (name, phone) VALUES (&#x27;Иванов&#x27;, &#x27;+7...&#x27;);
+UPDATE client SET phone = &#x27;+7...&#x27; WHERE id = 1;
+DELETE FROM client WHERE id = 1;</code></pre>
+<p><strong>SELECT:</strong></p>
+<ul><li><strong>FROM</strong> — таблицы-источники;</li><li><strong>DISTINCT</strong> — убрать одинаковые строки;</li><li><strong>JOIN</strong> — соединить таблицы: INNER, LEFT, RIGHT, FULL, CROSS, SELF;</li><li><strong>WHERE</strong> — условие отбора строк;</li><li><strong>GROUP BY</strong> — разбиение выборки на подгруппы;</li><li><strong>HAVING</strong> — условие отбора групп после группировки;</li><li><strong>ORDER BY</strong> — сортировка по возрастанию (ASC) или убыванию (DESC);</li><li><strong>LIMIT и OFFSET</strong> — ограничение количества строк и смещение.</li></ul>
+<pre><code>SELECT c.name, COUNT(s.id) AS subscriptions
+FROM client c
+LEFT JOIN subscription s ON s.client_id = c.id
+WHERE c.active = true
+GROUP BY c.name
+HAVING COUNT(s.id) &gt; 1
+ORDER BY subscriptions DESC
+LIMIT 10;</code></pre>
+<p><strong>Порядок выполнения SELECT:</strong></p>
+<ol><li>FROM и JOIN — источники данных.</li><li>WHERE — фильтрация строк.</li><li>GROUP BY — группировка.</li><li>HAVING — фильтрация групп.</li><li>SELECT — выбор столбцов и вычисления.</li><li>DISTINCT — удаление дублей.</li><li>ORDER BY — сортировка.</li><li>LIMIT и OFFSET — ограничение вывода.</li></ol>
+<p><strong>Подзапросы и объединения.</strong> Внутри SELECT можно использовать вложенный SELECT, EXISTS, IN. Для объединения результатов — UNION и UNION ALL, для пересечения — INTERSECT, для разности — EXCEPT.</p>
+<p><strong>Операторы сравнения:</strong> <code>&lt;</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>=</code>, <code>IS NULL</code>, <code>LIKE</code>, <code>IN</code>, <code>BETWEEN</code>.</p>
+<p><strong>Функции:</strong> <code>CURRENT_DATE</code>, <code>CURRENT_TIME</code>, <code>CHAR_LENGTH</code>, <code>LOWER</code>, <code>UPPER</code>, <code>MONTH</code>, <code>YEAR</code>.</p>
+<p><strong>Агрегаты:</strong> <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>.</p>
+<p><strong>TCL и права:</strong> <code>COMMIT</code>, <code>ROLLBACK</code>; <code>GRANT</code> — предоставить права, <code>REVOKE</code> — отозвать.</p>
+<p><strong>DELETE, TRUNCATE и DROP:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Что делает</th><th>Можно откатить</th></tr></thead><tbody><tr><td>DELETE</td><td>удаляет строки по условию</td><td>да, в транзакции</td></tr><tr><td>TRUNCATE</td><td>быстро очищает таблицу</td><td>зависит от СУБД</td></tr><tr><td>DROP</td><td>удаляет таблицу целиком</td><td>нет</td></tr></tbody></table></div>
+<p><strong>Не путать.</strong> WHERE фильтрует строки до группировки, HAVING — группы после. ORDER BY не влияет на результат, только на порядок вывода.</p>
+<h2 id="vopros-25">Вопрос 25. Типы данных</h2>
+<p><strong>Определение.</strong> Тип данных задаёт домен допустимых значений, объём хранения и набор операций над столбцом. Правильный выбор типа влияет на точность, скорость и размер БД.</p>
+<p><strong>Основные группы типов:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Группа</th><th>Примеры</th><th>Когда использовать</th></tr></thead><tbody><tr><td>Целые числа</td><td>INT, BIGINT, SMALLINT</td><td>ID, количества, годы</td></tr><tr><td>Точные дробные</td><td>DECIMAL, NUMERIC</td><td>деньги, скидки, НДС</td></tr><tr><td>Приближённые дробные</td><td>FLOAT, REAL, DOUBLE</td><td>научные расчёты</td></tr><tr><td>Строки</td><td>CHAR, VARCHAR, TEXT</td><td>имена, адреса, описания</td></tr><tr><td>Дата и время</td><td>DATE, TIME, TIMESTAMP, INTERVAL</td><td>даты операций, расписания</td></tr><tr><td>Логический</td><td>BOOLEAN</td><td>флаги, статусы</td></tr><tr><td>Двоичные</td><td>BYTEA, BLOB</td><td>файлы, изображения</td></tr><tr><td>Полуструктурированные</td><td>JSON, JSONB, XML</td><td>гибкие атрибуты</td></tr><tr><td>Специальные</td><td>UUID, ENUM, ARRAY</td><td>идентификаторы, справочники</td></tr></tbody></table></div>
+<p><strong>Общая классификация.</strong> Типы данных делят на простые, с множеством значений, уникальные (идентификаторы), дата и время. Это помогает выбрать, хранить значение в одном поле или выносить его в отдельную таблицу.</p>
+<p><strong>CHAR и VARCHAR.</strong> CHAR хранит строку фиксированной длины и дополняет пробелами. VARCHAR хранит переменную длину. Для имён и адресов обычно используют VARCHAR, для кодов фиксированной длины — CHAR.</p>
+<p><strong>DECIMAL и FLOAT.</strong> DECIMAL хранит точное десятичное значение, подходит для денег. FLOAT хранит приближённое значение и может давать ошибки округления, поэтому для финансов не рекомендуется.</p>
+<p><strong>Дата и время.</strong> DATE — только дата, TIME — только время, TIMESTAMP — дата и время. TIMESTAMPTZ хранит часовой пояс. INTERVAL задаёт длительность.</p>
+<p><strong>NULL.</strong> NULL означает отсутствие значения, а не ноль и не пустую строку. Сравнение с NULL делается через <code>IS NULL</code> и <code>IS NOT NULL</code>, а не через <code>=</code>.</p>
+<p><strong>Пример:</strong></p>
+<pre><code>CREATE TABLE subscription (
+    id UUID PRIMARY KEY,
+    client_id INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL CHECK (price &gt;= 0),
+    starts_on DATE NOT NULL,
+    ends_on DATE,
+    status VARCHAR(20) NOT NULL DEFAULT &#x27;active&#x27;,
+    metadata JSONB
+);</code></pre>
+<p><strong>Не путать.</strong> VARCHAR(100) — это ограничение длины, а TEXT обычно без ограничения. NULL — отсутствие значения, а не пустая строка. Тип данных — часть схемы, а не формат отображения.</p>
+<h2 id="summary">Быстрое повторение блока</h2>
+<div class="table-wrap"><table><thead><tr><th>Вопрос</th><th>Ответ в одном предложении</th></tr></thead><tbody><tr><td>19. Общая характеристика SQL</td><td>Декларативный язык реляционных БД: DDL, DML, DCL, TCL; стандарты SQL-89/92; встраивается в программы; ORM.</td></tr><tr><td>20. Основные операторы</td><td>CREATE/ALTER/DROP, SELECT/INSERT/UPDATE/DELETE, WHERE, JOIN, GROUP BY, ORDER BY, COMMIT/ROLLBACK.</td></tr><tr><td>25. Типы данных</td><td>Числовые, строковые, дата-время, логические, двоичные, JSON, UUID; выбираются по точности и размеру.</td></tr></tbody></table></div>
+</main>
+<footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
+<button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">
+  <span class="theme-icon" aria-hidden="true">☾</span>
+  <span class="theme-label">Тёмная тема</span>
+</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  var key = 'exam-theme';
+  function isDark() { return root.dataset.theme === 'dark'; }
+  function render() {
+    var dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function save(t) {
+    try { localStorage.setItem(key, t); } catch (e) {}
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    save(next);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

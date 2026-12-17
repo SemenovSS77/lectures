@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Задача 2: 3НФ — Подготовка к экзамену по БД</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exam-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8; --accent-soft:#eff6ff;
+  --line:#e5e7eb; --paper:#eef2f7; --card:#ffffff;
+  --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+  --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+  --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+  --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+  --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+  --note-bg:#fffbeb; --note-border:#fde68a;
+  --btn-ink:#ffffff; --accent-strong:#1e40af;
+  --mark-bg:#fde68a; --mark-ink:#1f2937;
+}
+
+html[data-theme="dark"]{
+  --ink:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554;
+  --line:#334155; --paper:#0b1120; --card:#111827;
+  --min:#34d399; --min-bg:#0f2e24; --plus:#60a5fa; --plus-bg:#10233f;
+  --lead:#cbd5e1; --bar-bg:#1e293b; --badge-bg:#1e293b; --badge-ink:#94a3b8;
+  --source-bg:#0f172a; --source-border:#475569; --source-ink:#94a3b8;
+  --add-bg:#2a1a0f; --add-border:#f97316; --add-ink:#fdba74;
+  --code-bg:#0f172a; --pre-bg:#0b1220; --th-bg:#0f172a;
+  --note-bg:#2a2410; --note-border:#a16207;
+  --btn-ink:#0b1120; --accent-strong:#3b82f6;
+  --mark-bg:#854d0e; --mark-ink:#fff7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:130px}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+  max-width:900px; margin:0 auto; padding:14px 24px 0;
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  font-size:14px; color:var(--muted);
+}
+.topbar a{font-weight:600}
+.page{
+  max-width:900px; margin:18px auto 40px; background:var(--card);
+  padding:44px 52px 56px; border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.06);
+}
+h1{font-size:2rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+h2{
+  font-size:1.32rem; line-height:1.3; margin:2.4rem 0 .8rem;
+  padding-top:1.2rem; border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.1rem; margin:1.6rem 0 .5rem}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0; padding-left:1.5rem}
+li{margin:.28rem 0}
+strong{font-weight:650}
+code{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:5px;
+  padding:.08em .35em; font-size:.9em;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+pre{
+  background:var(--pre-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow:auto; line-height:1.5; margin:1rem 0;
+}
+pre code{background:none; border:0; padding:0; font-size:.88em; white-space:pre}
+blockquote{
+  margin:1rem 0; padding:.4rem 0 .4rem 1rem; border-left:3px solid var(--line);
+  color:var(--muted);
+}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
+th{background:var(--th-bg); font-weight:650}
+.callout{
+  border-left:4px solid; border-radius:10px; padding:14px 18px; margin:1.1rem 0;
+  break-inside:avoid;
+}
+.callout p{margin:.3rem 0}
+.callout-title{
+  font-size:.74rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout.min{background:var(--min-bg); border-color:var(--min)}
+.callout.min .callout-title{color:var(--min)}
+.callout.plus{background:var(--plus-bg); border-color:var(--plus)}
+.callout.plus .callout-title{color:var(--plus)}
+.callout.source{background:var(--source-bg); border-color:var(--source-border)}
+.callout.source .callout-title{color:var(--source-ink)}
+.callout.add{background:var(--add-bg); border-color:var(--add-border)}
+.callout.add .callout-title{color:var(--add-ink)}
+.footer{
+  max-width:900px; margin:0 auto 32px; padding:0 24px;
+  font-size:13px; color:var(--muted); text-align:center;
+}
+.theme-toggle{
+  position:fixed; right:20px; bottom:20px; z-index:50;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:.82rem; font-weight:650; cursor:pointer;
+  box-shadow:0 6px 20px rgba(15,23,42,.12);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle .theme-icon{font-size:1rem; line-height:1}
+.theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* index */
+.hero{padding-bottom:8px}
+.eyebrow{
+  font-size:.76rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+.lead{font-size:1.06rem; color:var(--lead); max-width:640px}
+.progress{
+  display:flex; align-items:center; gap:14px; margin:1.6rem 0 .4rem;
+  font-size:.9rem; color:var(--muted);
+}
+.bar{flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:linear-gradient(90deg,#1d4ed8,#3b82f6); border-radius:99px}
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:1.2rem 0 2rem}
+.card{
+  border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  background:var(--card); transition:border-color .15s, box-shadow .15s;
+}
+.card.ready:hover{border-color:var(--accent); box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.card h3{margin:0 0 4px; font-size:1.02rem}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+.badge{
+  display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px; margin-bottom:10px;
+}
+.badge.ready{background:var(--min-bg); color:var(--min)}
+.badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
+.card.soon{opacity:.72}
+.plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
+.note{
+  background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
+  padding:14px 18px; font-size:.92rem; margin:1.2rem 0;
+}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0}
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:9px; font-weight:650;
+  font-size:.92rem; border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-ink)}
+.btn.primary:hover{background:var(--accent-strong); text-decoration:none}
+
+/* site search */
+.search{position:relative; max-width:640px; margin:1.4rem 0 .2rem}
+.search-box{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card);
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{flex:none; color:var(--muted)}
+.search-box:focus-within .search-icon{color:var(--accent)}
+.search-input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; padding:2px 0;
+}
+.search-input::placeholder{color:var(--muted); opacity:.85}
+.search-kbd{
+  flex:none; font:inherit; font-size:.72rem; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+  padding:1px 7px; background:var(--th-bg);
+}
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:80;
+  margin:0; padding:6px; list-style:none; max-height:min(70vh, 460px); overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.search-results[hidden]{display:none}
+.search-results li{margin:0}
+.search-results a{display:block; padding:9px 12px; border-radius:8px; color:var(--ink)}
+.search-results li.active a,.search-results a:hover{background:var(--accent-soft); text-decoration:none}
+.search-results mark{background:var(--mark-bg); color:var(--mark-ink); border-radius:3px; padding:0 1px}
+.sr-title{display:block; font-weight:650; font-size:.95rem; line-height:1.35}
+.sr-meta{display:block; font-size:.78rem; color:var(--muted); margin-top:2px}
+.sr-snippet{display:block; font-size:.82rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.search-empty{padding:10px 12px; font-size:.9rem; color:var(--muted)}
+
+/* chapter audio player */
+.chapter-audio{
+  position:sticky; top:0; z-index:60; max-width:900px; margin:18px auto 0;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px 14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.12);
+}
+.ca-top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.ca-badge{
+  display:inline-block; font-size:.7rem; font-weight:750; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px;
+  background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+}
+.ca-now{
+  flex:1; min-width:120px; font-weight:650; font-size:.94rem;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ca-open{font-size:.8rem; white-space:nowrap}
+.ca-controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ca-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:8px; padding:7px 11px; font:inherit; font-weight:650; cursor:pointer;
+}
+.ca-btn:hover{border-color:var(--accent)}
+.ca-btn.play{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); min-width:42px}
+.ca-track{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.84rem;
+  max-width:340px;
+}
+#ca-seek{flex:1; min-width:120px; accent-color:var(--accent)}
+.ca-time{
+  font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ca-speed{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.8rem;
+}
+
+@media (max-width:700px){
+  .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 16px 0}
+  .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
+  html{scroll-padding-top:190px}
+  .chapter-audio{margin:10px 10px 0; padding:10px 12px 12px; border-radius:10px}
+  .ca-now{min-width:100%; order:3; white-space:normal}
+  .ca-track{max-width:none; width:100%; order:2}
+  #ca-seek{min-width:80px}
+  .search-kbd{display:none}
+}
+
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  html[data-theme="dark"]{
+    --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8;
+    --line:#e5e7eb; --paper:#ffffff; --card:#ffffff;
+    --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+    --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+    --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+    --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+    --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+    --note-bg:#fffbeb; --note-border:#fde68a;
+    --btn-ink:#ffffff; --accent-strong:#1e40af;
+    --mark-bg:#fde68a; --mark-ink:#1f2937;
+  }
+  body{background:#fff; font-size:11pt; line-height:1.5; color:#1f2937}
+  .page{max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; background:#fff}
+  .topbar,.footer,.no-print,.theme-toggle,.chapter-audio,.search{display:none!important}
+  h1{font-size:20pt}
+  h2{font-size:14pt; break-after:avoid}
+  h3{break-after:avoid}
+  p,li{orphans:3; widows:3}
+  .callout,table,pre,blockquote{break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+  .print-section{break-before:page}
+  .print-section:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">← Все материалы</a><span>Разбор на примере накладной</span></nav>
+
+<main class="page">
+<h1>Задача 2. Приведение отношения к третьей нормальной форме</h1>
+<blockquote><p>Пример задачи: накладная с поставщиком, покупателем и товарами. На экзамене может быть другая предметная область, но алгоритм тот же: определить ключ, найти функциональные зависимости, убрать частичные и транзитивные зависимости.</p></blockquote>
+<h2 id="uslovie">Условие</h2>
+<p>Дано отношение:</p>
+<div class="table-wrap"><table><thead><tr><th>№ накладной</th><th>Дата</th><th>Поставщик</th><th>Адрес поставщика</th><th>Контактное лицо поставщика</th><th>Телефон поставщика</th><th>Покупатель</th><th>Адрес покупателя</th><th>Контактное лицо покупателя</th><th>Телефон покупателя</th><th>Наименование товара</th><th>Цена за штуку</th><th>Количество</th><th>Стоимость</th><th>НДС</th><th>Скидка</th></tr></thead><tbody></tbody></table></div>
+<p>Нужно привести отношение к третьей нормальной форме.</p>
+<h2 id="shag-1-opredelit-pervichnyy-klyuch">Шаг 1. Определить первичный ключ</h2>
+<p>Одна накладная содержит несколько товаров. Поэтому номер накладной сам по себе не уникален: в строках он повторяется. Уникальна пара:</p>
+<p><strong>Первичный ключ: (№ накладной, Наименование товара).</strong></p>
+<p>Если один и тот же товар может встречаться в накладной дважды (например, разные партии), добавляют номер строки. В типовой задаче считаем, что товар в накладной встречается один раз.</p>
+<h2 id="shag-2-nayti-funkcionalnye-zavisimosti">Шаг 2. Найти функциональные зависимости</h2>
+<p>Принимаем разумные допущения:</p>
+<ol><li>В одной накладной один поставщик и один покупатель.</li><li>Адрес, контактное лицо и телефон зависят от поставщика или покупателя.</li><li>Цена за штуку зависит от товара.</li><li>Количество, скидка и НДС относятся к строке накладной.</li><li>Стоимость вычисляется через цену, количество, скидку и НДС.</li></ol>
+<p>Функциональные зависимости:</p>
+<ul><li><code>№ накладной → Дата, Поставщик, Покупатель</code></li><li><code>Поставщик → Адрес поставщика, Контактное лицо поставщика, Телефон поставщика</code></li><li><code>Покупатель → Адрес покупателя, Контактное лицо покупателя, Телефон покупателя</code></li><li><code>Наименование товара → Цена за штуку</code></li><li><code>(№ накладной, Наименование товара) → Количество, Скидка, НДС, Стоимость</code></li><li><code>Стоимость = Цена × Количество × (1 − Скидка) × (1 + НДС)</code> — производный атрибут.</li></ul>
+<h2 id="shag-3-pervaya-normalnaya-forma">Шаг 3. Первая нормальная форма</h2>
+<p>Отношение уже в 1НФ, если каждая строка описывает один товар в одной накладной, а все значения атомарны. Если товары хранятся в одной ячейке списком, их нужно разбить на отдельные строки.</p>
+<p>Проверка 1НФ:</p>
+<ul><li>нет повторяющихся групп;</li><li>в каждой ячейке одно значение;</li><li>есть первичный ключ.</li></ul>
+<h2 id="shag-4-vtoraya-normalnaya-forma">Шаг 4. Вторая нормальная форма</h2>
+<p>Ключ составной, поэтому нужно убрать зависимости от его части.</p>
+<p><strong>Частичные зависимости:</strong></p>
+<ul><li><code>№ накладной → Дата, Поставщик, Покупатель</code> — зависит только от части ключа;</li><li><code>Наименование товара → Цена за штуку</code> — зависит только от второй части ключа.</li></ul>
+<p>Именно эти зависимости нарушают 2НФ: неключевой атрибут не должен зависеть от части составного ключа. Убираем их и получаем промежуточные таблицы:</p>
+<pre><code>Накладная (№ накладной, Дата, Поставщик,
+           Адрес поставщика, Контактное лицо поставщика,
+           Телефон поставщика, Покупатель,
+           Адрес покупателя, Контактное лицо покупателя,
+           Телефон покупателя)
+
+Товар (Наименование товара, Цена за штуку)
+
+Строка накладной (№ накладной, Наименование товара,
+                  Количество, Скидка, НДС, Стоимость)</code></pre>
+<p>Теперь все неключевые атрибуты зависят от полного ключа, то есть 2НФ выполнена. Но остались транзитивные зависимости: поставщик «тянет» за собой адрес, контактное лицо и телефон, покупатель — свои. Это уже нарушение 3НФ.</p>
+<h2 id="shag-5-tretya-normalnaya-forma">Шаг 5. Третья нормальная форма</h2>
+<p>Убираем транзитивные зависимости:</p>
+<ul><li>в «Накладной» <code>Поставщик → адрес, контактное лицо, телефон</code> — выносим в отдельную таблицу;</li><li>в «Накладной» <code>Покупатель → адрес, контактное лицо, телефон</code> — выносим в отдельную таблицу;</li><li>в «Строке накладной» <code>Наименование товара → Цена</code> уже вынесено в «Товар»;</li><li><code>Стоимость</code> — производный атрибут, его можно не хранить, а вычислять.</li></ul>
+<p><strong>Итоговая схема:</strong></p>
+<pre><code>Поставщик (Поставщик, Адрес поставщика,
+           Контактное лицо поставщика, Телефон поставщика)
+
+Покупатель (Покупатель, Адрес покупателя,
+            Контактное лицо покупателя, Телефон покупателя)
+
+Товар (Наименование товара, Цена за штуку)
+
+Накладная (№ накладной, Дата, Поставщик, Покупатель)
+
+Строка накладной (№ накладной, Наименование товара,
+                  Количество, Скидка, НДС)</code></pre>
+<p><strong>Ключи:</strong></p>
+<ul><li><code>Поставщик</code> — PK;</li><li><code>Покупатель</code> — PK;</li><li><code>Товар</code> — PK;</li><li><code>Накладная</code> — PK <code>№ накладной</code>, FK на поставщика и покупателя;</li><li><code>Строка накладной</code> — составной PK <code>(№ накладной, Наименование товара)</code>, FK на накладную и товар.</li></ul>
+<p><strong>Почему это 3НФ:</strong></p>
+<ul><li>1НФ: все значения атомарны;</li><li>2НФ: неключевые атрибуты зависят от полного ключа;</li><li>3НФ: нет транзитивных зависимостей; данные поставщика, покупателя и товара хранятся в своих таблицах.</li></ul>
+<h2 id="shag-6-chto-delat-so-stoimostyu">Шаг 6. Что делать со стоимостью</h2>
+<p><code>Стоимость</code> — вычисляемый атрибут. Если хранить её в строке накладной, появляется дублирование и риск расхождения с ценой и количеством. Правильнее вычислять при выборке:</p>
+<pre><code>SELECT
+    il.invoice_no,
+    il.product_name,
+    il.quantity,
+    p.price,
+    il.discount,
+    il.vat,
+    ROUND(p.price * il.quantity * (1 - il.discount) * (1 + il.vat), 2) AS total
+FROM invoice_line il
+JOIN product p ON p.name = il.product_name;</code></pre>
+<p>Если стоимость нужна для фиксации исторической цены, её оставляют как расчётное поле и объясняют, что это осознанная денормализация.</p>
+<h2 id="shag-7-variant-s-surrogatnymi-klyuchami">Шаг 7. Вариант с суррогатными ключами</h2>
+<p>На практике вместо длинных естественных ключей используют числовые идентификаторы:</p>
+<pre><code>supplier(id, name, address, contact_person, phone)
+customer(id, name, address, contact_person, phone)
+product(id, name, price)
+invoice(id, number, invoice_date, supplier_id, customer_id)
+invoice_line(invoice_id, product_id, quantity, discount, vat)</code></pre>
+<p>Преимущества:</p>
+<ul><li>короче ключи;</li><li>можно переименовать товар или поставщика без изменения связей;</li><li>проще индексировать.</li></ul>
+<p>Ограничения:</p>
+<ul><li>нужен уникальный индекс на естественный ключ (например, <code>invoice.number</code>);</li><li>при импорте данных нужно сопоставление.</li></ul>
+<h2 id="shag-8-esli-cena-zavisit-ot-postavschika">Шаг 8. Если цена зависит от поставщика</h2>
+<p>В условии цена указана в строке накладной. Если в реальности один и тот же товар у разных поставщиков стоит по-разному, появляется ещё одна зависимость:</p>
+<p><code>(Поставщик, Товар) → Цена</code>.</p>
+<p>Тогда вместо <code>Товар (Наименование, Цена)</code> создают:</p>
+<pre><code>Цена поставщика (Поставщик, Товар, Цена)</code></pre>
+<p>Ключ — <code>(Поставщик, Товар)</code>. Это всё ещё 3НФ, потому что цена зависит от полного ключа, а не от части. На экзамене достаточно сказать об этом варианте, если цена в условии явно привязана к поставщику.</p>
+<h2 id="primer-ddl">Пример DDL</h2>
+<pre><code>CREATE TABLE supplier (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL UNIQUE,
+    address VARCHAR(255),
+    contact_person VARCHAR(150),
+    phone VARCHAR(20)
+);
+
+CREATE TABLE customer (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL UNIQUE,
+    address VARCHAR(255),
+    contact_person VARCHAR(150),
+    phone VARCHAR(20)
+);
+
+CREATE TABLE product (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL UNIQUE,
+    price DECIMAL(10,2) NOT NULL CHECK (price &gt;= 0)
+);
+
+CREATE TABLE invoice (
+    id SERIAL PRIMARY KEY,
+    number VARCHAR(30) NOT NULL UNIQUE,
+    invoice_date DATE NOT NULL,
+    supplier_id INT NOT NULL REFERENCES supplier(id),
+    customer_id INT NOT NULL REFERENCES customer(id)
+);
+
+CREATE TABLE invoice_line (
+    invoice_id INT NOT NULL REFERENCES invoice(id) ON DELETE CASCADE,
+    product_id INT NOT NULL REFERENCES product(id),
+    quantity DECIMAL(10,3) NOT NULL CHECK (quantity &gt; 0),
+    discount DECIMAL(5,2) NOT NULL DEFAULT 0 CHECK (discount BETWEEN 0 AND 1),
+    vat DECIMAL(5,2) NOT NULL DEFAULT 0 CHECK (vat BETWEEN 0 AND 1),
+    PRIMARY KEY (invoice_id, product_id)
+);</code></pre>
+<h2 id="kak-otvechat-na-ekzamene">Как отвечать на экзамене</h2>
+<ol><li>Назови первичный ключ: <code>(№ накладной, Наименование товара)</code>.</li><li>Выпиши функциональные зависимости.</li><li>Покажи частичные зависимости и объясни, что мешает 2НФ.</li><li>Разбей на таблицы: поставщик, покупатель, товар, накладная, строка накладной.</li><li>Покажи транзитивные зависимости и объясни, что мешает 3НФ.</li><li>Скажи, что стоимость — вычисляемый атрибут.</li><li>Проверь, что в каждой таблице неключевые атрибуты зависят только от ключа.</li></ol>
+<h2 id="chastye-oshibki">Частые ошибки</h2>
+<ul><li>считать <code>№ накладной</code> достаточным ключом;</li><li>оставить адрес поставщика в накладной;</li><li>оставить цену товара в строке накладной, если она зависит от товара;</li><li>хранить стоимость без объяснения, что она вычисляется;</li><li>забыть про вариант, когда цена зависит от поставщика;</li><li>путать 2НФ и 3НФ: 2НФ — про часть составного ключа, 3НФ — про зависимость от неключевого атрибута.</li></ul>
+<h2 id="summary">Быстрое повторение</h2>
+<div class="table-wrap"><table><thead><tr><th>Шаг</th><th>Что сделать</th></tr></thead><tbody><tr><td>Ключ</td><td><code>(№ накладной, Наименование товара)</code></td></tr><tr><td>1НФ</td><td>Атомарные значения, строки по товарам</td></tr><tr><td>2НФ</td><td>Убрать зависимость от номера накладной и от товара по отдельности</td></tr><tr><td>3НФ</td><td>Вынести поставщика и покупателя в справочники</td></tr><tr><td>Стоимость</td><td>Вычислять, а не хранить</td></tr><tr><td>Цена от поставщика</td><td>Добавить таблицу <code>Цена поставщика</code></td></tr></tbody></table></div>
+</main>
+<footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
+<button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">
+  <span class="theme-icon" aria-hidden="true">☾</span>
+  <span class="theme-label">Тёмная тема</span>
+</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  var key = 'exam-theme';
+  function isDark() { return root.dataset.theme === 'dark'; }
+  function render() {
+    var dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function save(t) {
+    try { localStorage.setItem(key, t); } catch (e) {}
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    save(next);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

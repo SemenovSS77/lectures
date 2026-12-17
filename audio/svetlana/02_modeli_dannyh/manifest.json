@@ -1,0 +1,71 @@
+{
+  "chapter": "02_modeli_dannyh",
+  "title": "Модели данных",
+  "voice": "ru-RU-SvetlanaNeural",
+  "voice_short": "svetlana",
+  "rate": "+0%",
+  "duration": 1238.8,
+  "chapter_file": "audio/svetlana/02_modeli_dannyh/02_modeli_dannyh.mp3",
+  "tracks": [
+    {
+      "id": "00_intro",
+      "title": "Введение",
+      "file": "audio/svetlana/02_modeli_dannyh/00_intro.mp3",
+      "duration": 11.3
+    },
+    {
+      "id": "07_vopros_7",
+      "title": "Вопрос 7. Модели и типы данных",
+      "file": "audio/svetlana/02_modeli_dannyh/07_vopros_7.mp3",
+      "duration": 134.1
+    },
+    {
+      "id": "08_vopros_8",
+      "title": "Вопрос 8. Иерархическая модель",
+      "file": "audio/svetlana/02_modeli_dannyh/08_vopros_8.mp3",
+      "duration": 126.2
+    },
+    {
+      "id": "09_vopros_9",
+      "title": "Вопрос 9. Сетевая модель",
+      "file": "audio/svetlana/02_modeli_dannyh/09_vopros_9.mp3",
+      "duration": 140.6
+    },
+    {
+      "id": "10_vopros_10",
+      "title": "Вопрос 10. Реляционная модель",
+      "file": "audio/svetlana/02_modeli_dannyh/10_vopros_10.mp3",
+      "duration": 180.1
+    },
+    {
+      "id": "11_vopros_11",
+      "title": "Вопрос 11. Постреляционная модель",
+      "file": "audio/svetlana/02_modeli_dannyh/11_vopros_11.mp3",
+      "duration": 132.1
+    },
+    {
+      "id": "12_vopros_12",
+      "title": "Вопрос 12. Многомерная модель",
+      "file": "audio/svetlana/02_modeli_dannyh/12_vopros_12.mp3",
+      "duration": 141.2
+    },
+    {
+      "id": "13_vopros_13",
+      "title": "Вопрос 13. Объектно-ориентированная модель",
+      "file": "audio/svetlana/02_modeli_dannyh/13_vopros_13.mp3",
+      "duration": 194.2
+    },
+    {
+      "id": "08_section",
+      "title": "Сравнение моделей",
+      "file": "audio/svetlana/02_modeli_dannyh/08_section.mp3",
+      "duration": 100.0
+    },
+    {
+      "id": "09_summary",
+      "title": "Быстрое повторение",
+      "file": "audio/svetlana/02_modeli_dannyh/09_summary.mp3",
+      "duration": 71.1
+    }
+  ]
+}

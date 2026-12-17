@@ -1,0 +1,59 @@
+{
+  "chapter": "01_osnovy_bd",
+  "title": "Основы БД и информационных систем",
+  "voice": "ru-RU-SvetlanaNeural",
+  "voice_short": "svetlana",
+  "rate": "+0%",
+  "duration": 1643.3,
+  "chapter_file": "audio/svetlana/01_osnovy_bd/01_osnovy_bd.mp3",
+  "tracks": [
+    {
+      "id": "00_intro",
+      "title": "Введение",
+      "file": "audio/svetlana/01_osnovy_bd/00_intro.mp3",
+      "duration": 12.7
+    },
+    {
+      "id": "01_vopros_1",
+      "title": "Вопрос 1. Базы данных и информационные системы",
+      "file": "audio/svetlana/01_osnovy_bd/01_vopros_1.mp3",
+      "duration": 231.4
+    },
+    {
+      "id": "02_vopros_2",
+      "title": "Вопрос 2. Банк данных и его компоненты",
+      "file": "audio/svetlana/01_osnovy_bd/02_vopros_2.mp3",
+      "duration": 223.3
+    },
+    {
+      "id": "03_vopros_3",
+      "title": "Вопрос 3. Архитектура информационной системы",
+      "file": "audio/svetlana/01_osnovy_bd/03_vopros_3.mp3",
+      "duration": 261.8
+    },
+    {
+      "id": "04_vopros_4",
+      "title": "Вопрос 4. Системы управления базами данных",
+      "file": "audio/svetlana/01_osnovy_bd/04_vopros_4.mp3",
+      "duration": 272.4
+    },
+    {
+      "id": "05_vopros_5",
+      "title": "Вопрос 5. Способы разработки и выполнения приложений",
+      "file": "audio/svetlana/01_osnovy_bd/05_vopros_5.mp3",
+      "duration": 305.1
+    },
+    {
+      "id": "06_vopros_6",
+      "title": "Вопрос 6. Схема обмена данными при работе с БД",
+      "file": "audio/svetlana/01_osnovy_bd/06_vopros_6.mp3",
+      "duration": 248.3
+    },
+    {
+      "id": "07_summary",
+      "title": "Быстрое повторение",
+      "file": "audio/svetlana/01_osnovy_bd/07_summary.mp3",
+      "duration": 82.4
+    }
+  ]
+}

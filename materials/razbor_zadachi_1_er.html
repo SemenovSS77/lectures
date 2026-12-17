@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Задача 1: ER-модель — Подготовка к экзамену по БД</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exam-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8; --accent-soft:#eff6ff;
+  --line:#e5e7eb; --paper:#eef2f7; --card:#ffffff;
+  --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+  --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+  --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+  --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+  --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+  --note-bg:#fffbeb; --note-border:#fde68a;
+  --btn-ink:#ffffff; --accent-strong:#1e40af;
+  --mark-bg:#fde68a; --mark-ink:#1f2937;
+}
+
+html[data-theme="dark"]{
+  --ink:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554;
+  --line:#334155; --paper:#0b1120; --card:#111827;
+  --min:#34d399; --min-bg:#0f2e24; --plus:#60a5fa; --plus-bg:#10233f;
+  --lead:#cbd5e1; --bar-bg:#1e293b; --badge-bg:#1e293b; --badge-ink:#94a3b8;
+  --source-bg:#0f172a; --source-border:#475569; --source-ink:#94a3b8;
+  --add-bg:#2a1a0f; --add-border:#f97316; --add-ink:#fdba74;
+  --code-bg:#0f172a; --pre-bg:#0b1220; --th-bg:#0f172a;
+  --note-bg:#2a2410; --note-border:#a16207;
+  --btn-ink:#0b1120; --accent-strong:#3b82f6;
+  --mark-bg:#854d0e; --mark-ink:#fff7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:130px}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+  max-width:900px; margin:0 auto; padding:14px 24px 0;
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  font-size:14px; color:var(--muted);
+}
+.topbar a{font-weight:600}
+.page{
+  max-width:900px; margin:18px auto 40px; background:var(--card);
+  padding:44px 52px 56px; border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.06);
+}
+h1{font-size:2rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+h2{
+  font-size:1.32rem; line-height:1.3; margin:2.4rem 0 .8rem;
+  padding-top:1.2rem; border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.1rem; margin:1.6rem 0 .5rem}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0; padding-left:1.5rem}
+li{margin:.28rem 0}
+strong{font-weight:650}
+code{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:5px;
+  padding:.08em .35em; font-size:.9em;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+pre{
+  background:var(--pre-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow:auto; line-height:1.5; margin:1rem 0;
+}
+pre code{background:none; border:0; padding:0; font-size:.88em; white-space:pre}
+blockquote{
+  margin:1rem 0; padding:.4rem 0 .4rem 1rem; border-left:3px solid var(--line);
+  color:var(--muted);
+}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
+th{background:var(--th-bg); font-weight:650}
+.callout{
+  border-left:4px solid; border-radius:10px; padding:14px 18px; margin:1.1rem 0;
+  break-inside:avoid;
+}
+.callout p{margin:.3rem 0}
+.callout-title{
+  font-size:.74rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout.min{background:var(--min-bg); border-color:var(--min)}
+.callout.min .callout-title{color:var(--min)}
+.callout.plus{background:var(--plus-bg); border-color:var(--plus)}
+.callout.plus .callout-title{color:var(--plus)}
+.callout.source{background:var(--source-bg); border-color:var(--source-border)}
+.callout.source .callout-title{color:var(--source-ink)}
+.callout.add{background:var(--add-bg); border-color:var(--add-border)}
+.callout.add .callout-title{color:var(--add-ink)}
+.footer{
+  max-width:900px; margin:0 auto 32px; padding:0 24px;
+  font-size:13px; color:var(--muted); text-align:center;
+}
+.theme-toggle{
+  position:fixed; right:20px; bottom:20px; z-index:50;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:.82rem; font-weight:650; cursor:pointer;
+  box-shadow:0 6px 20px rgba(15,23,42,.12);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle .theme-icon{font-size:1rem; line-height:1}
+.theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* index */
+.hero{padding-bottom:8px}
+.eyebrow{
+  font-size:.76rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+.lead{font-size:1.06rem; color:var(--lead); max-width:640px}
+.progress{
+  display:flex; align-items:center; gap:14px; margin:1.6rem 0 .4rem;
+  font-size:.9rem; color:var(--muted);
+}
+.bar{flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:linear-gradient(90deg,#1d4ed8,#3b82f6); border-radius:99px}
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:1.2rem 0 2rem}
+.card{
+  border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  background:var(--card); transition:border-color .15s, box-shadow .15s;
+}
+.card.ready:hover{border-color:var(--accent); box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.card h3{margin:0 0 4px; font-size:1.02rem}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+.badge{
+  display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px; margin-bottom:10px;
+}
+.badge.ready{background:var(--min-bg); color:var(--min)}
+.badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
+.card.soon{opacity:.72}
+.plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
+.note{
+  background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
+  padding:14px 18px; font-size:.92rem; margin:1.2rem 0;
+}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0}
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:9px; font-weight:650;
+  font-size:.92rem; border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-ink)}
+.btn.primary:hover{background:var(--accent-strong); text-decoration:none}
+
+/* site search */
+.search{position:relative; max-width:640px; margin:1.4rem 0 .2rem}
+.search-box{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card);
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{flex:none; color:var(--muted)}
+.search-box:focus-within .search-icon{color:var(--accent)}
+.search-input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; padding:2px 0;
+}
+.search-input::placeholder{color:var(--muted); opacity:.85}
+.search-kbd{
+  flex:none; font:inherit; font-size:.72rem; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+  padding:1px 7px; background:var(--th-bg);
+}
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:80;
+  margin:0; padding:6px; list-style:none; max-height:min(70vh, 460px); overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.search-results[hidden]{display:none}
+.search-results li{margin:0}
+.search-results a{display:block; padding:9px 12px; border-radius:8px; color:var(--ink)}
+.search-results li.active a,.search-results a:hover{background:var(--accent-soft); text-decoration:none}
+.search-results mark{background:var(--mark-bg); color:var(--mark-ink); border-radius:3px; padding:0 1px}
+.sr-title{display:block; font-weight:650; font-size:.95rem; line-height:1.35}
+.sr-meta{display:block; font-size:.78rem; color:var(--muted); margin-top:2px}
+.sr-snippet{display:block; font-size:.82rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.search-empty{padding:10px 12px; font-size:.9rem; color:var(--muted)}
+
+/* chapter audio player */
+.chapter-audio{
+  position:sticky; top:0; z-index:60; max-width:900px; margin:18px auto 0;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px 14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.12);
+}
+.ca-top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.ca-badge{
+  display:inline-block; font-size:.7rem; font-weight:750; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px;
+  background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+}
+.ca-now{
+  flex:1; min-width:120px; font-weight:650; font-size:.94rem;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ca-open{font-size:.8rem; white-space:nowrap}
+.ca-controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ca-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:8px; padding:7px 11px; font:inherit; font-weight:650; cursor:pointer;
+}
+.ca-btn:hover{border-color:var(--accent)}
+.ca-btn.play{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); min-width:42px}
+.ca-track{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.84rem;
+  max-width:340px;
+}
+#ca-seek{flex:1; min-width:120px; accent-color:var(--accent)}
+.ca-time{
+  font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ca-speed{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.8rem;
+}
+
+@media (max-width:700px){
+  .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 16px 0}
+  .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
+  html{scroll-padding-top:190px}
+  .chapter-audio{margin:10px 10px 0; padding:10px 12px 12px; border-radius:10px}
+  .ca-now{min-width:100%; order:3; white-space:normal}
+  .ca-track{max-width:none; width:100%; order:2}
+  #ca-seek{min-width:80px}
+  .search-kbd{display:none}
+}
+
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  html[data-theme="dark"]{
+    --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8;
+    --line:#e5e7eb; --paper:#ffffff; --card:#ffffff;
+    --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+    --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+    --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+    --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+    --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+    --note-bg:#fffbeb; --note-border:#fde68a;
+    --btn-ink:#ffffff; --accent-strong:#1e40af;
+    --mark-bg:#fde68a; --mark-ink:#1f2937;
+  }
+  body{background:#fff; font-size:11pt; line-height:1.5; color:#1f2937}
+  .page{max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; background:#fff}
+  .topbar,.footer,.no-print,.theme-toggle,.chapter-audio,.search{display:none!important}
+  h1{font-size:20pt}
+  h2{font-size:14pt; break-after:avoid}
+  h3{break-after:avoid}
+  p,li{orphans:3; widows:3}
+  .callout,table,pre,blockquote{break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+  .print-section{break-before:page}
+  .print-section:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">← Все материалы</a><span>Разбор на примере фитнес-клуба</span></nav>
+
+<main class="page">
+<h1>Задача 1. ER-модель предметной области</h1>
+<blockquote><p>Пример задачи: фитнес-клуб. На экзамене формулировка может быть другой, но алгоритм тот же. Здесь важно показать ход рассуждения, сущности, связи и итоговую схему.</p></blockquote>
+<h2 id="uslovie">Условие</h2>
+<p>Фитнес-клуб предоставляет услуги: групповые занятия, индивидуальные занятия, бассейн, солярий, аренда зала. Тренеры проводят групповые занятия по расписанию и индивидуальные занятия по договорённости с клиентами. В наличии три зала. Бассейн имеет ограниченное количество дорожек. Солярий предоставляется поминутно. Зал сдаётся в аренду почасово. Нужно учитывать доход от клиентов и печатать абонементы.</p>
+<h2 id="shag-1-chto-hranim">Шаг 1. Что храним</h2>
+<p>Разбираем условие по смысловым блокам:</p>
+<ul><li><strong>клиенты</strong> — кто покупает услуги;</li><li><strong>тренеры</strong> — кто проводит занятия;</li><li><strong>залы</strong> — где проходят групповые и индивидуальные занятия;</li><li><strong>бассейн и дорожки</strong> — ограниченный ресурс;</li><li><strong>солярий</strong> — услуга с поминутной оплатой;</li><li><strong>услуги и абонементы</strong> — что продаём и на каких условиях;</li><li><strong>занятия и расписание</strong> — когда и кто проводит;</li><li><strong>записи клиентов</strong> — кто на что записан;</li><li><strong>аренда зала</strong> — отдельная услуга с почасовой оплатой;</li><li><strong>платежи</strong> — доход от клиентов.</li></ul>
+<h2 id="shag-2-suschnosti-i-atributy">Шаг 2. Сущности и атрибуты</h2>
+<div class="table-wrap"><table><thead><tr><th>Сущность</th><th>Атрибуты</th><th>Первичный ключ</th></tr></thead><tbody><tr><td>Клиент</td><td>ФИО, телефон, email, дата рождения, дата регистрации</td><td>id_клиента</td></tr><tr><td>Тренер</td><td>ФИО, телефон, специализация</td><td>id_тренера</td></tr><tr><td>Зал</td><td>название, вместимость</td><td>id_зала</td></tr><tr><td>Услуга</td><td>название, тип, единица измерения, базовая цена</td><td>id_услуги</td></tr><tr><td>Абонемент</td><td>номер, дата начала, дата окончания, цена, статус, остаток посещений или минут</td><td>id_абонемента</td></tr><tr><td>Занятие</td><td>дата и время, длительность, тип, вместимость, цена разового занятия</td><td>id_занятия</td></tr><tr><td>Запись на занятие</td><td>статус, отметка о посещении</td><td>id_клиента + id_занятия</td></tr><tr><td>Дорожка бассейна</td><td>номер, вместимость</td><td>id_дорожки</td></tr><tr><td>Сеанс бассейна</td><td>дата и время, длительность, вместимость, цена разового посещения</td><td>id_сеанса</td></tr><tr><td>Запись в бассейн</td><td>статус</td><td>id_клиента + id_сеанса</td></tr><tr><td>Сеанс солярия</td><td>дата и время, минуты, сумма</td><td>id_сеанса_солярия</td></tr><tr><td>Аренда зала</td><td>дата и время, часы, сумма, статус</td><td>id_аренды</td></tr><tr><td>Платёж</td><td>дата, сумма, способ оплаты, назначение</td><td>id_платежа</td></tr></tbody></table></div>
+<p><strong>Пояснения к атрибутам:</strong></p>
+<ul><li>В абонементе храним цену на момент продажи, а не только ссылку на услугу. Иначе при изменении прайса история доходов исказится.</li><li>В занятии храним ссылки на услугу, тренера и зал, но не дублируем их названия.</li><li>Для солярия остаток удобно хранить в минутах, для групповых занятий — в посещениях. Можно добавить поле «остаток» и единицу измерения.</li><li>Номер абонемента уникален, чтобы его можно было напечатать и предъявить.</li></ul>
+<h2 id="shag-3-svyazi-i-kardinalnost">Шаг 3. Связи и кардинальность</h2>
+<div class="table-wrap"><table><thead><tr><th>Связь</th><th>Тип</th><th>Реализация</th></tr></thead><tbody><tr><td>Клиент — Абонемент</td><td>1:M</td><td>client_id в абонементе</td></tr><tr><td>Услуга — Абонемент</td><td>1:M</td><td>service_id в абонементе</td></tr><tr><td>Тренер — Занятие</td><td>1:M</td><td>trainer_id в занятии</td></tr><tr><td>Зал — Занятие</td><td>1:M</td><td>hall_id в занятии</td></tr><tr><td>Услуга — Занятие</td><td>1:M</td><td>service_id в занятии</td></tr><tr><td>Клиент — Занятие</td><td>M:N</td><td>таблица записи</td></tr><tr><td>Дорожка — Сеанс бассейна</td><td>1:M</td><td>lane_id в сеансе</td></tr><tr><td>Клиент — Сеанс бассейна</td><td>M:N</td><td>таблица записи</td></tr><tr><td>Клиент — Сеанс солярия</td><td>1:M</td><td>client_id в сеансе</td></tr><tr><td>Клиент — Аренда зала</td><td>1:M</td><td>client_id в аренде</td></tr><tr><td>Зал — Аренда зала</td><td>1:M</td><td>hall_id в аренде</td></tr><tr><td>Клиент — Платёж</td><td>1:M</td><td>client_id в платеже</td></tr><tr><td>Занятие — Платёж</td><td>1:M</td><td>lesson_id в платеже</td></tr><tr><td>Сеанс бассейна — Платёж</td><td>1:M</td><td>pool_session_id в платеже</td></tr></tbody></table></div>
+<p><strong>Схема связей:</strong></p>
+<pre><code>Клиент 1 ─── M Абонемент M ─── 1 Услуга
+Клиент M ─── N Занятие (через Запись)
+Тренер 1 ─── M Занятие
+Зал 1 ─── M Занятие
+Зал 1 ─── M Аренда зала
+Клиент 1 ─── M Аренда зала
+Дорожка 1 ─── M Сеанс бассейна
+Клиент M ─── N Сеанс бассейна (через Запись)
+Клиент 1 ─── M Сеанс солярия
+Клиент 1 ─── M Платёж</code></pre>
+<h2 id="shag-4-itogovaya-relyacionnaya-shema">Шаг 4. Итоговая реляционная схема</h2>
+<pre><code>client(id, last_name, first_name, phone, email, birth_date, created_at)
+trainer(id, last_name, first_name, phone, specialization)
+hall(id, name, capacity)
+service(id, name, type, unit, base_price)
+subscription(id, number, client_id, service_id,
+             start_date, end_date, price, status,
+             visits_left, minutes_left)
+lesson(id, service_id, trainer_id, hall_id,
+       start_at, duration_min, type, capacity, price)
+enrollment(client_id, lesson_id, subscription_id,
+           status, visited)
+pool_lane(id, number, capacity)
+pool_session(id, lane_id, trainer_id,
+             start_at, duration_min, capacity, price)
+pool_enrollment(client_id, pool_session_id,
+                subscription_id, status)
+solarium_session(id, client_id, subscription_id,
+                 start_at, minutes, amount)
+hall_rental(id, client_id, hall_id,
+            start_at, hours, amount, status)
+payment(id, client_id, amount, paid_at, method,
+        subscription_id, rental_id, solarium_session_id,
+        lesson_id, pool_session_id)</code></pre>
+<p><strong>Ключи:</strong></p>
+<ul><li><code>client.id</code>, <code>trainer.id</code>, <code>hall.id</code>, <code>service.id</code>, <code>subscription.id</code>, <code>lesson.id</code>, <code>pool_lane.id</code>, <code>pool_session.id</code>, <code>solarium_session.id</code>, <code>hall_rental.id</code>, <code>payment.id</code> — первичные.</li><li><code>enrollment(client_id, lesson_id)</code> и <code>pool_enrollment(client_id, pool_session_id)</code> — составные первичные ключи.</li><li>Внешние ключи повторяют связи из таблицы выше.</li></ul>
+<h2 id="shag-5-proverka-normalizacii">Шаг 5. Проверка нормализации</h2>
+<p>Схема находится в третьей нормальной форме:</p>
+<ul><li>все значения атомарны, повторяющихся групп нет — 1НФ;</li><li>неключевые атрибуты зависят от полного первичного ключа, а не от его части — 2НФ;</li><li>нет транзитивных зависимостей: например, название услуги не хранится в абонементе, а берётся по <code>service_id</code> — 3НФ.</li></ul>
+<p>Цена в абонементе — не дублирование, а фиксация исторического факта продажи. Это осознанное решение, а не нарушение нормализации.</p>
+<h2 id="shag-6-uchet-dohoda">Шаг 6. Учёт дохода</h2>
+<p>Доход складывается из:</p>
+<ul><li>продажи абонементов — <code>subscription.price</code>;</li><li>разовых индивидуальных занятий — <code>lesson.price</code>;</li><li>сеансов солярия — <code>solarium_session.amount</code>;</li><li>аренды зала — <code>hall_rental.amount</code>;</li><li>разовых посещений бассейна — <code>pool_session.price</code>.</li></ul>
+<p><code>payment</code> хранит фактическое поступление денег. Отчёт о доходе — сумма <code>payment.amount</code> за период с группировкой по клиенту, услуге или способу оплаты.</p>
+<p>Если один платёж покрывает несколько услуг, добавляют таблицу <code>payment_item(payment_id, service_id, amount)</code>. Для экзамена достаточно сказать об этом варианте.</p>
+<h2 id="shag-7-pechat-abonementa">Шаг 7. Печать абонемента</h2>
+<p>Для печати нужны:</p>
+<ul><li>номер абонемента;</li><li>ФИО клиента;</li><li>название услуги;</li><li>дата начала и окончания;</li><li>цена;</li><li>остаток посещений или минут;</li><li>статус;</li><li>правила использования.</li></ul>
+<p>Эти данные есть в <code>subscription</code> и <code>client</code>; запрос соединяет две таблицы по <code>client_id</code>.</p>
+<h2 id="primer-ddl">Пример DDL</h2>
+<pre><code>CREATE TABLE client (
+    id SERIAL PRIMARY KEY,
+    last_name VARCHAR(100) NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) UNIQUE,
+    email VARCHAR(150) UNIQUE,
+    birth_date DATE,
+    created_at TIMESTAMP NOT NULL DEFAULT now()
+);
+
+CREATE TABLE service (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(30) NOT NULL,
+    unit VARCHAR(20) NOT NULL,
+    base_price DECIMAL(10,2) NOT NULL CHECK (base_price &gt;= 0)
+);
+
+CREATE TABLE subscription (
+    id SERIAL PRIMARY KEY,
+    number VARCHAR(30) NOT NULL UNIQUE,
+    client_id INT NOT NULL REFERENCES client(id),
+    service_id INT NOT NULL REFERENCES service(id),
+    start_date DATE NOT NULL,
+    end_date DATE,
+    price DECIMAL(10,2) NOT NULL CHECK (price &gt;= 0),
+    status VARCHAR(20) NOT NULL DEFAULT &#x27;active&#x27;,
+    visits_left INT,
+    minutes_left INT
+);
+
+CREATE TABLE lesson (
+    id SERIAL PRIMARY KEY,
+    service_id INT NOT NULL REFERENCES service(id),
+    trainer_id INT NOT NULL REFERENCES trainer(id),
+    hall_id INT REFERENCES hall(id),
+    start_at TIMESTAMP NOT NULL,
+    duration_min INT NOT NULL CHECK (duration_min &gt; 0),
+    type VARCHAR(20) NOT NULL,
+    capacity INT NOT NULL CHECK (capacity &gt; 0),
+    price DECIMAL(10,2) CHECK (price &gt;= 0)
+);
+
+CREATE TABLE enrollment (
+    client_id INT NOT NULL REFERENCES client(id),
+    lesson_id INT NOT NULL REFERENCES lesson(id),
+    subscription_id INT REFERENCES subscription(id),
+    status VARCHAR(20) NOT NULL DEFAULT &#x27;booked&#x27;,
+    visited BOOLEAN NOT NULL DEFAULT false,
+    PRIMARY KEY (client_id, lesson_id)
+);</code></pre>
+<h2 id="kak-otvechat-na-ekzamene">Как отвечать на экзамене</h2>
+<ol><li>Скажи, что сначала выделяешь сущности, потом атрибуты, потом связи.</li><li>Нарисуй прямоугольники сущностей и подпиши кардинальность.</li><li>Отдельно объясни, почему для «клиент — занятие» нужна промежуточная таблица.</li><li>Покажи, где хранится доход и как печатается абонемент.</li><li>В конце проверь 3НФ и назови внешние ключи.</li></ol>
+<h2 id="chastye-oshibki">Частые ошибки</h2>
+<ul><li>не выделить сущность-событие «занятие» или «платёж»;</li><li>хранить имя тренера прямо в занятии;</li><li>сделать одну таблицу «услуги» с кучей пустых столбцов под каждый тип;</li><li>забыть промежуточную таблицу для записи на занятие;</li><li>не учитывать дорожки бассейна;</li><li>хранить только текущую цену услуги и терять историю продаж;</li><li>не связать платежи с абонементами и арендой.</li></ul>
+<h2 id="summary">Быстрое повторение</h2>
+<div class="table-wrap"><table><thead><tr><th>Что спросят</th><th>Что ответить</th></tr></thead><tbody><tr><td>Главные сущности</td><td>Клиент, тренер, зал, услуга, абонемент, занятие, запись, платёж.</td></tr><tr><td>Связь M:N</td><td>Клиент и занятие — через таблицу записи; клиент и сеанс бассейна — аналогично.</td></tr><tr><td>Доход</td><td>Абонементы, разовые занятия, солярий, аренда; фактические поступления — в платежах.</td></tr><tr><td>Абонемент</td><td>Номер, клиент, услуга, срок, цена, остаток, статус.</td></tr><tr><td>Нормализация</td><td>3НФ: атомарность, полная зависимость от ключа, отсутствие транзитивных зависимостей.</td></tr></tbody></table></div>
+</main>
+<footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
+<button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">
+  <span class="theme-icon" aria-hidden="true">☾</span>
+  <span class="theme-label">Тёмная тема</span>
+</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  var key = 'exam-theme';
+  function isDark() { return root.dataset.theme === 'dark'; }
+  function render() {
+    var dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function save(t) {
+    try { localStorage.setItem(key, t); } catch (e) {}
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    save(next);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

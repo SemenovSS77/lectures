@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+audio/cache/
+audio/.tmp/
+audio/andrew/
+audio.html
+*.pdf
+*.docx

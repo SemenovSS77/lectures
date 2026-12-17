@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Основы БД — Подготовка к экзамену по БД</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exam-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8; --accent-soft:#eff6ff;
+  --line:#e5e7eb; --paper:#eef2f7; --card:#ffffff;
+  --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+  --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+  --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+  --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+  --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+  --note-bg:#fffbeb; --note-border:#fde68a;
+  --btn-ink:#ffffff; --accent-strong:#1e40af;
+  --mark-bg:#fde68a; --mark-ink:#1f2937;
+}
+
+html[data-theme="dark"]{
+  --ink:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554;
+  --line:#334155; --paper:#0b1120; --card:#111827;
+  --min:#34d399; --min-bg:#0f2e24; --plus:#60a5fa; --plus-bg:#10233f;
+  --lead:#cbd5e1; --bar-bg:#1e293b; --badge-bg:#1e293b; --badge-ink:#94a3b8;
+  --source-bg:#0f172a; --source-border:#475569; --source-ink:#94a3b8;
+  --add-bg:#2a1a0f; --add-border:#f97316; --add-ink:#fdba74;
+  --code-bg:#0f172a; --pre-bg:#0b1220; --th-bg:#0f172a;
+  --note-bg:#2a2410; --note-border:#a16207;
+  --btn-ink:#0b1120; --accent-strong:#3b82f6;
+  --mark-bg:#854d0e; --mark-ink:#fff7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:130px}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+  max-width:900px; margin:0 auto; padding:14px 24px 0;
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  font-size:14px; color:var(--muted);
+}
+.topbar a{font-weight:600}
+.page{
+  max-width:900px; margin:18px auto 40px; background:var(--card);
+  padding:44px 52px 56px; border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.06);
+}
+h1{font-size:2rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+h2{
+  font-size:1.32rem; line-height:1.3; margin:2.4rem 0 .8rem;
+  padding-top:1.2rem; border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.1rem; margin:1.6rem 0 .5rem}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0; padding-left:1.5rem}
+li{margin:.28rem 0}
+strong{font-weight:650}
+code{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:5px;
+  padding:.08em .35em; font-size:.9em;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+pre{
+  background:var(--pre-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow:auto; line-height:1.5; margin:1rem 0;
+}
+pre code{background:none; border:0; padding:0; font-size:.88em; white-space:pre}
+blockquote{
+  margin:1rem 0; padding:.4rem 0 .4rem 1rem; border-left:3px solid var(--line);
+  color:var(--muted);
+}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
+th{background:var(--th-bg); font-weight:650}
+.callout{
+  border-left:4px solid; border-radius:10px; padding:14px 18px; margin:1.1rem 0;
+  break-inside:avoid;
+}
+.callout p{margin:.3rem 0}
+.callout-title{
+  font-size:.74rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout.min{background:var(--min-bg); border-color:var(--min)}
+.callout.min .callout-title{color:var(--min)}
+.callout.plus{background:var(--plus-bg); border-color:var(--plus)}
+.callout.plus .callout-title{color:var(--plus)}
+.callout.source{background:var(--source-bg); border-color:var(--source-border)}
+.callout.source .callout-title{color:var(--source-ink)}
+.callout.add{background:var(--add-bg); border-color:var(--add-border)}
+.callout.add .callout-title{color:var(--add-ink)}
+.footer{
+  max-width:900px; margin:0 auto 32px; padding:0 24px;
+  font-size:13px; color:var(--muted); text-align:center;
+}
+.theme-toggle{
+  position:fixed; right:20px; bottom:20px; z-index:50;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:.82rem; font-weight:650; cursor:pointer;
+  box-shadow:0 6px 20px rgba(15,23,42,.12);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle .theme-icon{font-size:1rem; line-height:1}
+.theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* index */
+.hero{padding-bottom:8px}
+.eyebrow{
+  font-size:.76rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+.lead{font-size:1.06rem; color:var(--lead); max-width:640px}
+.progress{
+  display:flex; align-items:center; gap:14px; margin:1.6rem 0 .4rem;
+  font-size:.9rem; color:var(--muted);
+}
+.bar{flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:linear-gradient(90deg,#1d4ed8,#3b82f6); border-radius:99px}
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:1.2rem 0 2rem}
+.card{
+  border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  background:var(--card); transition:border-color .15s, box-shadow .15s;
+}
+.card.ready:hover{border-color:var(--accent); box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.card h3{margin:0 0 4px; font-size:1.02rem}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+.badge{
+  display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px; margin-bottom:10px;
+}
+.badge.ready{background:var(--min-bg); color:var(--min)}
+.badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
+.card.soon{opacity:.72}
+.plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
+.note{
+  background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
+  padding:14px 18px; font-size:.92rem; margin:1.2rem 0;
+}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0}
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:9px; font-weight:650;
+  font-size:.92rem; border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-ink)}
+.btn.primary:hover{background:var(--accent-strong); text-decoration:none}
+
+/* site search */
+.search{position:relative; max-width:640px; margin:1.4rem 0 .2rem}
+.search-box{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card);
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{flex:none; color:var(--muted)}
+.search-box:focus-within .search-icon{color:var(--accent)}
+.search-input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; padding:2px 0;
+}
+.search-input::placeholder{color:var(--muted); opacity:.85}
+.search-kbd{
+  flex:none; font:inherit; font-size:.72rem; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+  padding:1px 7px; background:var(--th-bg);
+}
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:80;
+  margin:0; padding:6px; list-style:none; max-height:min(70vh, 460px); overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.search-results[hidden]{display:none}
+.search-results li{margin:0}
+.search-results a{display:block; padding:9px 12px; border-radius:8px; color:var(--ink)}
+.search-results li.active a,.search-results a:hover{background:var(--accent-soft); text-decoration:none}
+.search-results mark{background:var(--mark-bg); color:var(--mark-ink); border-radius:3px; padding:0 1px}
+.sr-title{display:block; font-weight:650; font-size:.95rem; line-height:1.35}
+.sr-meta{display:block; font-size:.78rem; color:var(--muted); margin-top:2px}
+.sr-snippet{display:block; font-size:.82rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.search-empty{padding:10px 12px; font-size:.9rem; color:var(--muted)}
+
+/* chapter audio player */
+.chapter-audio{
+  position:sticky; top:0; z-index:60; max-width:900px; margin:18px auto 0;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px 14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.12);
+}
+.ca-top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.ca-badge{
+  display:inline-block; font-size:.7rem; font-weight:750; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px;
+  background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+}
+.ca-now{
+  flex:1; min-width:120px; font-weight:650; font-size:.94rem;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ca-open{font-size:.8rem; white-space:nowrap}
+.ca-controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ca-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:8px; padding:7px 11px; font:inherit; font-weight:650; cursor:pointer;
+}
+.ca-btn:hover{border-color:var(--accent)}
+.ca-btn.play{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); min-width:42px}
+.ca-track{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.84rem;
+  max-width:340px;
+}
+#ca-seek{flex:1; min-width:120px; accent-color:var(--accent)}
+.ca-time{
+  font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ca-speed{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.8rem;
+}
+
+@media (max-width:700px){
+  .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 16px 0}
+  .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
+  html{scroll-padding-top:190px}
+  .chapter-audio{margin:10px 10px 0; padding:10px 12px 12px; border-radius:10px}
+  .ca-now{min-width:100%; order:3; white-space:normal}
+  .ca-track{max-width:none; width:100%; order:2}
+  #ca-seek{min-width:80px}
+  .search-kbd{display:none}
+}
+
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  html[data-theme="dark"]{
+    --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8;
+    --line:#e5e7eb; --paper:#ffffff; --card:#ffffff;
+    --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+    --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+    --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+    --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+    --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+    --note-bg:#fffbeb; --note-border:#fde68a;
+    --btn-ink:#ffffff; --accent-strong:#1e40af;
+    --mark-bg:#fde68a; --mark-ink:#1f2937;
+  }
+  body{background:#fff; font-size:11pt; line-height:1.5; color:#1f2937}
+  .page{max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; background:#fff}
+  .topbar,.footer,.no-print,.theme-toggle,.chapter-audio,.search{display:none!important}
+  h1{font-size:20pt}
+  h2{font-size:14pt; break-after:avoid}
+  h3{break-after:avoid}
+  p,li{orphans:3; widows:3}
+  .callout,table,pre,blockquote{break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+  .print-section{break-before:page}
+  .print-section:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">← Все материалы</a><span>Вопросы 1–6</span></nav>
+
+<div class="chapter-audio no-print" id="chapter-audio">
+  <div class="ca-top">
+    <span class="ca-badge">Аудио · Светлана</span>
+    <span class="ca-now" id="ca-now">Введение</span>
+    <a class="ca-open" href="../audio/svetlana/01_osnovy_bd/01_osnovy_bd.mp3" download>Скачать MP3</a>
+  </div>
+  <div class="ca-controls">
+    <button class="ca-btn" id="ca-prev" type="button" aria-label="Предыдущая">◀</button>
+    <button class="ca-btn play" id="ca-play" type="button" aria-label="Играть">▶</button>
+    <button class="ca-btn" id="ca-next" type="button" aria-label="Следующая">▶|</button>
+    <select class="ca-track" id="ca-track" aria-label="Дорожка"><option value="0">Введение</option><option value="1">Вопрос 1. Базы данных и информационные системы</option><option value="2">Вопрос 2. Банк данных и его компоненты</option><option value="3">Вопрос 3. Архитектура информационной системы</option><option value="4">Вопрос 4. Системы управления базами данных</option><option value="5">Вопрос 5. Способы разработки и выполнения приложений</option><option value="6">Вопрос 6. Схема обмена данными при работе с БД</option><option value="7">Быстрое повторение</option></select>
+    <input id="ca-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка">
+    <span class="ca-time" id="ca-time">0:00 / 0:00</span>
+    <select class="ca-speed" id="ca-speed" aria-label="Скорость">
+      <option value="0.75">0.75×</option>
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </div>
+  <audio id="ca-audio" preload="metadata"></audio>
+</div>
+<script>window.__CHAPTER_AUDIO__ = {"chapter": "01_osnovy_bd", "voice": "Светлана", "tracks": [{"title": "Введение", "file": "../audio/svetlana/01_osnovy_bd/00_intro.mp3", "duration": 12.7, "anchor": ""}, {"title": "Вопрос 1. Базы данных и информационные системы", "file": "../audio/svetlana/01_osnovy_bd/01_vopros_1.mp3", "duration": 231.4, "anchor": "vopros-1"}, {"title": "Вопрос 2. Банк данных и его компоненты", "file": "../audio/svetlana/01_osnovy_bd/02_vopros_2.mp3", "duration": 223.3, "anchor": "vopros-2"}, {"title": "Вопрос 3. Архитектура информационной системы", "file": "../audio/svetlana/01_osnovy_bd/03_vopros_3.mp3", "duration": 261.8, "anchor": "vopros-3"}, {"title": "Вопрос 4. Системы управления базами данных", "file": "../audio/svetlana/01_osnovy_bd/04_vopros_4.mp3", "duration": 272.4, "anchor": "vopros-4"}, {"title": "Вопрос 5. Способы разработки и выполнения приложений", "file": "../audio/svetlana/01_osnovy_bd/05_vopros_5.mp3", "duration": 305.1, "anchor": "vopros-5"}, {"title": "Вопрос 6. Схема обмена данными при работе с БД", "file": "../audio/svetlana/01_osnovy_bd/06_vopros_6.mp3", "duration": 248.3, "anchor": "vopros-6"}, {"title": "Быстрое повторение", "file": "../audio/svetlana/01_osnovy_bd/07_summary.mp3", "duration": 82.4, "anchor": "summary"}]};</script>
+<script>
+(function(){
+  var data = window.__CHAPTER_AUDIO__;
+  if (!data || !data.tracks || !data.tracks.length) return;
+
+  var audio = document.getElementById('ca-audio');
+  var playBtn = document.getElementById('ca-play');
+  var prevBtn = document.getElementById('ca-prev');
+  var nextBtn = document.getElementById('ca-next');
+  var select = document.getElementById('ca-track');
+  var seek = document.getElementById('ca-seek');
+  var timeEl = document.getElementById('ca-time');
+  var nowEl = document.getElementById('ca-now');
+  var speedEl = document.getElementById('ca-speed');
+  var current = 0;
+  var pendingTime = 0;
+  var lastSaved = 0;
+  var storageKey = 'exam-chapter-audio-' + data.chapter;
+
+  function fmt(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        track: current,
+        time: audio.currentTime || 0
+      }));
+    } catch(e){}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(storageKey);
+      if (!raw) return {track: 0, time: 0};
+      var s = JSON.parse(raw);
+      var track = Number(s.track);
+      if (!isFinite(track)) track = 0;
+      track = Math.max(0, Math.min(data.tracks.length - 1, track));
+      return {track: track, time: Number(s.time) || 0};
+    } catch(e){
+      return {track: 0, time: 0};
+    }
+  }
+
+  function setActive(){
+    select.value = String(current);
+    nowEl.textContent = data.tracks[current].title;
+  }
+
+  function load(i, autoplay, scroll){
+    current = (i + data.tracks.length) % data.tracks.length;
+    var track = data.tracks[current];
+    audio.src = track.file;
+    audio.load();
+    pendingTime = 0;
+    setActive();
+    if (scroll && track.anchor) {
+      var el = document.getElementById(track.anchor);
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    if (autoplay) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+  }
+
+  function toggle(){
+    if (!audio.src) {
+      load(current, true, false);
+      return;
+    }
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){});
+    } else {
+      audio.pause();
+    }
+  }
+
+  function updatePlay(){
+    playBtn.textContent = audio.paused ? '▶' : '❚❚';
+    playBtn.setAttribute('aria-label', audio.paused ? 'Играть' : 'Пауза');
+  }
+
+  function updateTime(){
+    var duration = audio.duration || data.tracks[current].duration || 0;
+    timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(duration);
+    if (duration > 0) seek.value = String(Math.round(audio.currentTime / duration * 1000));
+  }
+
+  audio.addEventListener('loadedmetadata', function(){
+    if (pendingTime > 0 && pendingTime < (audio.duration || 0) - 2) {
+      audio.currentTime = pendingTime;
+    }
+    pendingTime = 0;
+    updateTime();
+  });
+
+  audio.addEventListener('timeupdate', function(){
+    updateTime();
+    var now = Date.now();
+    if (now - lastSaved > 3000) {
+      lastSaved = now;
+      save();
+    }
+  });
+
+  audio.addEventListener('play', updatePlay);
+  audio.addEventListener('pause', function(){ updatePlay(); save(); });
+  audio.addEventListener('ended', function(){
+    save();
+    if (current < data.tracks.length - 1) {
+      load(current + 1, true, true);
+    } else {
+      audio.currentTime = 0;
+      updatePlay();
+    }
+  });
+
+  playBtn.addEventListener('click', toggle);
+  prevBtn.addEventListener('click', function(){
+    if (audio.currentTime > 5) {
+      audio.currentTime = 0;
+    } else {
+      load(current - 1, !audio.paused, true);
+    }
+  });
+  nextBtn.addEventListener('click', function(){
+    load(current + 1, !audio.paused, true);
+  });
+  select.addEventListener('change', function(){
+    load(Number(select.value), true, true);
+  });
+  seek.addEventListener('input', function(){
+    var duration = audio.duration || 0;
+    if (duration > 0) audio.currentTime = Number(seek.value) / 1000 * duration;
+  });
+  speedEl.addEventListener('change', function(){
+    audio.playbackRate = parseFloat(speedEl.value);
+    try { localStorage.setItem('exam-audio-speed', speedEl.value); } catch(e){}
+  });
+  window.addEventListener('beforeunload', save);
+
+  try {
+    var speed = localStorage.getItem('exam-audio-speed');
+    if (speed) {
+      speedEl.value = speed;
+      audio.playbackRate = parseFloat(speed);
+    }
+  } catch(e){}
+
+  var saved = restoreState();
+  load(saved.track, false, false);
+  pendingTime = saved.time;
+  updatePlay();
+  updateTime();
+})();
+</script>
+
+<main class="page">
+<h1>Основы БД и информационных систем</h1>
+<blockquote><p>Вопросы 1–6. Полные ответы: определения, состав, классификация, механизм работы и примеры.</p></blockquote>
+<h2 id="vopros-1">Вопрос 1. Базы данных и информационные системы</h2>
+<p><strong>Определение.</strong> База данных (БД) — организованная совокупность структурированных данных, хранящихся на машинном носителе и предназначенных для коллективного использования. Информационная система (ИС) — совокупность данных, программ, технических средств, людей и регламентов, предназначенная для сбора, хранения, обработки и выдачи информации.</p>
+<p><strong>Ключевые понятия:</strong></p>
+<ul><li><strong>данные</strong> — факты, сведения, показатели, зафиксированные в форме, пригодной для обработки, передачи и хранения с помощью ЭВМ;</li><li><strong>информация</strong> — данные, осмысленные в контексте и уменьшающие неопределённость;</li><li><strong>знания</strong> — результат познания действительности, подтверждённый практикой; выявленные закономерности и связи, позволяющие принимать решения.</li></ul>
+<p>Данные сами по себе не имеют смысла, пока пользователь не задаст им структуру. Цепочка «данные → информация → знания» показывает, как ИС превращает сырые сведения в полезный результат.</p>
+<p><strong>Связь БД и ИС.</strong> БД хранит данные, а ИС обеспечивает работу с ними. ИС = БД + СУБД + приложения + пользователи + регламенты + технические средства. БД — ядро системы, но сама по себе не решает прикладных задач.</p>
+<p><strong>Функции ИС:</strong></p>
+<ol><li>Сбор и регистрация данных.</li><li>Хранение данных.</li><li>Поиск и выборка.</li><li>Обработка и преобразование.</li><li>Передача данных.</li><li>Выдача информации пользователю.</li><li>Защита данных и разграничение доступа.</li><li>Контроль целостности и актуальности.</li></ol>
+<p><strong>Состав ИС.</strong> Выделяют две части:</p>
+<ul><li><strong>функциональная</strong> — подсистемы по функциям управления (планирование, учёт, анализ, регулирование) или по объектам (персонал, финансы, склад, производство);</li><li><strong>обеспечивающая</strong> — информационное (данные и БД), программное (СУБД и приложения), техническое (серверы, ПК, сеть), математическое (алгоритмы и модели), организационное (персонал и инструкции), правовое (нормы работы), лингвистическое (языки и классификаторы).</li></ul>
+<p><strong>Классификация ИС:</strong></p>
+<ul><li>по степени автоматизации — ручные, автоматизированные, автоматические;</li><li>по характеру данных — фактографические (конкретные факты: операции, склад) и документальные (документы: архив, библиотека);</li><li>по масштабу — персональные, групповые, корпоративные;</li><li>по сфере — экономические, медицинские, учебные, научные, военные;</li><li>по режиму работы — пакетные, интерактивные, реального времени.</li></ul>
+<p><strong>Пример.</strong> Банковская ИС: БД клиентов, счетов и операций; СУБД; приложение операциониста; служба поддержки; регламенты доступа. Другие примеры — 1С, Moodle, интернет-магазин.</p>
+<p><strong>Не путать.</strong> БД — это данные. СУБД — программа для работы с данными. ИС — всё вместе, включая людей и правила.</p>
+<h2 id="vopros-2">Вопрос 2. Банк данных и его компоненты</h2>
+<p><strong>Определение.</strong> Банк данных (БнД) — комплекс взаимосвязанных средств: баз данных, СУБД, приложений, технических и организационно-методических средств, предназначенный для централизованного накопления и коллективного использования данных.</p>
+<p><strong>Отличие от БД и СУБД.</strong> БД — это только данные. СУБД — программный инструмент. Банк данных — организационно-техническая система, которая включает и данные, и инструменты, и людей, и правила работы.</p>
+<p><strong>Компоненты:</strong></p>
+<ol><li><strong>Базы данных</strong> — одна или несколько, возможно разных моделей.</li><li><strong>СУБД</strong> — управление хранением, доступом, транзакциями, защитой.</li><li><strong>Словарь данных (метаданные, каталог)</strong> — подсистема для централизованного хранения информации о структурах данных, взаимосвязях файлов БД, типах данных и форматах их представления, принадлежности данных пользователям, кодах защиты и паролях доступа.</li><li><strong>Приложения и средства разработки</strong> — программы, через которые работают пользователи.</li><li><strong>Технические средства</strong> — серверы, диски, сеть, резервные носители.</li><li><strong>Персонал</strong> — администратор банка данных, разработчики, конечные пользователи.</li><li><strong>Организационно-методическое и правовое обеспечение</strong> — инструкции, регламенты, приказы, нормы защиты информации.</li><li><strong>Языковые средства</strong> — языки описания данных, запросов и манипулирования.</li></ol>
+<p><strong>Роли персонала.</strong> Администратор БД отвечает за проектирование структуры, безопасность, резервное копирование, производительность и восстановление. Разработчики создают приложения. Конечные пользователи работают с данными через интерфейс.</p>
+<p><strong>Требования к банку данных:</strong></p>
+<ul><li>адекватность предметной области;</li><li>целостность и согласованность данных;</li><li>безопасность и разграничение доступа;</li><li>доступность и устойчивость к сбоям;</li><li>восстанавливаемость;</li><li>производительность при многопользовательской работе;</li><li>масштабируемость;</li><li>открытость для подключения новых приложений.</li></ul>
+<p><strong>Классификация банков данных:</strong></p>
+<ul><li>по распределённости — централизованные и распределённые;</li><li>по масштабу — локальные, корпоративные, отраслевые, национальные;</li><li>по режиму доступа — однопользовательские и многопользовательские;</li><li>по характеру данных — фактографические и документальные.</li></ul>
+<p><strong>Схема состава:</strong></p>
+<pre><code>Банк данных
+├─ база (или базы) данных
+├─ СУБД
+├─ словарь данных (метаданные)
+├─ администратор
+├─ вычислительная система
+└─ обслуживающий персонал</code></pre>
+<p><strong>Пример.</strong> Банк данных вуза: БД студентов и оценок, СУБД PostgreSQL, словарь данных, администратор БД, серверы и персонал деканата.</p>
+<p><strong>Не путать.</strong> Банк данных — не синоним БД и не синоним СУБД. Это более широкая система; на вопрос «из чего состоит банк данных» нужно перечислять компоненты, а не только таблицы.</p>
+<h2 id="vopros-3">Вопрос 3. Архитектура информационной системы</h2>
+<p><strong>Определение.</strong> Архитектура ИС — совокупность компонентов системы и связей между ними, задающая структуру и принципы работы.</p>
+<p><strong>Логические уровни:</strong></p>
+<ol><li><strong>Представление</strong> — интерфейс пользователя: браузер, форма, мобильное приложение.</li><li><strong>Бизнес-логика</strong> — правила обработки, расчёты, проверки, сценарии.</li><li><strong>Данные</strong> — СУБД и БД.</li><li><strong>Инфраструктура</strong> — сеть, серверы, хранилища, средства защиты.</li></ol>
+<p><strong>Основные виды архитектуры:</strong></p>
+<ul><li><strong>Локальная</strong> — всё работает на одном компьютере. Схема: клиентское приложение ↔ процессор БД ↔ БД.</li><li><strong>Файл-сервер</strong> — БД лежит на файловом сервере, приложения на клиентских ПК. Пока один работает с файлом, другие могут быть заблокированы. Высокая нагрузка на сеть, слабый контроль целостности.</li><li><strong>Клиент-сервер</strong> — клиентское приложение обращается к серверу БД; сервер выполняет запросы и управляет данными.</li><li><strong>Трёхзвенная</strong> — клиент → сервер приложений → сервер БД. Бизнес-логика отделена от интерфейса и данных.</li><li><strong>Многоуровневая, веб</strong> — браузер → веб-сервер → сервер приложений → БД; дальше API, кэши, очереди, микросервисы.</li><li><strong>Облачная и микросервисная</strong> — отдельные сервисы со своими БД и API; выше гибкость и масштабируемость, но сложнее эксплуатация.</li></ul>
+<p><strong>Схема трёхзвенной архитектуры:</strong></p>
+<pre><code>Клиент (браузер или форма)
+        ↓ HTTPS
+Сервер приложений (бизнес-логика)
+        ↓ SQL
+Сервер БД (СУБД + БД)</code></pre>
+<p><strong>Что делает каждое звено:</strong></p>
+<ul><li>клиент — ввод, отображение, первичная проверка;</li><li>сервер приложений — бизнес-правила, транзакции, права доступа, взаимодействие с БД;</li><li>сервер БД — хранение, целостность, выполнение запросов, блокировки, восстановление.</li></ul>
+<p><strong>Сравнение архитектур:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Файл-сервер</th><th>Клиент-сервер</th><th>Трёхзвенная</th></tr></thead><tbody><tr><td>Где данные</td><td>файл на сервере</td><td>сервер БД</td><td>сервер БД</td></tr><tr><td>Где бизнес-логика</td><td>на клиенте</td><td>на клиенте</td><td>на сервере приложений</td></tr><tr><td>Нагрузка на сеть</td><td>высокая</td><td>средняя</td><td>низкая</td></tr><tr><td>Безопасность</td><td>низкая</td><td>средняя</td><td>высокая</td></tr><tr><td>Масштабируемость</td><td>плохая</td><td>ограниченная</td><td>хорошая</td></tr><tr><td>Обновление приложения</td><td>на каждом ПК</td><td>на каждом ПК</td><td>централизованно</td></tr><tr><td>Сложность</td><td>низкая</td><td>средняя</td><td>выше</td></tr></tbody></table></div>
+<p><strong>Пример.</strong> Интернет-магазин: браузер покупателя, сервер приложений с корзиной и заказами, сервер БД с товарами и платежами. Банковская ИС — типичный пример трёхзвенной архитектуры с повышенными требованиями к безопасности.</p>
+<p><strong>Не путать.</strong> Архитектура ИС (уровни клиент — приложение — данные) и архитектура СУБД (внешний, концептуальный, внутренний уровни) — разные вещи. Если спросят про архитектуру СУБД, там речь о трёх уровнях представления данных, а не о клиент-серверных звеньях.</p>
+<h2 id="vopros-4">Вопрос 4. Системы управления базами данных</h2>
+<p><strong>Определение.</strong> СУБД — комплекс программных и языковых средств, предназначенных для создания, ведения и совместного использования БД многими пользователями.</p>
+<p><strong>Место СУБД.</strong> Пользователь работает с приложением, приложение отправляет запросы в СУБД, СУБД читает и изменяет данные в БД. СУБД скрывает от приложения физическое расположение файлов, страниц и индексов.</p>
+<p><strong>Основные функции:</strong></p>
+<ol><li>Управление данными во внешней памяти: файлы, страницы, размещение.</li><li>Управление буферами оперативной памяти: кэширование страниц.</li><li>Управление транзакциями: фиксация, откат, изоляция.</li><li>Журнализация и восстановление после сбоев.</li><li>Поддержка языков БД: DDL (структура), DML (данные), DCL (права), TCL (транзакции).</li><li>Обеспечение целостности: ограничения, ключи, проверки.</li><li>Обеспечение безопасности: пользователи, роли, права.</li><li>Параллельный доступ и блокировки.</li><li>Оптимизация запросов и ведение статистики.</li></ol>
+<p><strong>Состав СУБД:</strong></p>
+<ul><li>ядро — управление данными и транзакциями;</li><li>процессор языка SQL — разбор и планирование запросов;</li><li>менеджер буферов — кэш страниц;</li><li>менеджер данных — работа с файлами и индексами;</li><li>подсистема журналирования — запись изменений для восстановления;</li><li>словарь метаданных — описание схемы, прав, статистики;</li><li>утилиты — резервное копирование, восстановление, импорт, экспорт;</li><li>средства администрирования.</li></ul>
+<p><strong>Классификация СУБД:</strong></p>
+<ul><li>по модели данных — иерархические, сетевые, реляционные, объектно-ориентированные, объектно-реляционные, NoSQL, мультимодельные;</li><li>по архитектуре — встраиваемые (SQLite), настольные (Access), клиент-серверные (PostgreSQL, MySQL, Oracle, SQL Server), распределённые;</li><li>по назначению — OLTP (операционная обработка), OLAP (аналитика), HTAP (смешанные);</li><li>по лицензии — коммерческие, открытые, бесплатные.</li></ul>
+<p><strong>Транзакции и ACID.</strong> Транзакция — неделимая последовательность операций. Свойства ACID:</p>
+<ul><li><strong>Atomicity</strong> — всё или ничего;</li><li><strong>Consistency</strong> — переход из одного согласованного состояния в другое;</li><li><strong>Isolation</strong> — параллельные транзакции не видят промежуточных результатов друг друга;</li><li><strong>Durability</strong> — после фиксации изменения сохраняются даже при сбое.</li></ul>
+<p><strong>Сравнение настольных и серверных СУБД:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Настольные</th><th>Серверные</th></tr></thead><tbody><tr><td>Пользователи</td><td>обычно один</td><td>много одновременно</td></tr><tr><td>Установка</td><td>на каждый ПК</td><td>на сервере</td></tr><tr><td>Производительность</td><td>ограниченная</td><td>высокая</td></tr><tr><td>Безопасность</td><td>базовая</td><td>развитая</td></tr><tr><td>Примеры</td><td>Access, SQLite</td><td>PostgreSQL, MySQL, Oracle, SQL Server</td></tr></tbody></table></div>
+<p><strong>Примеры.</strong> PostgreSQL — серверная реляционная СУБД с транзакциями и ACID. SQLite — встраиваемая: работает как библиотека внутри приложения. MongoDB — документная NoSQL-СУБД.</p>
+<p><strong>Не путать.</strong> СУБД — не база данных и не язык SQL. База данных — данные, СУБД — программа, SQL — язык запросов. Приложение — отдельная программа, которая использует СУБД.</p>
+<h2 id="vopros-5">Вопрос 5. Способы разработки и выполнения приложений</h2>
+<p><strong>Определение.</strong> Приложение БД — программа, которая обращается к данным через СУБД и реализует функции пользователя. В вопросе важно разделить две вещи: как приложение разрабатывают и где и как оно выполняется.</p>
+<p><strong>Способы разработки:</strong></p>
+<ol><li><strong>Встроенные средства СУБД</strong> — формы, отчёты, макросы, конструкторы (MS Access, Oracle APEX). Быстро, но ограниченно.</li><li><strong>Классическое программирование</strong> — C#, Java, Python, C++ с драйвером БД и SQL в коде. Гибко, но требует навыков.</li><li><strong>ORM</strong> — отображение таблиц в объекты (Entity Framework, Hibernate, SQLAlchemy). Ускоряет разработку, но может скрывать неэффективные запросы.</li><li><strong>Веб-фреймворки</strong> — Django, ASP.NET, Spring, Laravel. Приложение работает в браузере, логика на сервере.</li><li><strong>Клиент-серверные приложения</strong> — толстый клиент на ПК плюс сервер БД.</li><li><strong>Low-code и конструкторы</strong> — приложение собирается из блоков по модели данных.</li><li><strong>Генераторы по схеме БД</strong> — автоматическое создание форм и отчётов.</li></ol>
+<p><strong>Технологии доступа к данным:</strong></p>
+<ul><li>ODBC — универсальный интерфейс для разных СУБД;</li><li>JDBC — доступ из Java;</li><li>ADO.NET — доступ из .NET;</li><li>OLE DB — старый интерфейс Microsoft;</li><li>нативные драйверы — максимальная производительность;</li><li>REST и gRPC API — доступ через сервисы.</li></ul>
+<p><strong>Способы выполнения:</strong></p>
+<ul><li><strong>Интерпретация SQL</strong> — запрос разбирается и выполняется сервером БД.</li><li><strong>Хранимые процедуры, функции, триггеры</strong> — код хранится и выполняется внутри БД; меньше сетевого трафика, но сложнее сопровождать.</li><li><strong>Компилируемые приложения</strong> — код транслируется в машинный код или байт-код.</li><li><strong>Веб-приложения</strong> — код выполняется на сервере, клиент получает HTML или данные через API.</li><li><strong>Пакетный режим</strong> — обработка порциями, без участия пользователя.</li><li><strong>Интерактивный режим</strong> — работа в реальном времени.</li></ul>
+<p><strong>Схема доступа к данным:</strong></p>
+<pre><code>Приложение
+    ↓ вызов драйвера
+Драйвер (ODBC, JDBC, ADO.NET)
+    ↓ SQL
+СУБД
+    ↓
+База данных</code></pre>
+<p><strong>ORM: плюсы и минусы.</strong> ORM связывает таблицы с классами и объектами приложения. Плюсы: меньше рутинного кода, удобная объектная модель, ускорение разработки. Минусы: скрывает особенности СУБД, может порождать неэффективные запросы, добавляет сложность и не заменяет понимание SQL.</p>
+<p><strong>Сравнение подходов:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Подход</th><th>Скорость разработки</th><th>Гибкость</th><th>Производительность</th><th>Сопровождение</th></tr></thead><tbody><tr><td>Встроенные средства СУБД</td><td>высокая</td><td>низкая</td><td>средняя</td><td>простое</td></tr><tr><td>Классический код</td><td>средняя</td><td>высокая</td><td>высокая</td><td>сложнее</td></tr><tr><td>ORM</td><td>высокая</td><td>средняя</td><td>часто ниже</td><td>среднее</td></tr><tr><td>Хранимые процедуры</td><td>средняя</td><td>средняя</td><td>высокая</td><td>сложное</td></tr><tr><td>Low-code</td><td>очень высокая</td><td>низкая</td><td>средняя</td><td>простое</td></tr></tbody></table></div>
+<p><strong>Пример.</strong> Python + psycopg2 + PostgreSQL: приложение формирует SQL, драйвер передаёт его СУБД, результат возвращается в виде строк. Веб-магазин на Django: браузер → сервер приложений → ORM → PostgreSQL.</p>
+<p><strong>Не путать.</strong> ORM не отменяет SQL: она генерирует запросы, и их всё равно нужно понимать. Хранимая процедура — это код в БД, а не отдельное приложение. Драйвер — не СУБД, а посредник для подключения.</p>
+<h2 id="vopros-6">Вопрос 6. Схема обмена данными при работе с БД</h2>
+<p><strong>Общая схема:</strong></p>
+<pre><code>Пользователь
+    ↓ ввод
+Приложение (клиент)
+    ↓ SQL-запрос
+Драйвер или API (ODBC, JDBC, ADO.NET)
+    ↓
+СУБД: разбор → оптимизация → выполнение
+    ↓
+Буферный кэш ↔ файлы БД и журнал
+    ↓ результат (таблица)
+Приложение → Пользователь</code></pre>
+<p><strong>Уровни обмена:</strong></p>
+<ol><li><strong>Пользователь</strong> — вводит данные и видит результат.</li><li><strong>Приложение</strong> — формирует запрос, проверяет ввод, отображает ответ.</li><li><strong>Драйвер или API</strong> — передаёт запрос по сети и принимает результат.</li><li><strong>СУБД</strong> — разбирает, оптимизирует и выполняет запрос.</li><li><strong>База данных</strong> — хранит страницы данных, индексы и журнал.</li></ol>
+<p><strong>Что происходит с запросом:</strong></p>
+<ol><li>Приложение формирует SQL-запрос и передаёт его через драйвер.</li><li>СУБД проверяет права и синтаксис, разбирает запрос.</li><li>Оптимизатор выбирает план выполнения: индекс или полный перебор.</li><li>Исполнитель читает данные: сначала из кэша, при промахе — с диска.</li><li>Результат возвращается приложению в виде набора строк.</li><li>Изменения фиксируются в журнале и БД в рамках транзакции.</li></ol>
+<p><strong>Чтение и запись.</strong> При чтении СУБД ищет данные, при необходимости использует индекс и кэш, возвращает набор строк. При записи дополнительно проверяются ограничения, ставятся блокировки, изменения записываются в журнал, затем фиксируются командой COMMIT. При ошибке выполняется ROLLBACK.</p>
+<p><strong>Транзакция.</strong> Это последовательность операций, которая выполняется целиком или не выполняется вообще. Команды: BEGIN (начать), COMMIT (зафиксировать), ROLLBACK (отменить). Свойства ACID: атомарность, согласованность, изолированность, долговечность.</p>
+<p><strong>Блокировки и изоляция.</strong> Чтобы параллельные пользователи не мешали друг другу, СУБД ставит блокировки на строки или таблицы. Уровни изоляции: Read Uncommitted, Read Committed, Repeatable Read, Serializable. Чем выше уровень, тем меньше аномалий, но больше ожиданий. Возможна взаимная блокировка (deadlock), которую СУБД обнаруживает и отменяет одну из транзакций.</p>
+<p><strong>Кэш и журнал.</strong> Буферный кэш хранит часто используемые страницы в памяти. Журнал (WAL) позволяет восстановить данные после сбоя: сначала изменение пишется в журнал, потом в файлы БД.</p>
+<p><strong>Пример.</strong> Запрос <code>SELECT * FROM clients WHERE id = 5;</code> — СУБД находит строку по индексу, читает страницу из кэша или с диска и возвращает её приложению. Запрос <code>UPDATE clients SET phone = '...' WHERE id = 5;</code> дополнительно проверяет ограничения, ставит блокировку, пишет в журнал и фиксируется COMMIT.</p>
+<p><strong>Что может пойти не так.</strong> Таймаут, потеря соединения, deadlock, нехватка памяти, медленный запрос из-за отсутствия индекса. СУБД откатывает незавершённые транзакции и восстанавливается по журналу.</p>
+<p><strong>Не путать.</strong> Соединение (connection) — канал к БД. Транзакция — логическая единица работы. Запрос — команда SQL. Одно соединение может выполнить много транзакций и запросов.</p>
+<h2 id="summary">Быстрое повторение блока</h2>
+<div class="table-wrap"><table><thead><tr><th>Вопрос</th><th>Ответ в одном предложении</th></tr></thead><tbody><tr><td>1. БД и ИС</td><td>БД — организованные данные, ИС — система вместе с программами, людьми и регламентами; БД — ядро ИС.</td></tr><tr><td>2. Банк данных</td><td>Комплекс из БД, СУБД, метаданных, приложений, техники, персонала и правил.</td></tr><tr><td>3. Архитектура ИС</td><td>Уровни представления, бизнес-логики и данных; обычно три звена: клиент, сервер приложений, сервер БД.</td></tr><tr><td>4. СУБД</td><td>Программа для создания, ведения и использования БД: хранение, транзакции, целостность, безопасность, SQL.</td></tr><tr><td>5. Разработка приложений</td><td>Встроенные средства, языки программирования, ORM, веб-фреймворки, low-code; выполнение — на клиенте, сервере приложений или в БД.</td></tr><tr><td>6. Обмен данными</td><td>Пользователь → приложение → драйвер → СУБД → БД; запрос разбирается, оптимизируется, выполняется, результат возвращается.</td></tr></tbody></table></div>
+</main>
+<footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
+<button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">
+  <span class="theme-icon" aria-hidden="true">☾</span>
+  <span class="theme-label">Тёмная тема</span>
+</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  var key = 'exam-theme';
+  function isDark() { return root.dataset.theme === 'dark'; }
+  function render() {
+    var dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function save(t) {
+    try { localStorage.setItem(key, t); } catch (e) {}
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    save(next);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

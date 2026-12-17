@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Подготовка к экзамену по БД — Подготовка к экзамену по БД</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('exam-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (t === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8; --accent-soft:#eff6ff;
+  --line:#e5e7eb; --paper:#eef2f7; --card:#ffffff;
+  --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+  --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+  --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+  --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+  --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+  --note-bg:#fffbeb; --note-border:#fde68a;
+  --btn-ink:#ffffff; --accent-strong:#1e40af;
+  --mark-bg:#fde68a; --mark-ink:#1f2937;
+}
+
+html[data-theme="dark"]{
+  --ink:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --accent-soft:#172554;
+  --line:#334155; --paper:#0b1120; --card:#111827;
+  --min:#34d399; --min-bg:#0f2e24; --plus:#60a5fa; --plus-bg:#10233f;
+  --lead:#cbd5e1; --bar-bg:#1e293b; --badge-bg:#1e293b; --badge-ink:#94a3b8;
+  --source-bg:#0f172a; --source-border:#475569; --source-ink:#94a3b8;
+  --add-bg:#2a1a0f; --add-border:#f97316; --add-ink:#fdba74;
+  --code-bg:#0f172a; --pre-bg:#0b1220; --th-bg:#0f172a;
+  --note-bg:#2a2410; --note-border:#a16207;
+  --btn-ink:#0b1120; --accent-strong:#3b82f6;
+  --mark-bg:#854d0e; --mark-ink:#fff7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:130px}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{
+  max-width:900px; margin:0 auto; padding:14px 24px 0;
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  font-size:14px; color:var(--muted);
+}
+.topbar a{font-weight:600}
+.page{
+  max-width:900px; margin:18px auto 40px; background:var(--card);
+  padding:44px 52px 56px; border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.06);
+}
+h1{font-size:2rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+h2{
+  font-size:1.32rem; line-height:1.3; margin:2.4rem 0 .8rem;
+  padding-top:1.2rem; border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.1rem; margin:1.6rem 0 .5rem}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0; padding-left:1.5rem}
+li{margin:.28rem 0}
+strong{font-weight:650}
+code{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:5px;
+  padding:.08em .35em; font-size:.9em;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+pre{
+  background:var(--pre-bg); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; overflow:auto; line-height:1.5; margin:1rem 0;
+}
+pre code{background:none; border:0; padding:0; font-size:.88em; white-space:pre}
+blockquote{
+  margin:1rem 0; padding:.4rem 0 .4rem 1rem; border-left:3px solid var(--line);
+  color:var(--muted);
+}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
+th{background:var(--th-bg); font-weight:650}
+.callout{
+  border-left:4px solid; border-radius:10px; padding:14px 18px; margin:1.1rem 0;
+  break-inside:avoid;
+}
+.callout p{margin:.3rem 0}
+.callout-title{
+  font-size:.74rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout.min{background:var(--min-bg); border-color:var(--min)}
+.callout.min .callout-title{color:var(--min)}
+.callout.plus{background:var(--plus-bg); border-color:var(--plus)}
+.callout.plus .callout-title{color:var(--plus)}
+.callout.source{background:var(--source-bg); border-color:var(--source-border)}
+.callout.source .callout-title{color:var(--source-ink)}
+.callout.add{background:var(--add-bg); border-color:var(--add-border)}
+.callout.add .callout-title{color:var(--add-ink)}
+.footer{
+  max-width:900px; margin:0 auto 32px; padding:0 24px;
+  font-size:13px; color:var(--muted); text-align:center;
+}
+.theme-toggle{
+  position:fixed; right:20px; bottom:20px; z-index:50;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:.82rem; font-weight:650; cursor:pointer;
+  box-shadow:0 6px 20px rgba(15,23,42,.12);
+}
+.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle .theme-icon{font-size:1rem; line-height:1}
+.theme-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* index */
+.hero{padding-bottom:8px}
+.eyebrow{
+  font-size:.76rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+.lead{font-size:1.06rem; color:var(--lead); max-width:640px}
+.progress{
+  display:flex; align-items:center; gap:14px; margin:1.6rem 0 .4rem;
+  font-size:.9rem; color:var(--muted);
+}
+.bar{flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:linear-gradient(90deg,#1d4ed8,#3b82f6); border-radius:99px}
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:1.2rem 0 2rem}
+.card{
+  border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  background:var(--card); transition:border-color .15s, box-shadow .15s;
+}
+.card.ready:hover{border-color:var(--accent); box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.card h3{margin:0 0 4px; font-size:1.02rem}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+.badge{
+  display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px; margin-bottom:10px;
+}
+.badge.ready{background:var(--min-bg); color:var(--min)}
+.badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
+.card.soon{opacity:.72}
+.plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
+.note{
+  background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
+  padding:14px 18px; font-size:.92rem; margin:1.2rem 0;
+}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0}
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:9px; font-weight:650;
+  font-size:.92rem; border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-ink)}
+.btn.primary:hover{background:var(--accent-strong); text-decoration:none}
+
+/* site search */
+.search{position:relative; max-width:640px; margin:1.4rem 0 .2rem}
+.search-box{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card);
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{flex:none; color:var(--muted)}
+.search-box:focus-within .search-icon{color:var(--accent)}
+.search-input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; padding:2px 0;
+}
+.search-input::placeholder{color:var(--muted); opacity:.85}
+.search-kbd{
+  flex:none; font:inherit; font-size:.72rem; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+  padding:1px 7px; background:var(--th-bg);
+}
+.search-results{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:80;
+  margin:0; padding:6px; list-style:none; max-height:min(70vh, 460px); overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.search-results[hidden]{display:none}
+.search-results li{margin:0}
+.search-results a{display:block; padding:9px 12px; border-radius:8px; color:var(--ink)}
+.search-results li.active a,.search-results a:hover{background:var(--accent-soft); text-decoration:none}
+.search-results mark{background:var(--mark-bg); color:var(--mark-ink); border-radius:3px; padding:0 1px}
+.sr-title{display:block; font-weight:650; font-size:.95rem; line-height:1.35}
+.sr-meta{display:block; font-size:.78rem; color:var(--muted); margin-top:2px}
+.sr-snippet{display:block; font-size:.82rem; color:var(--muted); line-height:1.45; margin-top:4px}
+.search-empty{padding:10px 12px; font-size:.9rem; color:var(--muted)}
+
+/* chapter audio player */
+.chapter-audio{
+  position:sticky; top:0; z-index:60; max-width:900px; margin:18px auto 0;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px 14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.12);
+}
+.ca-top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.ca-badge{
+  display:inline-block; font-size:.7rem; font-weight:750; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:99px; padding:3px 9px;
+  background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+}
+.ca-now{
+  flex:1; min-width:120px; font-weight:650; font-size:.94rem;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ca-open{font-size:.8rem; white-space:nowrap}
+.ca-controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ca-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:8px; padding:7px 11px; font:inherit; font-weight:650; cursor:pointer;
+}
+.ca-btn:hover{border-color:var(--accent)}
+.ca-btn.play{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); min-width:42px}
+.ca-track{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.84rem;
+  max-width:340px;
+}
+#ca-seek{flex:1; min-width:120px; accent-color:var(--accent)}
+.ca-time{
+  font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ca-speed{
+  border:1px solid var(--line); border-radius:8px; padding:7px 8px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:.8rem;
+}
+
+@media (max-width:700px){
+  .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 16px 0}
+  .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
+  html{scroll-padding-top:190px}
+  .chapter-audio{margin:10px 10px 0; padding:10px 12px 12px; border-radius:10px}
+  .ca-now{min-width:100%; order:3; white-space:normal}
+  .ca-track{max-width:none; width:100%; order:2}
+  #ca-seek{min-width:80px}
+  .search-kbd{display:none}
+}
+
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  html[data-theme="dark"]{
+    --ink:#1f2937; --muted:#6b7280; --accent:#1d4ed8;
+    --line:#e5e7eb; --paper:#ffffff; --card:#ffffff;
+    --min:#047857; --min-bg:#ecfdf5; --plus:#1d4ed8; --plus-bg:#eff6ff;
+    --lead:#475569; --bar-bg:#e2e8f0; --badge-bg:#f1f5f9; --badge-ink:#64748b;
+    --source-bg:#f8fafc; --source-border:#94a3b8; --source-ink:#64748b;
+    --add-bg:#fff7ed; --add-border:#c2410c; --add-ink:#c2410c;
+    --code-bg:#f1f5f9; --pre-bg:#f8fafc; --th-bg:#f8fafc;
+    --note-bg:#fffbeb; --note-border:#fde68a;
+    --btn-ink:#ffffff; --accent-strong:#1e40af;
+    --mark-bg:#fde68a; --mark-ink:#1f2937;
+  }
+  body{background:#fff; font-size:11pt; line-height:1.5; color:#1f2937}
+  .page{max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; background:#fff}
+  .topbar,.footer,.no-print,.theme-toggle,.chapter-audio,.search{display:none!important}
+  h1{font-size:20pt}
+  h2{font-size:14pt; break-after:avoid}
+  h3{break-after:avoid}
+  p,li{orphans:3; widows:3}
+  .callout,table,pre,blockquote{break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+  .print-section{break-before:page}
+  .print-section:first-of-type{break-before:auto}
+}
+</style>
+</head>
+<body>
+
+
+<main class="page">
+
+<section class="hero">
+  <div class="eyebrow">Экзамен через 2 недели · 1 вопрос + 1 задача</div>
+  <h1>Подготовка к экзамену по базам данных</h1>
+  <p class="lead">Полные ответы на 27 вопросов (Access не включён — его не будет на экзамене),
+  разборы двух типов задач и план на 14 дней. Читать по 60–90 минут в день, отвечать вслух, задачи решать руками.</p>
+  <div class="search" id="site-search">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search-input" id="search-input" type="search" placeholder="Найти вопрос: «нормализация», «Вопрос 14», «3НФ»" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-label="Поиск по вопросам и разделам" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-haspopup="listbox">
+      <kbd class="search-kbd" title="Нажмите / или Ctrl+K">/</kbd>
+    </div>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
+  </div>
+  <div class="progress">
+    <span>Готово 10 из 10</span>
+    <div class="bar"><span style="width:100%"></span></div>
+    <span>100%</span>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="all.html">Печать всех материалов</a>
+    <a class="btn" href="materials/00_shablon_otveta.html">Начать с шаблона ответа</a>
+  </div>
+</section>
+
+<section>
+  <h2 style="border-top:0;padding-top:0">Материалы</h2>
+  <div class="cards">
+    <a class="card ready" href="materials/00_shablon_otveta.html"><span class="badge ready">Готово</span><h3>Шаблон ответа</h3><p>Каркас ответа и тактика</p></a><a class="card ready" href="materials/01_osnovy_bd.html"><span class="badge ready">Готово</span><h3>Основы БД</h3><p>Вопросы 1–6 · аудио</p></a><a class="card ready" href="materials/02_modeli_dannyh.html"><span class="badge ready">Готово</span><h3>Модели данных</h3><p>Вопросы 7–13 · аудио</p></a><a class="card ready" href="materials/03_relyacionnaya_teoriya.html"><span class="badge ready">Готово</span><h3>Реляционная теория</h3><p>Вопросы 14–18 · аудио</p></a><a class="card ready" href="materials/04_sql.html"><span class="badge ready">Готово</span><h3>SQL</h3><p>Вопросы 19, 20, 25 · аудио</p></a><a class="card ready" href="materials/05_proektirovanie.html"><span class="badge ready">Готово</span><h3>Проектирование БД</h3><p>Вопросы 21–22 · аудио</p></a><a class="card ready" href="materials/06_bazy_znaniy.html"><span class="badge ready">Готово</span><h3>Базы знаний и ИИ</h3><p>Вопросы 26–29 · аудио</p></a><a class="card ready" href="materials/razbor_zadachi_1_er.html"><span class="badge ready">Готово</span><h3>Задача 1: ER-модель</h3><p>Разбор на примере фитнес-клуба</p></a><a class="card ready" href="materials/razbor_zadachi_2_3nf.html"><span class="badge ready">Готово</span><h3>Задача 2: 3НФ</h3><p>Разбор на примере накладной</p></a><a class="card ready" href="materials/chek_list_14_dney.html"><span class="badge ready">Готово</span><h3>Чек-лист на 14 дней</h3><p>План на 14 дней</p></a>
+  </div>
+</section>
+
+<section>
+  <h2>План на 14 дней</h2>
+  <div class="table-wrap">
+    <table class="plan-table">
+      <thead><tr><th>День</th><th>Что делать</th></tr></thead>
+      <tbody><tr><td>Д1</td><td>Вопросы 1–4 + шаблон ответа</td></tr><tr><td>Д2</td><td>Вопросы 5–8</td></tr><tr><td>Д3</td><td>Вопросы 9–12: модели данных</td></tr><tr><td>Д4</td><td>Вопросы 13 и 25: объектная модель и типы данных</td></tr><tr><td>Д5</td><td>Вопрос 14 + разбор задачи 2 (3НФ)</td></tr><tr><td>Д6</td><td>Вопросы 15–18: ключи, индексы, связи, целостность</td></tr><tr><td>Д7</td><td>Буфер: догнать или отдохнуть</td></tr><tr><td>Д8</td><td>Вопросы 19–20 + SQL-практика</td></tr><tr><td>Д9</td><td>Вопросы 21–22 + задача 1 (ER-модель)</td></tr><tr><td>Д10</td><td>ER ещё на двух предметных областях</td></tr><tr><td>Д11</td><td>Вопросы 26–29: базы знаний</td></tr><tr><td>Д12</td><td>Прогон задач 1 и 2 на время</td></tr><tr><td>Д13</td><td>Мок: два билета «вопрос + задача»</td></tr><tr><td>Д14</td><td>Только повторение по материалам</td></tr></tbody>
+    </table>
+  </div>
+  <div class="note">
+    <strong>Правило дня:</strong> 15 минут читаешь материал → 15 минут отвечаешь по памяти →
+    30 минут практика → 10 минут карточки. Пропустил день — используй Д7 или Д14 как буфер,
+    а не пытайся догнать всё сразу.
+  </div>
+</section>
+
+<section>
+  <h2>Как отвечать, если знаешь мало</h2>
+  <ol>
+    <li><strong>Определение.</strong> «По определению, это...»</li>
+    <li><strong>Состав.</strong> «Можно выделить следующие компоненты...»</li>
+    <li><strong>Механизм.</strong> «Это работает следующим образом...»</li>
+    <li><strong>Пример.</strong> «Например...»</li>
+    <li><strong>Вывод.</strong> «Таким образом...»</li>
+  </ol>
+  <p>Подробнее — в <a href="materials/00_shablon_otveta.html">шаблоне ответа</a>.</p>
+</section>
+<script>window.__SEARCH_INDEX__ = [{"t": "Шаблон ответа", "u": "materials/00_shablon_otveta.html", "p": "Каркас ответа и тактика", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Главное", "u": "materials/00_shablon_otveta.html#glavnoe", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "На экзамене ты отвечаешь не «наизусть», а по структуре. Даже частичный ответ по схеме выглядит как ответ и приносит баллы. Молчание или «я не знаю» — единственный гарантированный ноль."}, {"t": "Каркас любого ответа (5 шагов)", "u": "materials/00_shablon_otveta.html#karkas-lyubogo-otveta-5-shagov", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Определение — что это такое, 1–2 предложения. Состав / классификация — из чего состоит, какие бывают виды. Как работает — механизм, схема, этапы. Пример — конкретная система или ситуация. Плюсы, минусы, где применяется — короткий вывод. Если вопрос большой, внутри каждого шага можно добавить детали: функции, требования, отличия от смежного понятия."}, {"t": "Шесть типов вопросов и что говорить", "u": "materials/00_shablon_otveta.html#shest-tipov-voprosov-i-chto-govorit", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Тип вопроса Что обязательно сказать Понятие (что такое БД, банк данных) определение, отличие от смежного понятия, пример Состав (компоненты банка данных) перечислить компоненты и объяснить роль каждого Классификация (виды ИС, модели данных) основание классификации и виды по этому основанию Модель данных структура, операции, ограничения целостности, пример, плюсы/минусы Технология (СУБД, SQL, архитектура) назначение, состав, как работает, пример Процесс (обмен данными, проектирование) этапы по порядку, что происходит на каждом, результат"}, {"t": "Если вопрос про модель данных", "u": "materials/00_shablon_otveta.html#esli-vopros-pro-model-dannyh", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Любую модель описывай одной и той же триадой: структура данных — как организованы данные: дерево, граф, таблицы, многомерный куб, объекты; операции — какие действия поддерживаются: поиск, вставка, удаление, навигация; ограничения целостности — какие правила соблюдаются. Дальше — пример, достоинства и недостатки, где применяется. Этот каркас закрывает вопросы 7–13."}, {"t": "Если вопрос про технологию или систему", "u": "materials/00_shablon_otveta.html#esli-vopros-pro-tehnologiyu-ili-sistemu", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "назначение; состав и компоненты; функции; как работает; пример; преимущества и ограничения."}, {"t": "Если вопрос не знаешь", "u": "materials/00_shablon_otveta.html#esli-vopros-ne-znaesh", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Не молчи и не начинай с «я не знаю». Скажи: «Начну с определения. Насколько я понимаю, это...» Дальше вытягивай ответ по каркасу: общее определение → из чего обычно состоит → как работает → пример. Часто этого хватает на тройку, а иногда и больше. Полезно честно обозначить границу: «Точную классификацию не помню, но могу объяснить общий принцип». Это лучше, чем выдумывать термины."}, {"t": "Тактика на экзамене", "u": "materials/00_shablon_otveta.html#taktika-na-ekzamene", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Прочитал билет — 1–2 минуты на план: 5 пунктов на черновике. Сначала задача или вопрос? Если задача типовая — сначала она, пока свежая голова. Если нет — сначала вопрос, задача второй. Отвечай по пунктам, не перескакивай. В конце — короткий вывод одной фразой. Не тяни: 7–10 минут на ответ достаточно. Если преподаватель перебивает вопросом — не теряй структуру. Ответил на уточнение и вернулся к следующему пункту плана."}, {"t": "Фразы-связки", "u": "materials/00_shablon_otveta.html#frazy-svyazki", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "«По определению...» «Можно выделить следующие компоненты...» «Это работает следующим образом...» «Например...» «К достоинствам можно отнести..., к недостаткам —...» «Таким образом...»"}, {"t": "Для задачи", "u": "materials/00_shablon_otveta.html#dlya-zadachi", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Проговаривай алгоритм вслух, даже если не уверен: Что дано. Какие сущности или атрибуты выделяю. Какие связи или зависимости вижу. Что делаю шаг за шагом. Вот результат. Преподаватель оценивает ход решения, а не только финальный ответ. Если ошибся — лучше заметить самому и исправить, чем защищать ошибку."}, {"t": "Как готовиться по материалу", "u": "materials/00_shablon_otveta.html#kak-gotovitsya-po-materialu", "p": "Шаблон ответа", "q": "Каркас ответа и тактика", "n": null, "x": "Прочитал вопрос — 3–5 минут. Закрыл материал. Ответил вслух по пяти пунктам. Подсмотрел, что забыл. Через день повторил только забытое. Перечитывание подряд создаёт ощущение знания, но не тренирует ответ. Работает только попытка вспомнить."}, {"t": "Основы БД", "u": "materials/01_osnovy_bd.html", "p": "Вопросы 1–6", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Вопрос 1. Базы данных и информационные системы", "u": "materials/01_osnovy_bd.html#vopros-1", "p": "Основы БД", "q": "Вопросы 1–6", "n": 1, "x": "Определение. База данных (БД) — организованная совокупность структурированных данных, хранящихся на машинном носителе и предназначенных для коллективного использования. Информационная система (ИС) — совокупность данных, программ, технических средств, людей и регламентов, предназначенная для сбора, хранения, обработки и выдачи информации. Ключевые понятия: данные — факты, сведения, показатели, зафиксированные в форме, пригодной для обработки, передачи и хранения с помощью ЭВМ; информация — данные, осмысленные в контексте и уменьшающие неопределённость; знания — результат познания действительности, подтверждённый практикой; выявленные закономерности и связи, позволяющие принимать решения. Данные сами по себе не имеют смысла, пока пользователь не задаст им структуру. Цепочка «данные → информация → знания» показывает, как ИС превращает сырые сведения в полезный результат. Связь БД и ИС. БД хранит данные, а ИС обеспечивает работу с ними. ИС = БД + СУБД + приложения + пользователи + регламенты + технические средства. БД — ядро системы, но сама по себе не решает прикладных задач. Функции ИС: Сбор и регистрация данных. Хранение данных. Поиск и выборка. Обработка и преобразование. Передача данных. Выдача информации пользователю. Защита данных и разграничение доступа. Контроль целостности и актуальности. Состав ИС. Выделяют две части: функциональная — подсистемы по функциям управления (планирование, учёт, анализ, регулирование) или по объектам (персонал, финансы, склад, производство); обеспечивающая — информационное (данные и БД), программное (СУБД и приложения), техническое (серверы, ПК, сеть), математическое (алгоритмы и модели), организационное (персонал и инструкции), правовое (нормы работы), лингвистическое (языки и классификаторы). Классификация ИС: по степени автоматизации — ручные, автоматизированные, автоматические; по характеру данных — фактографические (конкретные факты: операции, склад) и документальные (документы: архив, библиотека); по масштабу — персональные, групповые, корпоративные; по сфере — экономические, медицинские, учебные, научные, военные; по режиму работы — пакетные, интерактивные, реального времени. Пример. Банковская ИС: БД клиентов, счетов и операций; СУБД; приложение операциониста; служба поддержки; регламенты доступа. Другие примеры — 1С, Moodle, интернет-магазин. Не путать. БД — это данные. СУБД — программа для работы с данными. ИС — всё вместе, включая людей и правила."}, {"t": "Вопрос 2. Банк данных и его компоненты", "u": "materials/01_osnovy_bd.html#vopros-2", "p": "Основы БД", "q": "Вопросы 1–6", "n": 2, "x": "Определение. Банк данных (БнД) — комплекс взаимосвязанных средств: баз данных, СУБД, приложений, технических и организационно-методических средств, предназначенный для централизованного накопления и коллективного использования данных. Отличие от БД и СУБД. БД — это только данные. СУБД — программный инструмент. Банк данных — организационно-техническая система, которая включает и данные, и инструменты, и людей, и правила работы. Компоненты: Базы данных — одна или несколько, возможно разных моделей. СУБД — управление хранением, доступом, транзакциями, защитой. Словарь данных (метаданные, каталог) — подсистема для централизованного хранения информации о структурах данных, взаимосвязях файлов БД, типах данных и форматах их представления, принадлежности данных пользователям, кодах защиты и паролях доступа. Приложения и средства разработки — программы, через которые работают пользователи. Технические средства — серверы, диски, сеть, резервные носители. Персонал — администратор банка данных, разработчики, конечные пользователи. Организационно-методическое и правовое обеспечение — инструкции, регламенты, приказы, нормы защиты информации. Языковые средства — языки описания данных, запросов и манипулирования. Роли персонала. Администратор БД отвечает за проектирование структуры, безопасность, резервное копирование, производительность и восстановление. Разработчики создают приложения. Конечные пользователи работают с данными через интерфейс. Требования к банку данных: адекватность предметной области; целостность и согласованность данных; безопасность и разграничение доступа; доступность и устойчивость к сбоям; восстанавливаемость; производительность при многопользовательской работе; масштабируемость; открытость для подключения новых приложений. Классификация банков данных: по распределённости — централизованные и распределённые; по масштабу — локальные, корпоративные, отраслевые, национальные; по режиму доступа — однопользовательские и многопользовательские; по характеру данных — фактографические и документальные. Схема состава: Банк данных ├─ база (или базы) данных ├─ СУБД ├─ словарь данных (метаданные) ├─ администратор ├─ вычислительная система └─ обслуживающий персонал Пример. Банк данных вуза: БД студентов и оценок, СУБД PostgreSQL, словарь данных, администратор БД, серверы и персонал деканата. Не путать. Банк данных — не синоним БД и не синоним СУБД. Это более широкая система; на вопрос «из чего состоит банк данных» нужно перечислять компоненты, а не только таблицы."}, {"t": "Вопрос 3. Архитектура информационной системы", "u": "materials/01_osnovy_bd.html#vopros-3", "p": "Основы БД", "q": "Вопросы 1–6", "n": 3, "x": "Определение. Архитектура ИС — совокупность компонентов системы и связей между ними, задающая структуру и принципы работы. Логические уровни: Представление — интерфейс пользователя: браузер, форма, мобильное приложение. Бизнес-логика — правила обработки, расчёты, проверки, сценарии. Данные — СУБД и БД. Инфраструктура — сеть, серверы, хранилища, средства защиты. Основные виды архитектуры: Локальная — всё работает на одном компьютере. Схема: клиентское приложение ↔ процессор БД ↔ БД. Файл-сервер — БД лежит на файловом сервере, приложения на клиентских ПК. Пока один работает с файлом, другие могут быть заблокированы. Высокая нагрузка на сеть, слабый контроль целостности. Клиент-сервер — клиентское приложение обращается к серверу БД; сервер выполняет запросы и управляет данными. Трёхзвенная — клиент → сервер приложений → сервер БД. Бизнес-логика отделена от интерфейса и данных. Многоуровневая, веб — браузер → веб-сервер → сервер приложений → БД; дальше API, кэши, очереди, микросервисы. Облачная и микросервисная — отдельные сервисы со своими БД и API; выше гибкость и масштабируемость, но сложнее эксплуатация. Схема трёхзвенной архитектуры: Клиент (браузер или форма) ↓ HTTPS Сервер приложений (бизнес-логика) ↓ SQL Сервер БД (СУБД + БД) Что делает каждое звено: клиент — ввод, отображение, первичная проверка; сервер приложений — бизнес-правила, транзакции, права доступа, взаимодействие с БД; сервер БД — хранение, целостность, выполнение запросов, блокировки, восстановление. Сравнение архитектур: Критерий Файл-сервер Клиент-сервер Трёхзвенная Где данные файл на сервере сервер БД сервер БД Где бизнес-логика на клиенте на клиенте на сервере приложений Нагрузка на сеть высокая средняя низкая Безопасность низкая средняя высокая Масштабируемость плохая ограниченная хорошая Обновление приложения на каждом ПК на каждом ПК централизованно Сложность низкая средняя выше Пример. Интернет-магазин: браузер покупателя, сервер приложений с корзиной и заказами, сервер БД с товарами и платежами. Банковская ИС — типичный пример трёхзвенной архитектуры с повышенными требованиями к безопасности. Не путать. Архитектура ИС (уровни клиент — приложение — данные) и архитектура СУБД (внешний, концептуальный, внутренний уровни) — разные вещи. Если спросят про архитектуру СУБД, там речь о трёх уровнях представления данных, а не о клиент-серверных звеньях."}, {"t": "Вопрос 4. Системы управления базами данных", "u": "materials/01_osnovy_bd.html#vopros-4", "p": "Основы БД", "q": "Вопросы 1–6", "n": 4, "x": "Определение. СУБД — комплекс программных и языковых средств, предназначенных для создания, ведения и совместного использования БД многими пользователями. Место СУБД. Пользователь работает с приложением, приложение отправляет запросы в СУБД, СУБД читает и изменяет данные в БД. СУБД скрывает от приложения физическое расположение файлов, страниц и индексов. Основные функции: Управление данными во внешней памяти: файлы, страницы, размещение. Управление буферами оперативной памяти: кэширование страниц. Управление транзакциями: фиксация, откат, изоляция. Журнализация и восстановление после сбоев. Поддержка языков БД: DDL (структура), DML (данные), DCL (права), TCL (транзакции). Обеспечение целостности: ограничения, ключи, проверки. Обеспечение безопасности: пользователи, роли, права. Параллельный доступ и блокировки. Оптимизация запросов и ведение статистики. Состав СУБД: ядро — управление данными и транзакциями; процессор языка SQL — разбор и планирование запросов; менеджер буферов — кэш страниц; менеджер данных — работа с файлами и индексами; подсистема журналирования — запись изменений для восстановления; словарь метаданных — описание схемы, прав, статистики; утилиты — резервное копирование, восстановление, импорт, экспорт; средства администрирования. Классификация СУБД: по модели данных — иерархические, сетевые, реляционные, объектно-ориентированные, объектно-реляционные, NoSQL, мультимодельные; по архитектуре — встраиваемые (SQLite), настольные (Access), клиент-серверные (PostgreSQL, MySQL, Oracle, SQL Server), распределённые; по назначению — OLTP (операционная обработка), OLAP (аналитика), HTAP (смешанные); по лицензии — коммерческие, открытые, бесплатные. Транзакции и ACID. Транзакция — неделимая последовательность операций. Свойства ACID: Atomicity — всё или ничего; Consistency — переход из одного согласованного состояния в другое; Isolation — параллельные транзакции не видят промежуточных результатов друг друга; Durability — после фиксации изменения сохраняются даже при сбое. Сравнение настольных и серверных СУБД: Критерий Настольные Серверные Пользователи обычно один много одновременно Установка на каждый ПК на сервере Производительность ограниченная высокая Безопасность базовая развитая Примеры Access, SQLite PostgreSQL, MySQL, Oracle, SQL Server Примеры. PostgreSQL — серверная реляционная СУБД с транзакциями и ACID. SQLite — встраиваемая: работает как библиотека внутри приложения. MongoDB — документная NoSQL-СУБД. Не путать. СУБД — не база данных и не язык SQL. База данных — данные, СУБД — программа, SQL — язык запросов. Приложение — отдельная программа, которая использует СУБД."}, {"t": "Вопрос 5. Способы разработки и выполнения приложений", "u": "materials/01_osnovy_bd.html#vopros-5", "p": "Основы БД", "q": "Вопросы 1–6", "n": 5, "x": "Определение. Приложение БД — программа, которая обращается к данным через СУБД и реализует функции пользователя. В вопросе важно разделить две вещи: как приложение разрабатывают и где и как оно выполняется. Способы разработки: Встроенные средства СУБД — формы, отчёты, макросы, конструкторы (MS Access, Oracle APEX). Быстро, но ограниченно. Классическое программирование — C#, Java, Python, C++ с драйвером БД и SQL в коде. Гибко, но требует навыков. ORM — отображение таблиц в объекты (Entity Framework, Hibernate, SQLAlchemy). Ускоряет разработку, но может скрывать неэффективные запросы. Веб-фреймворки — Django, ASP.NET, Spring, Laravel. Приложение работает в браузере, логика на сервере. Клиент-серверные приложения — толстый клиент на ПК плюс сервер БД. Low-code и конструкторы — приложение собирается из блоков по модели данных. Генераторы по схеме БД — автоматическое создание форм и отчётов. Технологии доступа к данным: ODBC — универсальный интерфейс для разных СУБД; JDBC — доступ из Java; ADO.NET — доступ из .NET; OLE DB — старый интерфейс Microsoft; нативные драйверы — максимальная производительность; REST и gRPC API — доступ через сервисы. Способы выполнения: Интерпретация SQL — запрос разбирается и выполняется сервером БД. Хранимые процедуры, функции, триггеры — код хранится и выполняется внутри БД; меньше сетевого трафика, но сложнее сопровождать. Компилируемые приложения — код транслируется в машинный код или байт-код. Веб-приложения — код выполняется на сервере, клиент получает HTML или данные через API. Пакетный режим — обработка порциями, без участия пользователя. Интерактивный режим — работа в реальном времени. Схема доступа к данным: Приложение ↓ вызов драйвера Драйвер (ODBC, JDBC, ADO.NET) ↓ SQL СУБД ↓ База данных ORM: плюсы и минусы. ORM связывает таблицы с классами и объектами приложения. Плюсы: меньше рутинного кода, удобная объектная модель, ускорение разработки. Минусы: скрывает особенности СУБД, может порождать неэффективные запросы, добавляет сложность и не заменяет понимание SQL. Сравнение подходов: Подход Скорость разработки Гибкость Производительность Сопровождение Встроенные средства СУБД высокая низкая средняя простое Классический код средняя высокая высокая сложнее ORM высокая средняя часто ниже среднее Хранимые процедуры средняя средняя высокая сложное Low-code очень высокая низкая средняя простое Пример. Python + psycopg2 + PostgreSQL: приложение формирует SQL, драйвер передаёт его СУБД, результат возвращается в виде строк. Веб-магазин на Django: браузер → сервер приложений → ORM → PostgreSQL. Не путать. ORM не отменяет SQL: она генерирует запросы, и их всё равно нужно понимать. Хранимая процедура — это код в БД, а не отдельное приложение. Драйвер — не СУБД, а посредник для подключения."}, {"t": "Вопрос 6. Схема обмена данными при работе с БД", "u": "materials/01_osnovy_bd.html#vopros-6", "p": "Основы БД", "q": "Вопросы 1–6", "n": 6, "x": "Общая схема: Пользователь ↓ ввод Приложение (клиент) ↓ SQL-запрос Драйвер или API (ODBC, JDBC, ADO.NET) ↓ СУБД: разбор → оптимизация → выполнение ↓ Буферный кэш ↔ файлы БД и журнал ↓ результат (таблица) Приложение → Пользователь Уровни обмена: Пользователь — вводит данные и видит результат. Приложение — формирует запрос, проверяет ввод, отображает ответ. Драйвер или API — передаёт запрос по сети и принимает результат. СУБД — разбирает, оптимизирует и выполняет запрос. База данных — хранит страницы данных, индексы и журнал. Что происходит с запросом: Приложение формирует SQL-запрос и передаёт его через драйвер. СУБД проверяет права и синтаксис, разбирает запрос. Оптимизатор выбирает план выполнения: индекс или полный перебор. Исполнитель читает данные: сначала из кэша, при промахе — с диска. Результат возвращается приложению в виде набора строк. Изменения фиксируются в журнале и БД в рамках транзакции. Чтение и запись. При чтении СУБД ищет данные, при необходимости использует индекс и кэш, возвращает набор строк. При записи дополнительно проверяются ограничения, ставятся блокировки, изменения записываются в журнал, затем фиксируются командой COMMIT. При ошибке выполняется ROLLBACK. Транзакция. Это последовательность операций, которая выполняется целиком или не выполняется вообще. Команды: BEGIN (начать), COMMIT (зафиксировать), ROLLBACK (отменить). Свойства ACID: атомарность, согласованность, изолированность, долговечность. Блокировки и изоляция. Чтобы параллельные пользователи не мешали друг другу, СУБД ставит блокировки на строки или таблицы. Уровни изоляции: Read Uncommitted, Read Committed, Repeatable Read, Serializable. Чем выше уровень, тем меньше аномалий, но больше ожиданий. Возможна взаимная блокировка (deadlock), которую СУБД обнаруживает и отменяет одну из транзакций. Кэш и журнал. Буферный кэш хранит часто используемые страницы в памяти. Журнал (WAL) позволяет восстановить данные после сбоя: сначала изменение пишется в журнал, потом в файлы БД. Пример. Запрос SELECT * FROM clients WHERE id = 5; — СУБД находит строку по индексу, читает страницу из кэша или с диска и возвращает её приложению. Запрос UPDATE clients SET phone = '...' WHERE id = 5; дополнительно проверяет ограничения, ставит блокировку, пишет в журнал и фиксируется COMMIT. Что может пойти не так. Таймаут, потеря соединения, deadlock, нехватка памяти, медленный запрос из-за отсутствия индекса. СУБД откатывает незавершённые транзакции и восстанавливается по журналу. Не путать. Соединение (connection) — канал к БД. Транзакция — логическая единица работы. Запрос — команда SQL. Одно соединение может выполнить много транзакций и запросов."}, {"t": "Быстрое повторение блока", "u": "materials/01_osnovy_bd.html#summary", "p": "Основы БД", "q": "Вопросы 1–6", "n": null, "x": "Вопрос Ответ в одном предложении 1. БД и ИС БД — организованные данные, ИС — система вместе с программами, людьми и регламентами; БД — ядро ИС. 2. Банк данных Комплекс из БД, СУБД, метаданных, приложений, техники, персонала и правил. 3. Архитектура ИС Уровни представления, бизнес-логики и данных; обычно три звена: клиент, сервер приложений, сервер БД. 4. СУБД Программа для создания, ведения и использования БД: хранение, транзакции, целостность, безопасность, SQL. 5. Разработка приложений Встроенные средства, языки программирования, ORM, веб-фреймворки, low-code; выполнение — на клиенте, сервере приложений или в БД. 6. Обмен данными Пользователь → приложение → драйвер → СУБД → БД; запрос разбирается, оптимизируется, выполняется, результат возвращается."}, {"t": "Модели данных", "u": "materials/02_modeli_dannyh.html", "p": "Вопросы 7–13", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Вопрос 7. Модели и типы данных", "u": "materials/02_modeli_dannyh.html#vopros-7", "p": "Модели данных", "q": "Вопросы 7–13", "n": 7, "x": "Определение. Модель — упрощённое описание объекта. В области БД модель — центральное понятие: она задаёт, как данные организованы и как с ними работать. Уровни моделей: физическая модель — описывает конкретные структуры организации внешней памяти и структуры хранения; логическая (концептуальная) модель — описывает данные на концептуальном уровне, независимо от конкретной СУБД; даталогическая модель — поддерживается конкретной СУБД. Основные модели представления данных: иерархическая; сетевая; реляционная. Дополнительно рассматриваются: постреляционная, многомерная и объектно-ориентированная модели. Что такое данные в БД. Данные в контексте БД — набор конкретных значений и параметров. Сами по себе они не обладают определённой структурой. Данные становятся информацией, когда пользователь задаёт им структуру, и в этом их смысловое содержание. Классификация моделей. Модели делят по уровню (концептуальные, логические, физические), по назначению (OLTP — оперативная обработка, OLAP — аналитика) и по жёсткости схемы (schema-on-write — схема задаётся заранее, schema-on-read — схема проверяется при чтении). Типы данных. Основные группы: числовые, строковые, дата и время, логические, двоичные, JSON и XML, пространственные. Подробнее — в вопросе 25. Зачем нужна модель. Она упрощает реальность, задаёт структуру будущей БД, обеспечивает целостность и служит языком общения между заказчиком и разработчиком. Пример. Фитнес-клуб: на концептуальном уровне — сущности «Клиент», «Тренер», «Занятие», «Абонемент»; на даталогическом — таблицы с ключами; на физическом — индексы и файлы."}, {"t": "Вопрос 8. Иерархическая модель", "u": "materials/02_modeli_dannyh.html#vopros-8", "p": "Модели данных", "q": "Вопросы 7–13", "n": 8, "x": "Определение. Иерархическая модель представляет данные в виде дерева: у каждого узла один родитель, у корня родителя нет. Связь между родителем и потомком — «один ко многим». Структура: Университет ├─ Факультет ИТ │ ├─ Кафедра программирования │ └─ Кафедра сетей └─ Факультет экономики └─ Кафедра финансов Узлы называют сегментами или записями. Каждый сегмент содержит поля данных. Путь от корня задаёт положение записи. Операции: поиск по пути от корня; переход к потомкам и обратно к родителю; вставка и удаление через родительский сегмент; обход дерева. Ограничения целостности: у каждого потомка ровно один родитель; нет циклов; удаление родителя затрагивает потомков; связь «многие ко многим» напрямую не поддерживается. Примеры. IBM IMS, иерархические файловые системы, реестр Windows, XML- и JSON-документы, организационная структура компании. Достоинства: простая и наглядная структура; быстрый доступ по иерархическому пути; естественна для древовидных предметных областей; легко контролировать целостность родитель-потомок. Недостатки: жёсткая структура, трудно менять; «многие ко многим» требуют дублирования узлов; запросы ориентированы на навигацию, а не на декларативное описание; избыточность данных. Не путать. Иерархическая модель — не то же самое, что индекс дерева в СУБД. Индекс — физическая структура ускорения поиска, а модель — логическая организация данных."}, {"t": "Вопрос 9. Сетевая модель", "u": "materials/02_modeli_dannyh.html#vopros-9", "p": "Модели данных", "q": "Вопросы 7–13", "n": 9, "x": "Определение. Сетевая модель позволяет отображать разнообразные взаимосвязи элементов данных в виде произвольного графа, обобщая тем самым иерархическую модель. Структура. Основные понятия: запись — аналог строки или объекта; множество (set) — именованная связь между владельцем и членами; владелец — родительская запись; член — дочерняя запись; экземпляр множества — конкретная связь. [Клиент] ──< [Абонемент] >── [Услуга] └──────< [Оплата] Отличие от иерархической. В иерархической модели каждый элемент имеет не более одного порождающего элемента. В сетевой модели каждый элемент может быть связан с любым другим элементом, поэтому «многие ко многим» поддерживаются естественно. Операции: навигация по множествам от владельца к членам и обратно; поиск записи по ключу; включение и исключение из множества; обход графа. Ограничения целостности: член множества связан с одним владельцем в рамках этого множества; одна запись может быть членом разных множеств; удаление владельца требует обработки членов; структура связей фиксируется схемой. Примеры. СУБД CODASYL, IDMS, dbVista; задачи управления сетями, CAD-системы, сложные производственные структуры. Достоинства: естественно поддерживает «многие ко многим»; эффективная навигация по связям; компактное хранение за счёт указателей; подходит для сложных связанных данных. Недостатки: сложная схема; низкая независимость данных: программы зависят от структуры связей; навигационное программирование вместо декларативных запросов; трудно менять структуру и сопровождать. Не путать. Сетевая модель — не компьютерная сеть. Это логическая модель данных на графе записей и множеств."}, {"t": "Вопрос 10. Реляционная модель", "u": "materials/02_modeli_dannyh.html#vopros-10", "p": "Модели данных", "q": "Вопросы 7–13", "n": 10, "x": "Определение. Реляционная модель представляет данные в виде отношений (таблиц). Отношение — таблица, содержащая данные; данные, которые она включает, — тело отношения. Сущность — объект любой природы, данные о котором хранятся. Структура: схема отношения — строка заголовков; атрибуты — заголовки столбцов; кортеж — строка; домен — множество допустимых значений атрибута; кардинальность (мощность) — количество записей. Порядок строк в отношении, как и в таблице, не определён. СУБД для удобства может сортировать записи по возрастанию или убыванию, обычно по некоторому атрибуту. Ключи и зависимости. Связь между атрибутами (ключами) X и Y означает: для любого допустимого набора кортежей в данном отношении, если два кортежа совпадают по значению X, то они совпадают и по значению Y. Это функциональная зависимость X → Y. Операции. Реляционная алгебра: объединение, пересечение, разность, деление, произведение, соединение, выборка, проекция, переименование. SQL реализует эти операции в декларативной форме. Ограничения целостности: доменная целостность — значения соответствуют типу; целостность сущности — первичный ключ уникален и не пуст; ссылочная целостность — внешний ключ ссылается на существующий ключ; пользовательские ограничения — CHECK, UNIQUE, NOT NULL, триггеры. Нормализация. Приведение к 1НФ, 2НФ, 3НФ устраняет избыточность и аномалии вставки, обновления и удаления. Достоинства: простая и понятная структура; декларативный SQL; математическая основа; независимость данных; развитая поддержка целостности; стандартизация и большое число СУБД. Недостатки: неудобна для сложных иерархий и графов; несовпадение объектной модели приложения и таблиц; требуется настройка производительности; плохо подходит для больших неструктурированных данных. Примеры. PostgreSQL, MySQL, Oracle, SQL Server, SQLite. Не путать. Отношение — не «связь» между таблицами, а таблица. Реляционная модель — не SQL: SQL — язык, а модель — способ организации данных."}, {"t": "Вопрос 11. Постреляционная модель", "u": "materials/02_modeli_dannyh.html#vopros-11", "p": "Модели данных", "q": "Вопросы 7–13", "n": 11, "x": "Определение. Постреляционная модель представляет собой расширенную реляционную модель, устраняющую ограничение неделимости данных, хранящихся в записях таблицы. Данные хранятся более удобно, а при обработке не приходится выполнять соединение данных из двух таблиц. Идея. В реляционной модели значение в ячейке должно быть атомарным. Постреляционная модель разрешает хранить в одном поле сложные значения: массивы, вложенные таблицы, объекты, JSON. Это уменьшает число соединений и лучше подходит для сложных документов. Структура: таблицы с комплексными типами и вложенными структурами; документы JSON/BSON; пары ключ-значение; колонки с семействами; вершины и рёбра графа. Операции: расширенный SQL; методы объектов; API и запросы по документам; map-reduce; обход графа. Ограничения целостности: в объектно-реляционных — обычные ограничения плюс типы и наследование; в NoSQL — часто слабее: схема проверяется приложением, возможна eventual consistency. Достоинства: сложные и полуструктурированные данные; гибкая схема; горизонтальное масштабирование; меньше соединений за счёт вложенности; удобство для документов, каталогов, событий. Недостатки: меньше стандартизации; не все системы дают полный ACID; возможна избыточность и дублирование; сложнее аналитика и целостность; требуется дисциплина в приложении. Пример. Документ клиента в MongoDB: имя, телефон, массив абонементов и посещений в одном документе. В PostgreSQL сложные данные можно хранить в JSONB и массивах."}, {"t": "Вопрос 12. Многомерная модель", "u": "materials/02_modeli_dannyh.html#vopros-12", "p": "Модели данных", "q": "Вопросы 7–13", "n": 12, "x": "Определение. Многомерная модель представляет данные в виде куба: измерения задают координаты, ячейки содержат числовые показатели. В развитии концепции ИС можно выделить два направления: системы оперативной (транзакционной) обработки и системы аналитической обработки (поддержки принятия решений). Многомерная модель относится ко второму направлению. Структура: измерение — грань анализа: время, товар, регион, клиент; ячейка (показатель) — числовое значение; срез — часть многомерного хранилища с определённой степенью детализации. Суть многомерной модели — не многомерная визуализация, а многомерное логическое представление структуры информации при описании и операциях манипулирования данными. Данные представляются как «срезы» многомерного хранилища, отличающиеся степенью детализации. Операции: срез (slice) — фиксация одного измерения; разрез (dice) — выбор подмножества по нескольким измерениям; свёртка (roll-up) — переход на более высокий уровень; детализация (drill-down) — переход на более низкий уровень; поворот (pivot) — смена осей; агрегирование. Реализации OLAP: MOLAP — данные в многомерном кубе; ROLAP — реляционные таблицы «звезда» или «снежинка»; HOLAP — гибрид. Достоинства: быстрые аналитические запросы; интуитивное представление; удобно агрегировать и сравнивать; хорошо поддерживает отчёты и дашборды. Недостатки: не предназначена для оперативной транзакционной работы; большой объём куба; избыточность; сложность обновления и загрузки данных; требует ETL. Пример. Анализ продаж фитнес-клуба по месяцам, услугам и залам: измерения «время», «услуга», «зал», мера «выручка»."}, {"t": "Вопрос 13. Объектно-ориентированная модель", "u": "materials/02_modeli_dannyh.html#vopros-13", "p": "Модели данных", "q": "Вопросы 7–13", "n": 13, "x": "Определение. Объектно-ориентированная модель представляет данные как объекты. У каждого объекта есть компоненты и характеристики; объекты могут быть связаны друг с другом. Основные понятия: класс — описание типа объектов; объект — экземпляр класса; атрибут — значение объекта; метод — операция над объектом; наследование — класс-потомок расширяет родителя; инкапсуляция — доступ к данным через методы; полиморфизм — один интерфейс, разные реализации; идентификатор объекта (OID) — уникальный ключ. Операции: создание и удаление объектов; вызов методов; навигация по ссылкам; сохранение объектов в БД; запросы OQL. Ограничения целостности: соответствие объекта классу; ограничения атрибутов; ссылочная целостность между объектами; правила наследования; инкапсуляция: доступ через методы. Примеры. ObjectDB, GemStone, db4o (историческая), объектно-реляционные расширения PostgreSQL и Oracle. Достоинства: естественно хранит сложные объекты; нет несовпадения объектной модели и БД; повторное использование кода и модели; поддержка наследования и полиморфизма; удобно для CAD, мультимедиа, научных данных. Недостатки: сложность проектирования; нет единого стандарта и доминирующей СУБД; сложнее оптимизировать запросы; ниша уже, чем у реляционных систем; миграция и сопровождение сложнее. Сравнение с реляционной моделью: Критерий Реляционная Объектно-ориентированная Единица данных строка таблицы объект Связи через FK и JOIN через ссылки и ассоциации Наследование нет есть Запросы SQL OQL или методы Простота выше ниже Сложные объекты неудобно естественно Не путать. ORM — это отображение реляционных таблиц в объекты приложения, а не объектно-ориентированная СУБД. ORM не делает БД объектной."}, {"t": "Сравнение моделей", "u": "materials/02_modeli_dannyh.html#sravnenie-modeley", "p": "Модели данных", "q": "Вопросы 7–13", "n": null, "x": "Модель Структура «Многие ко многим» Сильная сторона Слабая сторона Иерархическая дерево через дублирование быстрый путь от корня жёсткость Сетевая граф, множества естественно сложные связи сложность и навигация Реляционная таблицы через промежуточную таблицу SQL, целостность, стандарт сложные графы и объекты Постреляционная сложные типы, документы через вложенность или ссылки гибкая схема, масштаб слабее стандарты и ACID Многомерная куб не применимо быстрая аналитика не для OLTP Объектно-ориентированная объекты, классы через ссылки сложные объекты ниша и сложность"}, {"t": "Быстрое повторение блока", "u": "materials/02_modeli_dannyh.html#summary", "p": "Модели данных", "q": "Вопросы 7–13", "n": null, "x": "Вопрос Ответ в одном предложении 7. Модели и типы данных Модель — упрощённое описание объекта; уровни физический, логический, даталогический. 8. Иерархическая Дерево, один родитель, «один ко многим», пример — файловая система. 9. Сетевая Граф из записей и множеств, поддерживает «многие ко многим». 10. Реляционная Таблицы-отношения, кортежи, атрибуты, домены, ключи, SQL. 11. Постреляционная Расширенная реляционная модель, снимающая ограничение неделимости данных. 12. Многомерная Куб измерений и показателей, аналитическая обработка, срезы. 13. Объектно-ориентированная Объекты и классы, методы, наследование, OQL."}, {"t": "Реляционная теория", "u": "materials/03_relyacionnaya_teoriya.html", "p": "Вопросы 14–18", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Вопрос 14. Нормализация", "u": "materials/03_relyacionnaya_teoriya.html#vopros-14", "p": "Реляционная теория", "q": "Вопросы 14–18", "n": 14, "x": "Определение. Нормализация — приведение отношений к нормальным формам. Цель — устранить избыточность, аномалии вставки, обновления и удаления, упростить работу и оптимизировать структуру. Нормальные формы: 1НФ — все атрибуты простые, в каждой ячейке одно значение, нет повторяющихся групп. 2НФ — отношение в 1НФ и каждый неключевой атрибут полностью зависит от первичного ключа. 3НФ — отношение во 2НФ и нет зависимости неключевого атрибута от другого неключевого атрибута, то есть нет транзитивных зависимостей. 3.5НФ (BCNF) — усиление 3НФ для случаев, когда в отношении несколько кандидатных ключей, некоторые из них составные и ключи пересекаются хотя бы по одному общему атрибуту. 4НФ — отношение не содержит двух и более независимых многозначных зависимостей, относящихся к одному атрибуту. 5НФ — отношение в 4НФ и не может быть разложено на меньшие отношения без потери данных. 6НФ — отношение удовлетворяет всем зависимостям соединения и не может быть разложено без потери данных. Аномалии. Без нормализации одни и те же данные повторяются, при обновлении появляются противоречия, при удалении можно потерять полезную информацию. Функциональная зависимость. X → Y означает: если два кортежа совпадают по значению X, то они совпадают и по значению Y. Пример приведения к 3НФ. Студент Курс Преподаватель Телефон преподавателя Иванов БД Петров 111 Иванов SQL Петров 111 Телефон преподавателя повторяется, при смене номера придётся обновлять много строк. После нормализации: Студент (ID студента, ФИО); Преподаватель (ID преподавателя, ФИО, телефон); Курс (ID курса, название, ID преподавателя); Запись (ID студента, ID курса). Алгоритм нормализации. Выписать атрибуты → найти функциональные зависимости → определить первичный ключ → убрать повторяющиеся группы (1НФ) → убрать частичные зависимости (2НФ) → убрать транзитивные зависимости (3НФ) → показать результат таблицами."}, {"t": "Вопрос 15. Ключи", "u": "materials/03_relyacionnaya_teoriya.html#vopros-15", "p": "Реляционная теория", "q": "Вопросы 14–18", "n": 15, "x": "Определение. Ключ — атрибут или набор атрибутов, который уникально идентифицирует строку отношения. Ключи обеспечивают идентификацию строк, связи между таблицами и контроль целостности. Виды ключей: суперключ — любой набор атрибутов, уникально идентифицирующий строку; кандидатный ключ — минимальный суперключ; первичный ключ (PK) — выбранный кандидатный ключ для идентификации строк; альтернативный ключ — кандидатный, не ставший первичным; составной ключ — ключ из нескольких атрибутов; внешний ключ (FK) — атрибут, ссылающийся на PK другой таблицы; естественный ключ — имеет смысл в предметной области (ИНН, номер паспорта); суррогатный ключ — искусственный (автоинкремент, UUID). Свойства первичного ключа: Уникальность: не может быть двух строк с одинаковым PK. Непустота: NULL не допускается. Минимальность: лишние атрибуты в ключ не включаются. Неизменяемость: значение PK лучше не менять. Пример. В таблице «Клиент» PK — id_клиента (суррогатный). Телефон может быть альтернативным ключом, если он уникален. В таблице «Запись» составной ключ — (id_клиента, id_занятия). Зачем нужны ключи: однозначно находить строку, связывать таблицы, строить индексы, контролировать целостность. Не путать. Кандидатный ключ — потенциальный PK. Первичный — выбранный. Внешний ключ может повторяться: на одну строку могут ссылаться многие."}, {"t": "Вопрос 16. Индексирование", "u": "materials/03_relyacionnaya_teoriya.html#vopros-16", "p": "Реляционная теория", "q": "Вопросы 14–18", "n": 16, "x": "Определение. Индекс — структура, обеспечивающая упорядочение значений в записях и повышение скорости выполнения операций поиска данных в таблице. Назначение индекса: индекс тесно связан с ключами, но между ними есть различие; индекс — упорядоченный набор значений; индекс используется для идентификации записи таблицы: указатель (адрес) определяет, где находится запись; индекс позволяет организовать доступ к файлу и ускорить поиск данных в зависимости от: вида содержимого в поле ключа записи исходного файла; типа или числа ссылок на записи одной таблицы; метода поиска необходимых записей. Как работает. Без индекса СУБД просматривает всю таблицу. С индексом она находит ключ в отдельной структуре и получает ссылку на строку. Основные структуры: B-дерево, B+-дерево, хеш, битовый индекс, GIN и GiST. Виды индексов: кластерный, некластерный, уникальный, составной, покрывающий, полнотекстовый. Когда помогает: частый поиск по столбцу, соединения по внешним ключам, сортировка, GROUP BY, уникальность. Когда вредит: маленькие таблицы, низкая селективность, частые INSERT/UPDATE/DELETE, слишком много индексов. Пример SQL: CREATE INDEX idx_client_phone ON client(phone); CREATE UNIQUE INDEX idx_client_email ON client(email);"}, {"t": "Вопрос 17. Связывание таблиц", "u": "materials/03_relyacionnaya_teoriya.html#vopros-17", "p": "Реляционная теория", "q": "Вопросы 14–18", "n": 17, "x": "Определение. Связанные таблицы — способ объединения данных из одной и двух таблиц. Суть связывания состоит в установлении соответствия полей связи основной и дополнительной таблицы. Типы связей: 1:1 — один к одному. Частный случай 1:M; часто таблицы объединяют в одну, если все поля связи основной и дополнительной таблицы не изменяются. 1:M — одной записи основной таблицы соответствует несколько записей дополнительной. M:1 — то же самое, но в другую сторону. M:N — много ко многим. Требует промежуточной таблицы; связь позволяет обеспечить контроль целостности. Поля связи. В одной таблице поле связи является ключом, в другой — внешним ключом. Значения поля связи дополнительной таблицы должны совпадать со значениями поля связи основной таблицы. Пример схемы: Клиент 1 ─── M Заказ Тренер 1 ─── M Занятие Занятие M ─── N Клиент (через таблицу Запись) JOIN. При выборке связи реализуются соединениями: INNER, LEFT, RIGHT, FULL, CROSS, SELF JOIN. SELECT c.name, s.date FROM client c JOIN subscription s ON s.client_id = c.id; Не путать. Связь — логическое отношение в модели. JOIN — операция выборки, которая его использует. Внешний ключ — средство обеспечения связи."}, {"t": "Вопрос 18. Контроль целостности связей", "u": "materials/03_relyacionnaya_teoriya.html#vopros-18", "p": "Реляционная теория", "q": "Вопросы 14–18", "n": 18, "x": "Определение. Контроль целостности связей — проверка, при которой значения полей связи дополнительной таблицы контролируются на предмет совпадения со значениями полей связи основной таблицы. Как это работает: при добавлении записи в подчинённую таблицу проверяется, существует ли соответствующая запись в главной таблице; при изменении поля связи проверяется, не нарушится ли соответствие; при удалении записи главной таблицы нужно обработать связанные записи подчинённой; очередность ввода может устанавливаться на уровне таблицы или отдельной записи. Виды целостности: доменная — значение соответствует типу и диапазону; сущностная — первичный ключ уникален и не пуст; ссылочная — внешний ключ ссылается на существующий первичный ключ; пользовательская — бизнес-правила через CHECK, UNIQUE, триггеры. Действия при удалении и обновлении: NO ACTION — операция отклоняется при наличии ссылок; RESTRICT — запрет удаления родителя; CASCADE — изменение передаётся потомкам; SET NULL — внешний ключ потомка становится NULL; SET DEFAULT — устанавливается значение по умолчанию. Пример SQL: CREATE TABLE subscription ( id SERIAL PRIMARY KEY, client_id INT NOT NULL, FOREIGN KEY (client_id) REFERENCES client(id) ON DELETE CASCADE ON UPDATE CASCADE ); Пример нарушения. Нельзя добавить абонемент с client_id = 999, если клиента с таким ID нет. Нельзя удалить клиента, если на него ссылаются абонементы, — если не задано CASCADE или SET NULL."}, {"t": "Быстрое повторение блока", "u": "materials/03_relyacionnaya_teoriya.html#summary", "p": "Реляционная теория", "q": "Вопросы 14–18", "n": null, "x": "Вопрос Ответ в одном предложении 14. Нормализация 1НФ — атомарность, 2НФ — полная зависимость от ключа, 3НФ — без транзитивных зависимостей; далее 3.5НФ, 4НФ, 5НФ, 6НФ. 15. Ключи PK уникально идентифицирует строку, FK ссылается на PK; виды ключей — суперключ, кандидатный, составной, суррогатный. 16. Индексирование Индекс — упорядоченная структура для ускорения поиска; ускоряет чтение, замедляет запись. 17. Связывание таблиц 1:1, 1:M, M:1, M:N; поля связи основной и дополнительной таблицы; M:N через промежуточную таблицу. 18. Целостность связей Значения поля связи подчинённой таблицы должны совпадать со значениями главной; действия ON DELETE: RESTRICT, CASCADE, SET NULL."}, {"t": "SQL", "u": "materials/04_sql.html", "p": "Вопросы 19, 20, 25", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Вопрос 19. Общая характеристика языка SQL", "u": "materials/04_sql.html#vopros-19", "p": "SQL", "q": "Вопросы 19, 20, 25", "n": 19, "x": "Определение. SQL — структурированный язык запросов, основанный на реляционном исчислении с переменными кортежами. Применяется для работы с БД: определения структуры, манипулирования данными и выборки. Стандарты. Наиболее известны SQL-89 и SQL-92. Современные СУБД поддерживают более поздние стандарты и собственные расширения. Диалекты. PostgreSQL использует SERIAL, JSONB, RETURNING; MySQL — AUTO_INCREMENT, LIMIT; SQL Server — TOP, IDENTITY; Oracle — SEQUENCE, ROWNUM, PL/SQL. Стандарт задаёт основу, но конкретные типы и функции различаются. Подсистемы SQL: DDL — определение объектов БД: CREATE, ALTER, DROP. DML — манипулирование данными: SELECT, INSERT, UPDATE, DELETE. DCL — управление правами: GRANT, REVOKE. TCL — управление транзакциями: COMMIT, ROLLBACK. Особенности: SQL — декларативный язык: описывает, что нужно получить, а не как это сделать; работает с множествами строк; может использоваться как интерактивный язык запросов и как встраиваемый язык программирования; поддерживает реляционную алгебру: выборку, проекцию, соединение, объединение, разность. ORM. ORM — объектно-реляционное отображение, технология, которая связывает объекты приложения с таблицами БД. Плюсы: меньше кода, не нужно писать SQL вручную, удобная объектная модель. Минусы: скрывает особенности СУБД, может порождать неэффективные запросы, добавляет сложность. Пример. SELECT name, phone FROM client WHERE active = true ORDER BY name; — запрос описывает результат, способ выполнения выбирает СУБД. Не путать. SQL — язык, а не СУБД. PostgreSQL, MySQL и Oracle — СУБД, которые поддерживают SQL со своими расширениями."}, {"t": "Вопрос 20. Основные операторы SQL", "u": "materials/04_sql.html#vopros-20", "p": "SQL", "q": "Вопросы 19, 20, 25", "n": 20, "x": "DDL — структура: Оператор Назначение CREATE DATABASE создать БД DROP DATABASE удалить БД CREATE TABLE создать таблицу ALTER TABLE изменить таблицу DROP TABLE удалить таблицу CREATE DOMAIN создать домен ALTER DOMAIN изменить домен DROP DOMAIN удалить домен CREATE VIEW создать представление DROP VIEW удалить представление DML — данные: Оператор Назначение SELECT выбрать строки INSERT добавить строки UPDATE изменить строки DELETE удалить строки INSERT INTO client (name, phone) VALUES ('Иванов', '+7...'); UPDATE client SET phone = '+7...' WHERE id = 1; DELETE FROM client WHERE id = 1; SELECT: FROM — таблицы-источники; DISTINCT — убрать одинаковые строки; JOIN — соединить таблицы: INNER, LEFT, RIGHT, FULL, CROSS, SELF; WHERE — условие отбора строк; GROUP BY — разбиение выборки на подгруппы; HAVING — условие отбора групп после группировки; ORDER BY — сортировка по возрастанию (ASC) или убыванию (DESC); LIMIT и OFFSET — ограничение количества строк и смещение. SELECT c.name, COUNT(s.id) AS subscriptions FROM client c LEFT JOIN subscription s ON s.client_id = c.id WHERE c.active = true GROUP BY c.name HAVING COUNT(s.id) > 1 ORDER BY subscriptions DESC LIMIT 10; Порядок выполнения SELECT: FROM и JOIN — источники данных. WHERE — фильтрация строк. GROUP BY — группировка. HAVING — фильтрация групп. SELECT — выбор столбцов и вычисления. DISTINCT — удаление дублей. ORDER BY — сортировка. LIMIT и OFFSET — ограничение вывода. Подзапросы и объединения. Внутри SELECT можно использовать вложенный SELECT, EXISTS, IN. Для объединения результатов — UNION и UNION ALL, для пересечения — INTERSECT, для разности — EXCEPT. Операторы сравнения: <, <=, <>, >, >=, =, IS NULL, LIKE, IN, BETWEEN. Функции: CURRENT_DATE, CURRENT_TIME, CHAR_LENGTH, LOWER, UPPER, MONTH, YEAR. Агрегаты: SUM, AVG, MIN, MAX, COUNT. TCL и права: COMMIT, ROLLBACK; GRANT — предоставить права, REVOKE — отозвать. DELETE, TRUNCATE и DROP: Команда Что делает Можно откатить DELETE удаляет строки по условию да, в транзакции TRUNCATE быстро очищает таблицу зависит от СУБД DROP удаляет таблицу целиком нет Не путать. WHERE фильтрует строки до группировки, HAVING — группы после. ORDER BY не влияет на результат, только на порядок вывода."}, {"t": "Вопрос 25. Типы данных", "u": "materials/04_sql.html#vopros-25", "p": "SQL", "q": "Вопросы 19, 20, 25", "n": 25, "x": "Определение. Тип данных задаёт домен допустимых значений, объём хранения и набор операций над столбцом. Правильный выбор типа влияет на точность, скорость и размер БД. Основные группы типов: Группа Примеры Когда использовать Целые числа INT, BIGINT, SMALLINT ID, количества, годы Точные дробные DECIMAL, NUMERIC деньги, скидки, НДС Приближённые дробные FLOAT, REAL, DOUBLE научные расчёты Строки CHAR, VARCHAR, TEXT имена, адреса, описания Дата и время DATE, TIME, TIMESTAMP, INTERVAL даты операций, расписания Логический BOOLEAN флаги, статусы Двоичные BYTEA, BLOB файлы, изображения Полуструктурированные JSON, JSONB, XML гибкие атрибуты Специальные UUID, ENUM, ARRAY идентификаторы, справочники Общая классификация. Типы данных делят на простые, с множеством значений, уникальные (идентификаторы), дата и время. Это помогает выбрать, хранить значение в одном поле или выносить его в отдельную таблицу. CHAR и VARCHAR. CHAR хранит строку фиксированной длины и дополняет пробелами. VARCHAR хранит переменную длину. Для имён и адресов обычно используют VARCHAR, для кодов фиксированной длины — CHAR. DECIMAL и FLOAT. DECIMAL хранит точное десятичное значение, подходит для денег. FLOAT хранит приближённое значение и может давать ошибки округления, поэтому для финансов не рекомендуется. Дата и время. DATE — только дата, TIME — только время, TIMESTAMP — дата и время. TIMESTAMPTZ хранит часовой пояс. INTERVAL задаёт длительность. NULL. NULL означает отсутствие значения, а не ноль и не пустую строку. Сравнение с NULL делается через IS NULL и IS NOT NULL, а не через =. Пример: CREATE TABLE subscription ( id UUID PRIMARY KEY, client_id INT NOT NULL, price DECIMAL(10,2) NOT NULL CHECK (price >= 0), starts_on DATE NOT NULL, ends_on DATE, status VARCHAR(20) NOT NULL DEFAULT 'active', metadata JSONB ); Не путать. VARCHAR(100) — это ограничение длины, а TEXT обычно без ограничения. NULL — отсутствие значения, а не пустая строка. Тип данных — часть схемы, а не формат отображения."}, {"t": "Быстрое повторение блока", "u": "materials/04_sql.html#summary", "p": "SQL", "q": "Вопросы 19, 20, 25", "n": null, "x": "Вопрос Ответ в одном предложении 19. Общая характеристика SQL Декларативный язык реляционных БД: DDL, DML, DCL, TCL; стандарты SQL-89/92; встраивается в программы; ORM. 20. Основные операторы CREATE/ALTER/DROP, SELECT/INSERT/UPDATE/DELETE, WHERE, JOIN, GROUP BY, ORDER BY, COMMIT/ROLLBACK. 25. Типы данных Числовые, строковые, дата-время, логические, двоичные, JSON, UUID; выбираются по точности и размеру."}, {"t": "Проектирование БД", "u": "materials/05_proektirovanie.html", "p": "Вопросы 21–22", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Вопрос 21. Концептуальное проектирование", "u": "materials/05_proektirovanie.html#vopros-21", "p": "Проектирование БД", "q": "Вопросы 21–22", "n": 21, "x": "Определение. Концептуальная модель — результат процесса проектирования БД. Она описывает объекты предметной области и связи между ними, информационные потребности пользователей и существующую информационную систему. Предметная область. Предметная область — часть реального мира, представляющая интерес для данного исследования или проектирования. Как строится модель. Построение концептуальной модели может выполняться как вручную, так и с использованием автоматизированных средств проектирования. Средства автоматизации проектирования — совокупность инструментальных средств и автоматизированных преобразований концептуальной модели в БД. Примеры CASE-средств: Erwin, BPwin и аналоги. Основные компоненты концептуальной модели: описание объектов предметной области и связей между ними; описание информационных потребностей пользователей; описание существующей информационной системы; описание алгоритмических зависимостей показателей; описание ограничений целостности; описание функциональной структуры системы, для которой создаётся ИС; требования к ИС и существующие ограничения. ER-модель. Чаще всего описание объектов и связей выполняется в виде ER-модели или ER-диаграмм. Основные понятия: объект — сущность предметной области, о которой хранится информация; уникальный идентификатор — отличает один объект от другого; атрибут — характеристика объекта; связь — отношение между объектами; тип сущности — простой, составной, характеристический, ассоциативный; слабая сущность — не имеет собственного ключа и зависит от другой сущности; агрегация — связь «часть — целое»; обобщение — выделение общего класса объектов. Требования к концептуальной модели: адекватность отображения предметной области; целостность и непротиворечивость; гибкость и возможность развития; понятность для пользователей; независимость от конкретной СУБД. Этапы: Анализ предметной области и требований. Выделение объектов и их идентификаторов. Определение атрибутов. Выявление связей и их типов. Определение ограничений целостности. Проверка модели с заказчиком. Документирование в CASE-средстве. Пример. Фитнес-клуб: объекты «Клиент», «Тренер», «Занятие», «Абонемент», «Зал», «Услуга», «Оплата». Связи: клиент покупает абонемент, тренер проводит занятие, занятие проходит в зале, клиент записывается на занятие."}, {"t": "Вопрос 22. Даталогическое проектирование", "u": "materials/05_proektirovanie.html#vopros-22", "p": "Проектирование БД", "q": "Вопросы 21–22", "n": 22, "x": "Определение. Даталогическое (логическое) проектирование — следующий этап после концептуального. На нём структура данных определяется в терминах выбранной модели: все информационные единицы и связи между ними получают имена, типы и ограничения. Что делается: выбирается модель данных и конкретная СУБД; определяются информационные единицы: таблицы, поля, ключи; для каждой информационной единицы задаются имя, тип и ограничения; устанавливаются связи между таблицами; выбираются методы доступа и структуры хранения; анализируются средства автоматизации проектирования и целесообразность их использования. Правила преобразования ER-модели в таблицы: Сущность → таблица. Простой атрибут → столбец. Составной атрибут → несколько столбцов. Многозначный атрибут → отдельная таблица. Связь 1:1 → внешний ключ с UNIQUE или объединение таблиц. Связь 1:M → внешний ключ на стороне «многие». Связь M:N → промежуточная таблица с двумя внешними ключами. Обобщённые объекты → одна таблица с дискриминатором, отдельные таблицы или таблица на класс. Нормализация. Логическую схему проверяют на 1НФ, 2НФ и 3НФ, чтобы убрать дублирование и аномалии. Пример для фитнес-клуба: client(id, name, phone, email) trainer(id, name, specialization) hall(id, name, capacity) service(id, name, type, price) subscription(id, client_id, service_id, start_date, end_date, price) lesson(id, trainer_id, hall_id, service_id, start_time, duration) enrollment(client_id, lesson_id, status) payment(id, client_id, amount, paid_at, method) Ограничения: PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK, ON DELETE. Физическое проектирование: выбор типов данных, индексов, кластерных индексов, секционирования, резервного копирования. Пример DDL: CREATE TABLE enrollment ( client_id INT NOT NULL REFERENCES client(id), lesson_id INT NOT NULL REFERENCES lesson(id), status VARCHAR(20) NOT NULL DEFAULT 'booked', PRIMARY KEY (client_id, lesson_id) ); Не путать. Концептуальная модель отвечает на вопрос «что храним», логическая — «как это выразить в таблицах», физическая — «как разместить и ускорить в конкретной СУБД»."}, {"t": "Быстрое повторение блока", "u": "materials/05_proektirovanie.html#summary", "p": "Проектирование БД", "q": "Вопросы 21–22", "n": null, "x": "Вопрос Ответ в одном предложении 21. Концептуальное проектирование Модель предметной области: объекты, атрибуты, связи, ограничения; ER-диаграммы и CASE-средства. 22. Даталогическое проектирование Преобразование концептуальной модели в таблицы, ключи и ограничения; затем физическая настройка."}, {"t": "Базы знаний и ИИ", "u": "materials/06_bazy_znaniy.html", "p": "Вопросы 26–29", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Вопрос 26. Понятие базы знаний, отличие баз данных и баз знаний", "u": "materials/06_bazy_znaniy.html#vopros-26", "p": "Базы знаний и ИИ", "q": "Вопросы 26–29", "n": 26, "x": "Определение. База знаний (БЗ) — организованная совокупность знаний о предметной области: фактов, правил, понятий и связей между ними, предназначенная для хранения, поиска и вывода новых знаний. Что такое знание. Данные — отдельные сведения. Информация — осмысленные данные. Знание — выявленные закономерности и правила, которые позволяют делать выводы и принимать решения. Например, «у клиента Петрова абонемент до 1 июня» — данные; «если абонемент истёк, продление запрещено» — знание. Отличие базы данных от базы знаний: Критерий База данных База знаний Что хранит структурированные факты факты, правила, понятия, связи Способ обработки запрос и выборка логический вывод Схема жёсткая, табличная гибкая, часто графовая или логическая Результат найденные данные новые факты и решения Пользователь получает данные получает объяснение и рекомендацию Пример PostgreSQL с заказами экспертная система диагностики Компоненты базы знаний: Факты — проверенные сведения о предметной области. Правила — конструкции «если..., то...». Онтология — понятия, их свойства и отношения. Машина вывода — механизм получения новых знаний. Модуль объяснения — показывает, как получен вывод. Интерфейс — ввод знаний и запросы пользователя. Виды баз знаний: фактографические — набор фактов; правило-ориентированные — продукционные правила; онтологические — понятия и связи; прецедентные — случаи и решения; гибридные. Примеры. Экспертные системы MYCIN и DENDRAL, медицинские онтологии, граф знаний Google, справочные системы поддержки решений, современные RAG-системы с базой знаний. Достоинства БЗ: позволяют делать выводы, а не только искать; объясняют решения; формализуют опыт экспертов; поддерживают сложные предметные области. Ограничения: трудоёмкость извлечения знаний; сложность поддержания непротиворечивости; плохо переносятся между предметными областями; требуют экспертов. Не путать. База знаний — не просто большая база данных. Ключевое отличие — наличие правил и механизма вывода. БД отвечает на вопрос «что хранится», БЗ — «что из этого следует»."}, {"t": "Вопрос 27. Направления развития искусственного интеллекта", "u": "materials/06_bazy_znaniy.html#vopros-27", "p": "Базы знаний и ИИ", "q": "Вопросы 26–29", "n": 27, "x": "Определение. Искусственный интеллект (ИИ) — область информатики, которая создаёт системы, выполняющие задачи, обычно требующие человеческого интеллекта: восприятие, понимание языка, рассуждение, обучение, планирование и принятие решений. Два уровня: слабый, или узкий ИИ (Narrow AI) — решает конкретную задачу: перевод, диагностика, рекомендации; сильный, или общий ИИ (AGI) — гипотетическая система, способная решать любые интеллектуальные задачи на уровне человека. Основные направления: Символьный ИИ и представление знаний — логика, экспертные системы, онтологии, планирование. Машинное обучение — обучение по данным: с учителем — классификация и регрессия; без учителя — кластеризация, поиск закономерностей; с подкреплением — обучение через награды. Обработка естественного языка (NLP) — перевод, анализ текста, чат-боты, извлечение информации. Компьютерное зрение — распознавание объектов, лиц, дефектов, медицинских изображений. Распознавание и синтез речи — голосовые ассистенты, транскрибация. Робототехника — управление, навигация, манипуляторы. Рекомендательные системы — персонализация контента и товаров. Генеративный ИИ — тексты, изображения, код, музыка. Мультиагентные системы — взаимодействие автономных агентов. Эволюционные вычисления и оптимизация — генетические алгоритмы, роевой интеллект. Исторические этапы: 1950-е — зарождение, тест Тьюринга, первые программы; 1970–1980-е — экспертные системы и бум символьного ИИ; 1980–1990-е — «зима ИИ», развитие машинного обучения; 2010-е — глубокое обучение, большие данные, GPU; 2020-е — большие языковые модели и генеративный ИИ. Связь с базами знаний. Экспертные системы — практическое применение баз знаний: они хранят правила эксперта и машину вывода. Современные системы сочетают знания и машинное обучение. Примеры. Голосовой ассистент, рекомендации фильмов, диагностика по снимкам, чат-бот поддержки, автопилот, поиск мошеннических операций. Не путать. ИИ — не синоним машинного обучения. Машинное обучение — одно из направлений. Экспертные системы — другое, основанное на знаниях и логическом выводе."}, {"t": "Вопрос 28. Модели представления знаний", "u": "materials/06_bazy_znaniy.html#vopros-28", "p": "Базы знаний и ИИ", "q": "Вопросы 26–29", "n": 28, "x": "Определение. Модель представления знаний — способ формализации знаний в виде, пригодном для хранения и автоматической обработки. Разные модели подходят для разных типов знаний. Основные модели: Логическая модель. Знания описываются формулами логики: факты и правила. Пример — предикатная логика и язык Prolog. Плюсы: строгость и однозначность. Минусы: сложно описывать неопределённость. Продукционная модель. Знания в виде правил «ЕСЛИ условие, ТО действие». Плюсы: понятна экспертам, легко добавлять правила. Минусы: при большом числе правил возможны конфликты и медленный вывод. Семантическая сеть. Граф: вершины — понятия, рёбра — отношения («является», «часть», «влияет»). Плюсы: наглядно, хорошо отражает связи. Минусы: нет строгой семантики, сложно проверять. Фреймовая модель. Фрейм — структура с прототипом и слотами; слоты имеют значения и ограничения. Плюсы: удобно для типовых объектов и наследования. Минусы: громоздкость при большом числе исключений. Онтологическая модель. Формальное описание понятий, свойств и отношений, часто на RDF и OWL. Плюсы: разделяемость и логическая строгость. Минусы: трудоёмкость построения. Дерево решений. Иерархия проверок условий, ведущая к классу или значению. Плюсы: интерпретируемость. Минусы: склонность к переобучению. Байесовская сеть. Вероятностная модель зависимостей между переменными. Плюсы: работает с неопределённостью. Минусы: нужны вероятности, сложно строить. Нейронная сеть. Знания распределены в весах связей. Плюсы: обучение на данных, гибкость. Минусы: непрозрачность, нужны большие данные. Прецедентная модель (case-based). Знания хранятся как набор случаев и решений. Плюсы: понятна экспертам. Минусы: нужна база случаев и метрика сходства. Сравнение: Модель Форма знаний Сильная сторона Слабая сторона Логическая факты и правила строгость сложность и неопределённость Продукционная ЕСЛИ-ТО понятность конфликты правил Семантическая сеть граф понятий наглядность нет строгой семантики Фреймовая структуры и слоты типовые объекты громоздкость Онтологическая понятия и отношения стандарты и обмен трудоёмкость Дерево решений условия интерпретируемость переобучение Байесовская сеть вероятности неопределённость требует вероятностей Нейронная сеть веса обучение на данных непрозрачность Как выбрать. Для экспертных правил — продукционная модель; для словаря предметной области — онтология; для наглядных связей — семантическая сеть; для задач с неопределённостью — байесовская сеть; для обучения на больших данных — нейронная сеть. Не путать. Модель представления знаний — не модель данных. Модель данных описывает структуру хранения, а модель знаний — смысл, правила и связи, из которых можно делать выводы."}, {"t": "Вопрос 29. Вывод знаний (прямой и обратный). Машина вывода", "u": "materials/06_bazy_znaniy.html#vopros-29", "p": "Базы знаний и ИИ", "q": "Вопросы 26–29", "n": 29, "x": "Определение. Вывод знаний — процесс получения новых фактов или решений из имеющихся фактов и правил. Машина вывода (inference engine) — компонент интеллектуальной системы, который применяет правила к базе знаний. Прямой вывод (forward chaining). Движение от фактов к цели: есть факты, применяем правила, получаем новые факты, пока не достигнем цели или не закончатся правила. Это вывод, управляемый данными (data-driven). Пример: Факт: у пациента температура 38,5. Факт: у пациента кашель. Правило 1: ЕСЛИ температура выше 38 И кашель, ТО грипп. Правило 2: ЕСЛИ грипп, ТО рекомендовать постельный режим. Вывод: грипп, затем рекомендация. Обратный вывод (backward chaining). Движение от цели к фактам: проверяем, можно ли доказать цель, разбиваем её на подцели и ищем подтверждающие факты. Это вывод, управляемый целью (goal-driven). Пример: Цель: доказать грипп. Подцели: температура выше 38? кашель? Если оба факта подтверждены — цель доказана; иначе ищем другие правила. Сравнение: Критерий Прямой вывод Обратный вывод Направление от фактов к цели от цели к фактам Управление данными целью Когда эффективен много исходных данных, мало целей мало целей, нужно доказательство Пример мониторинг, диагностика по событиям Prolog, доказательство теорем, консультация Риск комбинаторный взрыв глубокие цепочки подцелей Машина вывода: состав: база знаний — факты и правила; рабочая память — текущие факты; интерпретатор правил — выбирает применимые правила; механизм разрешения конфликтов — какое правило выполнить первым; модуль объяснения — почему получен вывод; интерфейс — взаимодействие с пользователем. Цикл работы: Сопоставление — найти правила, условия которых истинны. Разрешение конфликтов — выбрать одно правило. Выполнение — применить правило, добавить факты. Повторять, пока не достигнута цель или не исчерпаны правила. Ограничения. Комбинаторный взрыв, противоречивые правила, неопределённость, необходимость объяснения. Поэтому в реальных системах сочетают вывод с вероятностями, обучением и проверкой непротиворечивости. Не путать. Запрос к базе данных ищет готовые данные. Вывод знаний создаёт новые факты. Прямой вывод идёт от данных, обратный — от цели."}, {"t": "Быстрое повторение блока", "u": "materials/06_bazy_znaniy.html#summary", "p": "Базы знаний и ИИ", "q": "Вопросы 26–29", "n": null, "x": "Вопрос Ответ в одном предложении 26. Базы знаний Факты + правила + онтология + машина вывода; в отличие от БД, позволяют выводить новые знания. 27. Направления ИИ Символьный ИИ и экспертные системы, машинное обучение, NLP, зрение, робототехника, генеративный ИИ. 28. Модели знаний Логическая, продукционная, семантическая сеть, фреймы, онтологии, деревья решений, байесовские и нейронные сети. 29. Вывод знаний Прямой — от фактов к цели, обратный — от цели к фактам; машина вывода применяет правила и объясняет результат."}, {"t": "Задача 1: ER-модель", "u": "materials/razbor_zadachi_1_er.html", "p": "Разбор на примере фитнес-клуба", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Условие", "u": "materials/razbor_zadachi_1_er.html#uslovie", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Фитнес-клуб предоставляет услуги: групповые занятия, индивидуальные занятия, бассейн, солярий, аренда зала. Тренеры проводят групповые занятия по расписанию и индивидуальные занятия по договорённости с клиентами. В наличии три зала. Бассейн имеет ограниченное количество дорожек. Солярий предоставляется поминутно. Зал сдаётся в аренду почасово. Нужно учитывать доход от клиентов и печатать абонементы."}, {"t": "Шаг 1. Что храним", "u": "materials/razbor_zadachi_1_er.html#shag-1-chto-hranim", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Разбираем условие по смысловым блокам: клиенты — кто покупает услуги; тренеры — кто проводит занятия; залы — где проходят групповые и индивидуальные занятия; бассейн и дорожки — ограниченный ресурс; солярий — услуга с поминутной оплатой; услуги и абонементы — что продаём и на каких условиях; занятия и расписание — когда и кто проводит; записи клиентов — кто на что записан; аренда зала — отдельная услуга с почасовой оплатой; платежи — доход от клиентов."}, {"t": "Шаг 2. Сущности и атрибуты", "u": "materials/razbor_zadachi_1_er.html#shag-2-suschnosti-i-atributy", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Сущность Атрибуты Первичный ключ Клиент ФИО, телефон, email, дата рождения, дата регистрации id_клиента Тренер ФИО, телефон, специализация id_тренера Зал название, вместимость id_зала Услуга название, тип, единица измерения, базовая цена id_услуги Абонемент номер, дата начала, дата окончания, цена, статус, остаток посещений или минут id_абонемента Занятие дата и время, длительность, тип, вместимость, цена разового занятия id_занятия Запись на занятие статус, отметка о посещении id_клиента + id_занятия Дорожка бассейна номер, вместимость id_дорожки Сеанс бассейна дата и время, длительность, вместимость, цена разового посещения id_сеанса Запись в бассейн статус id_клиента + id_сеанса Сеанс солярия дата и время, минуты, сумма id_сеанса_солярия Аренда зала дата и время, часы, сумма, статус id_аренды Платёж дата, сумма, способ оплаты, назначение id_платежа Пояснения к атрибутам: В абонементе храним цену на момент продажи, а не только ссылку на услугу. Иначе при изменении прайса история доходов исказится. В занятии храним ссылки на услугу, тренера и зал, но не дублируем их названия. Для солярия остаток удобно хранить в минутах, для групповых занятий — в посещениях. Можно добавить поле «остаток» и единицу измерения. Номер абонемента уникален, чтобы его можно было напечатать и предъявить."}, {"t": "Шаг 3. Связи и кардинальность", "u": "materials/razbor_zadachi_1_er.html#shag-3-svyazi-i-kardinalnost", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Связь Тип Реализация Клиент — Абонемент 1:M client_id в абонементе Услуга — Абонемент 1:M service_id в абонементе Тренер — Занятие 1:M trainer_id в занятии Зал — Занятие 1:M hall_id в занятии Услуга — Занятие 1:M service_id в занятии Клиент — Занятие M:N таблица записи Дорожка — Сеанс бассейна 1:M lane_id в сеансе Клиент — Сеанс бассейна M:N таблица записи Клиент — Сеанс солярия 1:M client_id в сеансе Клиент — Аренда зала 1:M client_id в аренде Зал — Аренда зала 1:M hall_id в аренде Клиент — Платёж 1:M client_id в платеже Занятие — Платёж 1:M lesson_id в платеже Сеанс бассейна — Платёж 1:M pool_session_id в платеже Схема связей: Клиент 1 ─── M Абонемент M ─── 1 Услуга Клиент M ─── N Занятие (через Запись) Тренер 1 ─── M Занятие Зал 1 ─── M Занятие Зал 1 ─── M Аренда зала Клиент 1 ─── M Аренда зала Дорожка 1 ─── M Сеанс бассейна Клиент M ─── N Сеанс бассейна (через Запись) Клиент 1 ─── M Сеанс солярия Клиент 1 ─── M Платёж"}, {"t": "Шаг 4. Итоговая реляционная схема", "u": "materials/razbor_zadachi_1_er.html#shag-4-itogovaya-relyacionnaya-shema", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "client(id, last_name, first_name, phone, email, birth_date, created_at) trainer(id, last_name, first_name, phone, specialization) hall(id, name, capacity) service(id, name, type, unit, base_price) subscription(id, number, client_id, service_id, start_date, end_date, price, status, visits_left, minutes_left) lesson(id, service_id, trainer_id, hall_id, start_at, duration_min, type, capacity, price) enrollment(client_id, lesson_id, subscription_id, status, visited) pool_lane(id, number, capacity) pool_session(id, lane_id, trainer_id, start_at, duration_min, capacity, price) pool_enrollment(client_id, pool_session_id, subscription_id, status) solarium_session(id, client_id, subscription_id, start_at, minutes, amount) hall_rental(id, client_id, hall_id, start_at, hours, amount, status) payment(id, client_id, amount, paid_at, method, subscription_id, rental_id, solarium_session_id, lesson_id, pool_session_id) Ключи: client.id, trainer.id, hall.id, service.id, subscription.id, lesson.id, pool_lane.id, pool_session.id, solarium_session.id, hall_rental.id, payment.id — первичные. enrollment(client_id, lesson_id) и pool_enrollment(client_id, pool_session_id) — составные первичные ключи. Внешние ключи повторяют связи из таблицы выше."}, {"t": "Шаг 5. Проверка нормализации", "u": "materials/razbor_zadachi_1_er.html#shag-5-proverka-normalizacii", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Схема находится в третьей нормальной форме: все значения атомарны, повторяющихся групп нет — 1НФ; неключевые атрибуты зависят от полного первичного ключа, а не от его части — 2НФ; нет транзитивных зависимостей: например, название услуги не хранится в абонементе, а берётся по service_id — 3НФ. Цена в абонементе — не дублирование, а фиксация исторического факта продажи. Это осознанное решение, а не нарушение нормализации."}, {"t": "Шаг 6. Учёт дохода", "u": "materials/razbor_zadachi_1_er.html#shag-6-uchet-dohoda", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Доход складывается из: продажи абонементов — subscription.price; разовых индивидуальных занятий — lesson.price; сеансов солярия — solarium_session.amount; аренды зала — hall_rental.amount; разовых посещений бассейна — pool_session.price. payment хранит фактическое поступление денег. Отчёт о доходе — сумма payment.amount за период с группировкой по клиенту, услуге или способу оплаты. Если один платёж покрывает несколько услуг, добавляют таблицу payment_item(payment_id, service_id, amount). Для экзамена достаточно сказать об этом варианте."}, {"t": "Шаг 7. Печать абонемента", "u": "materials/razbor_zadachi_1_er.html#shag-7-pechat-abonementa", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Для печати нужны: номер абонемента; ФИО клиента; название услуги; дата начала и окончания; цена; остаток посещений или минут; статус; правила использования. Эти данные есть в subscription и client; запрос соединяет две таблицы по client_id."}, {"t": "Пример DDL", "u": "materials/razbor_zadachi_1_er.html#primer-ddl", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "CREATE TABLE client ( id SERIAL PRIMARY KEY, last_name VARCHAR(100) NOT NULL, first_name VARCHAR(100) NOT NULL, phone VARCHAR(20) UNIQUE, email VARCHAR(150) UNIQUE, birth_date DATE, created_at TIMESTAMP NOT NULL DEFAULT now() ); CREATE TABLE service ( id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, type VARCHAR(30) NOT NULL, unit VARCHAR(20) NOT NULL, base_price DECIMAL(10,2) NOT NULL CHECK (base_price >= 0) ); CREATE TABLE subscription ( id SERIAL PRIMARY KEY, number VARCHAR(30) NOT NULL UNIQUE, client_id INT NOT NULL REFERENCES client(id), service_id INT NOT NULL REFERENCES service(id), start_date DATE NOT NULL, end_date DATE, price DECIMAL(10,2) NOT NULL CHECK (price >= 0), status VARCHAR(20) NOT NULL DEFAULT 'active', visits_left INT, minutes_left INT ); CREATE TABLE lesson ( id SERIAL PRIMARY KEY, service_id INT NOT NULL REFERENCES service(id), trainer_id INT NOT NULL REFERENCES trainer(id), hall_id INT REFERENCES hall(id), start_at TIMESTAMP NOT NULL, duration_min INT NOT NULL CHECK (duration_min > 0), type VARCHAR(20) NOT NULL, capacity INT NOT NULL CHECK (capacity > 0), price DECIMAL(10,2) CHECK (price >= 0) ); CREATE TABLE enrollment ( client_id INT NOT NULL REFERENCES client(id), lesson_id INT NOT NULL REFERENCES lesson(id), subscription_id INT REFERENCES subscription(id), status VARCHAR(20) NOT NULL DEFAULT 'booked', visited BOOLEAN NOT NULL DEFAULT false, PRIMARY KEY (client_id, lesson_id) );"}, {"t": "Как отвечать на экзамене", "u": "materials/razbor_zadachi_1_er.html#kak-otvechat-na-ekzamene", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Скажи, что сначала выделяешь сущности, потом атрибуты, потом связи. Нарисуй прямоугольники сущностей и подпиши кардинальность. Отдельно объясни, почему для «клиент — занятие» нужна промежуточная таблица. Покажи, где хранится доход и как печатается абонемент. В конце проверь 3НФ и назови внешние ключи."}, {"t": "Частые ошибки", "u": "materials/razbor_zadachi_1_er.html#chastye-oshibki", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "не выделить сущность-событие «занятие» или «платёж»; хранить имя тренера прямо в занятии; сделать одну таблицу «услуги» с кучей пустых столбцов под каждый тип; забыть промежуточную таблицу для записи на занятие; не учитывать дорожки бассейна; хранить только текущую цену услуги и терять историю продаж; не связать платежи с абонементами и арендой."}, {"t": "Быстрое повторение", "u": "materials/razbor_zadachi_1_er.html#summary", "p": "Задача 1: ER-модель", "q": "Разбор на примере фитнес-клуба", "n": null, "x": "Что спросят Что ответить Главные сущности Клиент, тренер, зал, услуга, абонемент, занятие, запись, платёж. Связь M:N Клиент и занятие — через таблицу записи; клиент и сеанс бассейна — аналогично. Доход Абонементы, разовые занятия, солярий, аренда; фактические поступления — в платежах. Абонемент Номер, клиент, услуга, срок, цена, остаток, статус. Нормализация 3НФ: атомарность, полная зависимость от ключа, отсутствие транзитивных зависимостей."}, {"t": "Задача 2: 3НФ", "u": "materials/razbor_zadachi_2_3nf.html", "p": "Разбор на примере накладной", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Условие", "u": "materials/razbor_zadachi_2_3nf.html#uslovie", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Дано отношение: № накладной Дата Поставщик Адрес поставщика Контактное лицо поставщика Телефон поставщика Покупатель Адрес покупателя Контактное лицо покупателя Телефон покупателя Наименование товара Цена за штуку Количество Стоимость НДС Скидка Нужно привести отношение к третьей нормальной форме."}, {"t": "Шаг 1. Определить первичный ключ", "u": "materials/razbor_zadachi_2_3nf.html#shag-1-opredelit-pervichnyy-klyuch", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Одна накладная содержит несколько товаров. Поэтому номер накладной сам по себе не уникален: в строках он повторяется. Уникальна пара: Первичный ключ: (№ накладной, Наименование товара). Если один и тот же товар может встречаться в накладной дважды (например, разные партии), добавляют номер строки. В типовой задаче считаем, что товар в накладной встречается один раз."}, {"t": "Шаг 2. Найти функциональные зависимости", "u": "materials/razbor_zadachi_2_3nf.html#shag-2-nayti-funkcionalnye-zavisimosti", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Принимаем разумные допущения: В одной накладной один поставщик и один покупатель. Адрес, контактное лицо и телефон зависят от поставщика или покупателя. Цена за штуку зависит от товара. Количество, скидка и НДС относятся к строке накладной. Стоимость вычисляется через цену, количество, скидку и НДС. Функциональные зависимости: № накладной → Дата, Поставщик, Покупатель Поставщик → Адрес поставщика, Контактное лицо поставщика, Телефон поставщика Покупатель → Адрес покупателя, Контактное лицо покупателя, Телефон покупателя Наименование товара → Цена за штуку (№ накладной, Наименование товара) → Количество, Скидка, НДС, Стоимость Стоимость = Цена × Количество × (1 − Скидка) × (1 + НДС) — производный атрибут."}, {"t": "Шаг 3. Первая нормальная форма", "u": "materials/razbor_zadachi_2_3nf.html#shag-3-pervaya-normalnaya-forma", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Отношение уже в 1НФ, если каждая строка описывает один товар в одной накладной, а все значения атомарны. Если товары хранятся в одной ячейке списком, их нужно разбить на отдельные строки. Проверка 1НФ: нет повторяющихся групп; в каждой ячейке одно значение; есть первичный ключ."}, {"t": "Шаг 4. Вторая нормальная форма", "u": "materials/razbor_zadachi_2_3nf.html#shag-4-vtoraya-normalnaya-forma", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Ключ составной, поэтому нужно убрать зависимости от его части. Частичные зависимости: № накладной → Дата, Поставщик, Покупатель — зависит только от части ключа; Наименование товара → Цена за штуку — зависит только от второй части ключа. Именно эти зависимости нарушают 2НФ: неключевой атрибут не должен зависеть от части составного ключа. Убираем их и получаем промежуточные таблицы: Накладная (№ накладной, Дата, Поставщик, Адрес поставщика, Контактное лицо поставщика, Телефон поставщика, Покупатель, Адрес покупателя, Контактное лицо покупателя, Телефон покупателя) Товар (Наименование товара, Цена за штуку) Строка накладной (№ накладной, Наименование товара, Количество, Скидка, НДС, Стоимость) Теперь все неключевые атрибуты зависят от полного ключа, то есть 2НФ выполнена. Но остались транзитивные зависимости: поставщик «тянет» за собой адрес, контактное лицо и телефон, покупатель — свои. Это уже нарушение 3НФ."}, {"t": "Шаг 5. Третья нормальная форма", "u": "materials/razbor_zadachi_2_3nf.html#shag-5-tretya-normalnaya-forma", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Убираем транзитивные зависимости: в «Накладной» Поставщик → адрес, контактное лицо, телефон — выносим в отдельную таблицу; в «Накладной» Покупатель → адрес, контактное лицо, телефон — выносим в отдельную таблицу; в «Строке накладной» Наименование товара → Цена уже вынесено в «Товар»; Стоимость — производный атрибут, его можно не хранить, а вычислять. Итоговая схема: Поставщик (Поставщик, Адрес поставщика, Контактное лицо поставщика, Телефон поставщика) Покупатель (Покупатель, Адрес покупателя, Контактное лицо покупателя, Телефон покупателя) Товар (Наименование товара, Цена за штуку) Накладная (№ накладной, Дата, Поставщик, Покупатель) Строка накладной (№ накладной, Наименование товара, Количество, Скидка, НДС) Ключи: Поставщик — PK; Покупатель — PK; Товар — PK; Накладная — PK № накладной, FK на поставщика и покупателя; Строка накладной — составной PK (№ накладной, Наименование товара), FK на накладную и товар. Почему это 3НФ: 1НФ: все значения атомарны; 2НФ: неключевые атрибуты зависят от полного ключа; 3НФ: нет транзитивных зависимостей; данные поставщика, покупателя и товара хранятся в своих таблицах."}, {"t": "Шаг 6. Что делать со стоимостью", "u": "materials/razbor_zadachi_2_3nf.html#shag-6-chto-delat-so-stoimostyu", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Стоимость — вычисляемый атрибут. Если хранить её в строке накладной, появляется дублирование и риск расхождения с ценой и количеством. Правильнее вычислять при выборке: SELECT il.invoice_no, il.product_name, il.quantity, p.price, il.discount, il.vat, ROUND(p.price il.quantity (1 - il.discount) * (1 + il.vat), 2) AS total FROM invoice_line il JOIN product p ON p.name = il.product_name; Если стоимость нужна для фиксации исторической цены, её оставляют как расчётное поле и объясняют, что это осознанная денормализация."}, {"t": "Шаг 7. Вариант с суррогатными ключами", "u": "materials/razbor_zadachi_2_3nf.html#shag-7-variant-s-surrogatnymi-klyuchami", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "На практике вместо длинных естественных ключей используют числовые идентификаторы: supplier(id, name, address, contact_person, phone) customer(id, name, address, contact_person, phone) product(id, name, price) invoice(id, number, invoice_date, supplier_id, customer_id) invoice_line(invoice_id, product_id, quantity, discount, vat) Преимущества: короче ключи; можно переименовать товар или поставщика без изменения связей; проще индексировать. Ограничения: нужен уникальный индекс на естественный ключ (например, invoice.number); при импорте данных нужно сопоставление."}, {"t": "Шаг 8. Если цена зависит от поставщика", "u": "materials/razbor_zadachi_2_3nf.html#shag-8-esli-cena-zavisit-ot-postavschika", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "В условии цена указана в строке накладной. Если в реальности один и тот же товар у разных поставщиков стоит по-разному, появляется ещё одна зависимость: (Поставщик, Товар) → Цена. Тогда вместо Товар (Наименование, Цена) создают: Цена поставщика (Поставщик, Товар, Цена) Ключ — (Поставщик, Товар). Это всё ещё 3НФ, потому что цена зависит от полного ключа, а не от части. На экзамене достаточно сказать об этом варианте, если цена в условии явно привязана к поставщику."}, {"t": "Пример DDL", "u": "materials/razbor_zadachi_2_3nf.html#primer-ddl", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "CREATE TABLE supplier ( id SERIAL PRIMARY KEY, name VARCHAR(150) NOT NULL UNIQUE, address VARCHAR(255), contact_person VARCHAR(150), phone VARCHAR(20) ); CREATE TABLE customer ( id SERIAL PRIMARY KEY, name VARCHAR(150) NOT NULL UNIQUE, address VARCHAR(255), contact_person VARCHAR(150), phone VARCHAR(20) ); CREATE TABLE product ( id SERIAL PRIMARY KEY, name VARCHAR(150) NOT NULL UNIQUE, price DECIMAL(10,2) NOT NULL CHECK (price >= 0) ); CREATE TABLE invoice ( id SERIAL PRIMARY KEY, number VARCHAR(30) NOT NULL UNIQUE, invoice_date DATE NOT NULL, supplier_id INT NOT NULL REFERENCES supplier(id), customer_id INT NOT NULL REFERENCES customer(id) ); CREATE TABLE invoice_line ( invoice_id INT NOT NULL REFERENCES invoice(id) ON DELETE CASCADE, product_id INT NOT NULL REFERENCES product(id), quantity DECIMAL(10,3) NOT NULL CHECK (quantity > 0), discount DECIMAL(5,2) NOT NULL DEFAULT 0 CHECK (discount BETWEEN 0 AND 1), vat DECIMAL(5,2) NOT NULL DEFAULT 0 CHECK (vat BETWEEN 0 AND 1), PRIMARY KEY (invoice_id, product_id) );"}, {"t": "Как отвечать на экзамене", "u": "materials/razbor_zadachi_2_3nf.html#kak-otvechat-na-ekzamene", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Назови первичный ключ: (№ накладной, Наименование товара). Выпиши функциональные зависимости. Покажи частичные зависимости и объясни, что мешает 2НФ. Разбей на таблицы: поставщик, покупатель, товар, накладная, строка накладной. Покажи транзитивные зависимости и объясни, что мешает 3НФ. Скажи, что стоимость — вычисляемый атрибут. Проверь, что в каждой таблице неключевые атрибуты зависят только от ключа."}, {"t": "Частые ошибки", "u": "materials/razbor_zadachi_2_3nf.html#chastye-oshibki", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "считать № накладной достаточным ключом; оставить адрес поставщика в накладной; оставить цену товара в строке накладной, если она зависит от товара; хранить стоимость без объяснения, что она вычисляется; забыть про вариант, когда цена зависит от поставщика; путать 2НФ и 3НФ: 2НФ — про часть составного ключа, 3НФ — про зависимость от неключевого атрибута."}, {"t": "Быстрое повторение", "u": "materials/razbor_zadachi_2_3nf.html#summary", "p": "Задача 2: 3НФ", "q": "Разбор на примере накладной", "n": null, "x": "Шаг Что сделать Ключ (№ накладной, Наименование товара) 1НФ Атомарные значения, строки по товарам 2НФ Убрать зависимость от номера накладной и от товара по отдельности 3НФ Вынести поставщика и покупателя в справочники Стоимость Вычислять, а не хранить Цена от поставщика Добавить таблицу Цена поставщика"}, {"t": "Чек-лист на 14 дней", "u": "materials/chek_list_14_dney.html", "p": "План на 14 дней", "q": "", "n": null, "x": "", "k": "page"}, {"t": "Ежедневный ритуал (60–90 минут)", "u": "materials/chek_list_14_dney.html#ezhednevnyy-ritual-60-90-minut", "p": "Чек-лист на 14 дней", "q": "План на 14 дней", "n": null, "x": "Этап Время Что делать Чтение 15 мин Прочитать материал по вопросам дня Вспоминание 15 мин Закрыть материал и ответить вслух по 5 пунктам Практика 30 мин Задача, SQL, схема или карточки Самопроверка 10 мин Ответить на 2–3 контрольных вопроса Отметка 1 мин Поставить галочку и записать, что забыл Правило: перечитывание не считается. Считается только попытка вспомнить без подсказки."}, {"t": "Неделя 1. База и практика", "u": "materials/chek_list_14_dney.html#nedelya-1-baza-i-praktika", "p": "Чек-лист на 14 дней", "q": "План на 14 дней", "n": null, "x": "Д1. Основы БД и ИС ☐ Прочитать вопросы 1–4. ☐ Выучить разницу: данные — информация — знания; БД — СУБД — ИС. ☐ Нарисовать схему «пользователь → приложение → СУБД → БД». Самопроверка: Чем БД отличается от ИС? Из чего состоит банк данных? Назови три уровня архитектуры ИС. Перечисли функции СУБД. Д2. Банк данных, архитектура, СУБД ☐ Прочитать вопросы 5–8. ☐ Сравнить файл-сервер, двух- и трёхзвенную архитектуру. ☐ Выписать 5 функций СУБД и примеры СУБД. Самопроверка: Что такое банк данных и чем он шире БД? Зачем нужен сервер приложений? Чем настольная СУБД отличается от серверной? Что такое ACID? Д3. Модели данных ☐ Прочитать вопросы 9–12. ☐ Заполнить таблицу: модель — структура — плюсы — минусы — пример. ☐ Нарисовать дерево и граф. Самопроверка: Чем иерархическая модель отличается от сетевой? Почему в реляционной модели M:N требует промежуточной таблицы? Что такое постреляционная модель? Для чего нужен многомерный куб? Д4. Модели данных и типы ☐ Прочитать вопросы 13, 25. ☐ Сравнить объектную модель с реляционной. ☐ Выписать типы данных и примеры использования. Самопроверка: Что такое класс, объект, метод? Чем ORM отличается от объектной СУБД? Когда использовать DECIMAL, а когда FLOAT? Чем CHAR отличается от VARCHAR? Д5. Нормализация и задача 2 ☐ Прочитать вопрос 14 и разбор задачи 2. ☐ Разобрать накладную: ключ, функциональные зависимости, 1НФ–3НФ. ☐ Записать итоговые таблицы. Самопроверка: Что такое функциональная зависимость? Чем 2НФ отличается от 3НФ? Почему стоимость — вычисляемый атрибут? Что делать, если цена зависит от поставщика? Д6. Ключи, индексы, связи, целостность ☐ Прочитать вопросы 15–18. ☐ Нарисовать схему связей 1:1, 1:M, M:N. ☐ Выписать действия ON DELETE. Самопроверка: Чем кандидатный ключ отличается от первичного? Когда индекс вредит? Как реализовать M:N? Что такое ссылочная целостность? Д7. Буфер ☐ Догнать пропущенное или отдохнуть. ☐ Повторить карточки за неделю. ☐ Если всё сделано — закрыть ноутбук и не мучиться чувством вины."}, {"t": "Неделя 2. Задачи и повторение", "u": "materials/chek_list_14_dney.html#nedelya-2-zadachi-i-povtorenie", "p": "Чек-лист на 14 дней", "q": "План на 14 дней", "n": null, "x": "Д8. SQL ☐ Прочитать вопросы 19, 20. ☐ Написать 10 запросов: SELECT, WHERE, JOIN, GROUP BY, ORDER BY. ☐ Разобрать порядок выполнения SELECT. Самопроверка: Чем DDL отличается от DML? Что делает GROUP BY? Чем WHERE отличается от HAVING? Чем DELETE отличается от TRUNCATE и DROP? Д9. Проектирование и задача 1 ☐ Прочитать вопросы 21–22. ☐ Разобрать ER-модель фитнес-клуба. ☐ Нарисовать сущности и связи, подписать кардинальность. Самопроверка: Чем концептуальная модель отличается от логической? Как сущность превращается в таблицу? Как реализуется M:N? Где хранить историю цен? Д10. ER на других доменах ☐ Придумать 2 предметные области: библиотека и больница. ☐ Для каждой выделить 5–7 сущностей и связи. ☐ Проверить, есть ли сущности-события: выдача, приём, оплата. Самопроверка: Какие сущности-события есть в библиотеке? Как связаны врач, пациент и приём? Где в больнице может возникнуть M:N? Какие атрибуты нужны для истории? Д11. Базы знаний и ИИ ☐ Прочитать вопросы 26–29. ☐ Заполнить таблицу моделей знаний. ☐ Разобрать пример прямого и обратного вывода. Самопроверка: Чем база знаний отличается от базы данных? Назови 5 направлений ИИ. Чем продукционная модель отличается от семантической сети? Чем прямой вывод отличается от обратного? Д12. Прогон задач ☐ Решить задачу 1 на время: 25 минут. ☐ Решить задачу 2 на время: 20 минут. ☐ Сверить с разборами и записать ошибки. Самопроверка: Успел ли нарисовать ER-схему за 25 минут? Нашёл ли составной ключ в накладной? Объяснил ли, почему таблицы в 3НФ? Назвал ли действия ON DELETE? Д13. Мок-экзамен ☐ Взять два случайных вопроса и одну задачу. ☐ Ответить письменно за 40 минут без подсказок. ☐ Проверить по материалам, выписать пробелы. Самопроверка: Получился ли ответ по структуре? Хватило ли 7–10 минут на вопрос? Не забыл ли пример? Что было самым слабым? Д14. Повторение и отдых ☐ Прочитать только таблицы «Быстрое повторение». ☐ Проговорить вслух 5 самых сложных вопросов. ☐ Собрать вещи, лечь спать вовремя. Ничего нового не учить. Новый материал в последний день только повышает тревогу."}, {"t": "Аварийный план", "u": "materials/chek_list_14_dney.html#avariynyy-plan", "p": "Чек-лист на 14 дней", "q": "План на 14 дней", "n": null, "x": "Если первая неделя провалена: День Что делать 1 Задача 2: разобрать и решить накладную 2 Задача 1: разобрать ER фитнес-клуба и нарисовать свою 3 Вопросы 1–6: читать только «минимум на тройку» 4 Вопросы 7–13: таблица моделей 5 Вопросы 14–18 и SQL: ключи, нормализация, 10 запросов 6 Вопросы 26–29: базы знаний и вывод 7 Прогон двух задач и пяти случайных вопросов На тройку этого хватит. На четвёрку нужны решённые задачи и уверенные ответы по 3НФ и ER."}, {"t": "Тактика на экзамене", "u": "materials/chek_list_14_dney.html#taktika-na-ekzamene", "p": "Чек-лист на 14 дней", "q": "План на 14 дней", "n": null, "x": "Прочитал билет — 2 минуты на план. Если задача типовая — сначала задача, потом вопрос. Ответ по пунктам: определение, состав, как работает, пример, вывод. В задаче проговаривай шаги: ключ, зависимости, разбиение, проверка. Не молчи. Даже частичный структурированный ответ лучше молчания."}, {"t": "Карта материалов", "u": "materials/chek_list_14_dney.html#karta-materialov", "p": "Чек-лист на 14 дней", "q": "План на 14 дней", "n": null, "x": "Файл Что внутри 00_shablon_otveta каркас ответа и тактика 01_osnovy_bd вопросы 1–6 02_modeli_dannyh вопросы 7–13 03_relyacionnaya_teoriya вопросы 14–18 04_sql вопросы 19, 20, 25 05_proektirovanie вопросы 21–22 06_bazy_znaniy вопросы 26–29 razbor_zadachi_1_er задача 1 razbor_zadachi_2_3nf задача 2 index.html навигация и прогресс all.html печать всех материалов"}];</script>
+<script>
+(function(){
+  var entries = window.__SEARCH_INDEX__ || [];
+  var box = document.getElementById('site-search');
+  var input = document.getElementById('search-input');
+  var list = document.getElementById('search-results');
+  if (!entries.length || !box || !input || !list) return;
+
+  var MAX_RESULTS = 12;
+  var results = [];
+  var active = -1;
+
+  function norm(s){
+    return String(s || '').toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/([a-zа-я])(\d)/g, '$1 $2')
+      .replace(/[^a-zа-я0-9]+/g, ' ')
+      .replace(/^\s+|\s+$/g, '');
+  }
+
+  function stem(t){
+    return /^[а-яa-z]+$/.test(t) && t.length >= 5 ? t.slice(0, t.length - 2) : t;
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var data = [];
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    var tn = norm(e.t);
+    data.push({
+      t: e.t, u: e.u, p: e.p, page: e.k === 'page',
+      n: typeof e.n === 'number' ? e.n : null,
+      tn: tn, tt: tn ? tn.split(' ') : [],
+      sn: norm(e.q || ''),
+      x: e.x || '', xl: String(e.x || '').toLowerCase().replace(/ё/g, 'е')
+    });
+  }
+
+  function highlight(text, qt){
+    var chunks = String(text).split(/([A-Za-zА-Яа-яЁё0-9]+)/);
+    var out = '';
+    for (var i = 0; i < chunks.length; i++) {
+      var w = chunks[i];
+      if (!w) continue;
+      var wn = w.toLowerCase().replace(/ё/g, 'е');
+      var hit = false;
+      for (var j = 0; j < qt.length; j++) {
+        var q = qt[j], st = stem(q);
+        if (!q) continue;
+        if (wn.indexOf(q) === 0 || (st !== q && wn.indexOf(st) === 0) || (q.length >= 3 && wn.indexOf(q) > 0)) {
+          hit = true;
+          break;
+        }
+      }
+      out += hit ? '<mark>' + esc(w) + '</mark>' : esc(w);
+    }
+    return out;
+  }
+
+  function scoreTitle(d, qn, qt){
+    if (/^[0-9]+$/.test(qn)) return d.n !== null && String(d.n) === qn ? 1000 : 0;
+    var padded = ' ' + d.tn + ' ';
+    var qp = ' ' + qn + ' ';
+    var score = 0;
+    if (d.tn === qn) score = 1000;
+    else if (padded.indexOf(qp) === 1) score = 700;
+    else if (padded.indexOf(qp) >= 0) score = 520;
+
+    var sumQ = 0;
+    for (var i = 0; i < qt.length; i++) {
+      var q = qt[i], st = stem(q), best = 0;
+      for (var j = 0; j < d.tt.length; j++) {
+        var w = d.tt[j], qv = 0;
+        if (w === q) qv = 6;
+        else if (w.indexOf(q) === 0) qv = 4;
+        else if (st !== q && w.indexOf(st) === 0) qv = 3;
+        else if (q.length >= 3 && w.indexOf(q) > 0) qv = 2;
+        if (qv > best) best = qv;
+      }
+      if (!best) { sumQ = -1; break; }
+      sumQ += best;
+    }
+    if (sumQ > 0) {
+      var ts = 260 + (sumQ / (qt.length * 6)) * 90;
+      if (ts > score) score = ts;
+    }
+    if (!score) return 0;
+    return score - Math.min(25, d.tn.length / 5);
+  }
+
+  function scoreText(d, qn, qt){
+    if (qn.length < 3 || /^[0-9]+$/.test(qn)) return 0;
+    var text = d.xl;
+    if (!text) return 0;
+    var found = 0;
+    for (var i = 0; i < qt.length; i++) {
+      var q = qt[i], st = stem(q);
+      var needle = text.indexOf(q) >= 0 ? q : (st !== q && text.indexOf(st) >= 0 ? st : '');
+      if (!needle) return 0;
+      var pos = 0, c = 0;
+      while ((pos = text.indexOf(needle, pos)) >= 0 && c < 5) { pos += needle.length; c++; }
+      found += c;
+    }
+    var score = 60 + Math.min(20, found * 2);
+    if (text.indexOf(qn) >= 0) score += 25;
+    if (d.sn) {
+      if ((' ' + d.sn + ' ').indexOf(' ' + qn + ' ') >= 0) score += 40;
+      else {
+        var allInSub = true;
+        for (var j = 0; j < qt.length; j++) {
+          var q2 = qt[j], st2 = stem(q2);
+          if (d.sn.indexOf(q2) < 0 && (st2 === q2 || d.sn.indexOf(st2) < 0)) { allInSub = false; break; }
+        }
+        if (allInSub) score += 15;
+      }
+    }
+    return score;
+  }
+
+  function search(raw){
+    var qn = norm(raw);
+    if (!qn) return { qn: '', qt: [], items: [] };
+    var qt = qn.split(' ');
+    var numberForm = /^(вопрос )?[0-9]+$/.test(qn);
+    var out = [];
+    for (var i = 0; i < data.length; i++) {
+      var d = data[i];
+      var s = scoreTitle(d, qn, qt);
+      if (s > 0 && d.page) s *= 0.62;
+      var kind = 'title';
+      if (!s && !numberForm) { s = scoreText(d, qn, qt); kind = 'text'; }
+      if (s > 0) out.push({ d: d, s: s, kind: kind, i: i });
+    }
+    out.sort(function(a, b){ return b.s - a.s || a.i - b.i; });
+    var items = [], perPage = {};
+    for (var k = 0; k < out.length && items.length < MAX_RESULTS; k++) {
+      var it = out[k];
+      if (it.kind === 'text') {
+        perPage[it.d.p] = (perPage[it.d.p] || 0) + 1;
+        if (perPage[it.d.p] > 3) continue;
+      }
+      items.push(it);
+    }
+    return { qn: qn, qt: qt, items: items };
+  }
+
+  function snippet(d, qn, qt){
+    var x = d.x, xl = d.xl;
+    var pos = xl.indexOf(qn), len = qn.length;
+    if (pos < 0) {
+      pos = -1;
+      for (var i = 0; i < qt.length; i++) {
+        var cands = [qt[i]], st = stem(qt[i]);
+        if (st !== qt[i]) cands.push(st);
+        for (var k = 0; k < cands.length; k++) {
+          var p = xl.indexOf(cands[k]);
+          if (p >= 0 && (pos < 0 || p < pos)) { pos = p; len = cands[k].length; }
+        }
+      }
+    }
+    if (pos < 0) return '';
+    var start = Math.max(0, pos - 55);
+    var end = Math.min(x.length, pos + len + 75);
+    if (start > 0) {
+      var sp = x.indexOf(' ', start);
+      if (sp >= 0 && sp < pos) start = sp + 1;
+    }
+    if (end < x.length) {
+      var sp2 = x.lastIndexOf(' ', end);
+      if (sp2 > pos + len) end = sp2;
+    }
+    var frag = x.slice(start, end);
+    return (start > 0 ? '… ' : '') + highlight(frag, qt) + (end < x.length ? ' …' : '');
+  }
+
+  function optionItems(){
+    return list.querySelectorAll('li[role="option"]');
+  }
+
+  function setActive(i, scroll){
+    var items = optionItems();
+    if (!items.length) { active = -1; return; }
+    active = ((i % items.length) + items.length) % items.length;
+    for (var k = 0; k < items.length; k++) {
+      var on = k === active;
+      items[k].classList.toggle('active', on);
+      items[k].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    input.setAttribute('aria-activedescendant', items[active].id);
+    if (scroll && items[active].scrollIntoView) items[active].scrollIntoView({block: 'nearest'});
+  }
+
+  function close(){
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+
+  function render(){
+    var res = search(input.value);
+    results = res.items;
+    if (!res.qn) {
+      active = -1;
+      list.innerHTML = '';
+      close();
+      return;
+    }
+    if (!results.length) {
+      active = -1;
+      list.innerHTML = '<li class="search-empty" role="presentation">Ничего не найдено. Попробуйте другое слово или номер вопроса.</li>';
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < results.length; i++) {
+      var r = results[i], d = r.d;
+      var sub = r.kind === 'text' ? snippet(d, res.qn, res.qt) : '';
+      html += '<li role="option" id="search-opt-' + i + '" aria-selected="false">' +
+        '<a href="' + esc(d.u) + '" tabindex="-1">' +
+        '<span class="sr-title">' + highlight(d.t, res.qt) + '</span>' +
+        '<span class="sr-meta">' + esc(d.p) + (r.kind === 'text' ? ' · найдено в тексте' : '') + '</span>' +
+        (sub ? '<span class="sr-snippet">' + sub + '</span>' : '') +
+        '</a></li>';
+    }
+    list.innerHTML = html;
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    list.scrollTop = 0;
+    setActive(0, false);
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('focus', function(){
+    if (input.value) render();
+  });
+  input.addEventListener('keydown', function(ev){
+    if (ev.key === 'ArrowDown') {
+      ev.preventDefault();
+      if (list.hidden) { if (input.value) render(); }
+      else setActive(active + 1, true);
+    } else if (ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      if (!list.hidden) setActive(active - 1, true);
+    } else if (ev.key === 'Enter') {
+      if (!list.hidden && results.length) {
+        ev.preventDefault();
+        window.location.href = results[active >= 0 ? active : 0].d.u;
+      }
+    } else if (ev.key === 'Escape') {
+      if (!list.hidden) { ev.preventDefault(); close(); }
+      else { input.blur(); }
+    }
+  });
+
+  list.addEventListener('mouseover', function(ev){
+    var t = ev.target;
+    while (t && t !== list && !(t.getAttribute && t.getAttribute('role') === 'option')) t = t.parentNode;
+    if (!t || t === list) return;
+    var items = optionItems();
+    for (var k = 0; k < items.length; k++) {
+      if (items[k] === t) { if (k !== active) setActive(k, false); break; }
+    }
+  });
+
+  document.addEventListener('click', function(ev){
+    if (!list.hidden && !box.contains(ev.target)) close();
+  });
+
+  document.addEventListener('keydown', function(ev){
+    var t = ev.target || {};
+    var tag = (t.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable;
+    if ((ev.ctrlKey || ev.metaKey) && (ev.code === 'KeyK' || ev.key === 'k' || ev.key === 'K')) {
+      ev.preventDefault();
+      input.focus();
+      input.select();
+    } else if (ev.code === 'Slash' && !typing && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      input.focus();
+    }
+  });
+})();
+</script>
+
+</main>
+<footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
+<button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">
+  <span class="theme-icon" aria-hidden="true">☾</span>
+  <span class="theme-label">Тёмная тема</span>
+</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  var key = 'exam-theme';
+  function isDark() { return root.dataset.theme === 'dark'; }
+  function render() {
+    var dark = isDark();
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function save(t) {
+    try { localStorage.setItem(key, t); } catch (e) {}
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    save(next);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

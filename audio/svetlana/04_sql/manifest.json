@@ -1,0 +1,41 @@
+{
+  "chapter": "04_sql",
+  "title": "SQL",
+  "voice": "ru-RU-SvetlanaNeural",
+  "voice_short": "svetlana",
+  "rate": "+0%",
+  "duration": 665.2,
+  "chapter_file": "audio/svetlana/04_sql/04_sql.mp3",
+  "tracks": [
+    {
+      "id": "00_intro",
+      "title": "Введение",
+      "file": "audio/svetlana/04_sql/00_intro.mp3",
+      "duration": 11.0
+    },
+    {
+      "id": "19_vopros_19",
+      "title": "Вопрос 19. Общая характеристика языка SQL",
+      "file": "audio/svetlana/04_sql/19_vopros_19.mp3",
+      "duration": 150.6
+    },
+    {
+      "id": "20_vopros_20",
+      "title": "Вопрос 20. Основные операторы SQL",
+      "file": "audio/svetlana/04_sql/20_vopros_20.mp3",
+      "duration": 240.1
+    },
+    {
+      "id": "25_vopros_25",
+      "title": "Вопрос 25. Типы данных",
+      "file": "audio/svetlana/04_sql/25_vopros_25.mp3",
+      "duration": 202.7
+    },
+    {
+      "id": "04_summary",
+      "title": "Быстрое повторение",
+      "file": "audio/svetlana/04_sql/04_summary.mp3",
+      "duration": 57.3
+    }
+  ]
+}

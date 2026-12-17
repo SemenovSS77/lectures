@@ -1,0 +1,35 @@
+{
+  "chapter": "05_proektirovanie",
+  "title": "Проектирование баз данных",
+  "voice": "ru-RU-SvetlanaNeural",
+  "voice_short": "svetlana",
+  "rate": "+0%",
+  "duration": 404.2,
+  "chapter_file": "audio/svetlana/05_proektirovanie/05_proektirovanie.mp3",
+  "tracks": [
+    {
+      "id": "00_intro",
+      "title": "Введение",
+      "file": "audio/svetlana/05_proektirovanie/00_intro.mp3",
+      "duration": 11.7
+    },
+    {
+      "id": "21_vopros_21",
+      "title": "Вопрос 21. Концептуальное проектирование",
+      "file": "audio/svetlana/05_proektirovanie/21_vopros_21.mp3",
+      "duration": 206.3
+    },
+    {
+      "id": "22_vopros_22",
+      "title": "Вопрос 22. Даталогическое проектирование",
+      "file": "audio/svetlana/05_proektirovanie/22_vopros_22.mp3",
+      "duration": 148.6
+    },
+    {
+      "id": "03_summary",
+      "title": "Быстрое повторение",
+      "file": "audio/svetlana/05_proektirovanie/03_summary.mp3",
+      "duration": 35.0
+    }
+  ]
+}
