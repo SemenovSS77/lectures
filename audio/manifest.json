@@ -6,56 +6,44 @@
       "voice": "ru-RU-SvetlanaNeural",
       "voice_short": "svetlana",
       "rate": "+0%",
-      "duration": 1643.3,
+      "duration": 875.8,
       "chapter_file": "audio/svetlana/01_osnovy_bd/01_osnovy_bd.mp3",
       "tracks": [
         {
           "id": "00_intro",
           "title": "Введение",
           "file": "audio/svetlana/01_osnovy_bd/00_intro.mp3",
-          "duration": 12.7
+          "duration": 12.6
         },
         {
           "id": "01_vopros_1",
           "title": "Вопрос 1. Базы данных и информационные системы",
           "file": "audio/svetlana/01_osnovy_bd/01_vopros_1.mp3",
-          "duration": 231.4
+          "duration": 236.5
         },
         {
           "id": "02_vopros_2",
           "title": "Вопрос 2. Банк данных и его компоненты",
           "file": "audio/svetlana/01_osnovy_bd/02_vopros_2.mp3",
-          "duration": 223.3
+          "duration": 147.1
         },
         {
           "id": "03_vopros_3",
           "title": "Вопрос 3. Архитектура информационной системы",
           "file": "audio/svetlana/01_osnovy_bd/03_vopros_3.mp3",
-          "duration": 261.8
+          "duration": 134.8
         },
         {
           "id": "04_vopros_4",
-          "title": "Вопрос 4. Системы управления базами данных",
+          "title": "Вопрос 4. Система управления базами данных",
           "file": "audio/svetlana/01_osnovy_bd/04_vopros_4.mp3",
-          "duration": 272.4
+          "duration": 174.5
         },
         {
           "id": "05_vopros_5",
-          "title": "Вопрос 5. Способы разработки и выполнения приложений",
+          "title": "Вопрос 5. Схема обмена данными при работе с БД",
           "file": "audio/svetlana/01_osnovy_bd/05_vopros_5.mp3",
-          "duration": 305.1
-        },
-        {
-          "id": "06_vopros_6",
-          "title": "Вопрос 6. Схема обмена данными при работе с БД",
-          "file": "audio/svetlana/01_osnovy_bd/06_vopros_6.mp3",
-          "duration": 248.3
-        },
-        {
-          "id": "07_summary",
-          "title": "Быстрое повторение",
-          "file": "audio/svetlana/01_osnovy_bd/07_summary.mp3",
-          "duration": 82.4
+          "duration": 166.0
         }
       ]
     },
@@ -65,7 +53,7 @@
       "voice": "ru-RU-SvetlanaNeural",
       "voice_short": "svetlana",
       "rate": "+0%",
-      "duration": 1238.8,
+      "duration": 786.9,
       "chapter_file": "audio/svetlana/02_modeli_dannyh/02_modeli_dannyh.mp3",
       "tracks": [
         {
@@ -75,58 +63,40 @@
           "duration": 11.3
         },
         {
+          "id": "06_vopros_6",
+          "title": "Вопрос 6. Модели (уровни) данных",
+          "file": "audio/svetlana/02_modeli_dannyh/06_vopros_6.mp3",
+          "duration": 192.0
+        },
+        {
           "id": "07_vopros_7",
-          "title": "Вопрос 7. Модели и типы данных",
+          "title": "Вопрос 7. Иерархическая модель",
           "file": "audio/svetlana/02_modeli_dannyh/07_vopros_7.mp3",
-          "duration": 134.1
+          "duration": 104.1
         },
         {
           "id": "08_vopros_8",
-          "title": "Вопрос 8. Иерархическая модель",
+          "title": "Вопрос 8. Сетевая модель",
           "file": "audio/svetlana/02_modeli_dannyh/08_vopros_8.mp3",
-          "duration": 126.2
+          "duration": 111.6
         },
         {
           "id": "09_vopros_9",
-          "title": "Вопрос 9. Сетевая модель",
+          "title": "Вопрос 9. Реляционная модель",
           "file": "audio/svetlana/02_modeli_dannyh/09_vopros_9.mp3",
-          "duration": 140.6
+          "duration": 165.3
         },
         {
           "id": "10_vopros_10",
-          "title": "Вопрос 10. Реляционная модель",
+          "title": "Вопрос 10. Постреляционная модель",
           "file": "audio/svetlana/02_modeli_dannyh/10_vopros_10.mp3",
-          "duration": 180.1
+          "duration": 108.8
         },
         {
           "id": "11_vopros_11",
-          "title": "Вопрос 11. Постреляционная модель",
+          "title": "Вопрос 11. Многомерная модель",
           "file": "audio/svetlana/02_modeli_dannyh/11_vopros_11.mp3",
-          "duration": 132.1
-        },
-        {
-          "id": "12_vopros_12",
-          "title": "Вопрос 12. Многомерная модель",
-          "file": "audio/svetlana/02_modeli_dannyh/12_vopros_12.mp3",
-          "duration": 141.2
-        },
-        {
-          "id": "13_vopros_13",
-          "title": "Вопрос 13. Объектно-ориентированная модель",
-          "file": "audio/svetlana/02_modeli_dannyh/13_vopros_13.mp3",
-          "duration": 194.2
-        },
-        {
-          "id": "08_section",
-          "title": "Сравнение моделей",
-          "file": "audio/svetlana/02_modeli_dannyh/08_section.mp3",
-          "duration": 100.0
-        },
-        {
-          "id": "09_summary",
-          "title": "Быстрое повторение",
-          "file": "audio/svetlana/02_modeli_dannyh/09_summary.mp3",
-          "duration": 71.1
+          "duration": 88.5
         }
       ]
     },
@@ -136,7 +106,7 @@
       "voice": "ru-RU-SvetlanaNeural",
       "voice_short": "svetlana",
       "rate": "+0%",
-      "duration": 669.9,
+      "duration": 722.7,
       "chapter_file": "audio/svetlana/03_relyacionnaya_teoriya/03_relyacionnaya_teoriya.mp3",
       "tracks": [
         {
@@ -146,81 +116,93 @@
           "duration": 11.7
         },
         {
+          "id": "12_vopros_12",
+          "title": "Вопрос 12. Типы данных",
+          "file": "audio/svetlana/03_relyacionnaya_teoriya/12_vopros_12.mp3",
+          "duration": 75.6
+        },
+        {
+          "id": "13_vopros_13",
+          "title": "Вопрос 13. Ключи",
+          "file": "audio/svetlana/03_relyacionnaya_teoriya/13_vopros_13.mp3",
+          "duration": 143.4
+        },
+        {
           "id": "14_vopros_14",
           "title": "Вопрос 14. Нормализация",
           "file": "audio/svetlana/03_relyacionnaya_teoriya/14_vopros_14.mp3",
-          "duration": 168.0
+          "duration": 193.6
         },
         {
           "id": "15_vopros_15",
-          "title": "Вопрос 15. Ключи",
+          "title": "Вопрос 15. Индексирование",
           "file": "audio/svetlana/03_relyacionnaya_teoriya/15_vopros_15.mp3",
-          "duration": 124.2
+          "duration": 82.1
         },
         {
           "id": "16_vopros_16",
-          "title": "Вопрос 16. Индексирование",
+          "title": "Вопрос 16. Связывание таблиц",
           "file": "audio/svetlana/03_relyacionnaya_teoriya/16_vopros_16.mp3",
-          "duration": 95.2
+          "duration": 117.6
         },
         {
           "id": "17_vopros_17",
-          "title": "Вопрос 17. Связывание таблиц",
+          "title": "Вопрос 17. Контроль целостности связей",
           "file": "audio/svetlana/03_relyacionnaya_teoriya/17_vopros_17.mp3",
-          "duration": 88.1
-        },
-        {
-          "id": "18_vopros_18",
-          "title": "Вопрос 18. Контроль целостности связей",
-          "file": "audio/svetlana/03_relyacionnaya_teoriya/18_vopros_18.mp3",
-          "duration": 101.3
-        },
-        {
-          "id": "06_summary",
-          "title": "Быстрое повторение",
-          "file": "audio/svetlana/03_relyacionnaya_teoriya/06_summary.mp3",
-          "duration": 76.2
+          "duration": 93.4
         }
       ]
     },
     {
       "chapter": "04_sql",
-      "title": "SQL",
+      "title": "SQL и ORM",
       "voice": "ru-RU-SvetlanaNeural",
       "voice_short": "svetlana",
       "rate": "+0%",
-      "duration": 665.2,
+      "duration": 713.0,
       "chapter_file": "audio/svetlana/04_sql/04_sql.mp3",
       "tracks": [
         {
           "id": "00_intro",
           "title": "Введение",
           "file": "audio/svetlana/04_sql/00_intro.mp3",
-          "duration": 11.0
+          "duration": 12.0
+        },
+        {
+          "id": "18_vopros_18",
+          "title": "Вопрос 18. Общая характеристика языка SQL",
+          "file": "audio/svetlana/04_sql/18_vopros_18.mp3",
+          "duration": 175.2
         },
         {
           "id": "19_vopros_19",
-          "title": "Вопрос 19. Общая характеристика языка SQL",
+          "title": "Вопрос 19. Основные операторы языка SQL (DDL и транзакции)",
           "file": "audio/svetlana/04_sql/19_vopros_19.mp3",
-          "duration": 150.6
+          "duration": 97.4
         },
         {
           "id": "20_vopros_20",
-          "title": "Вопрос 20. Основные операторы SQL",
+          "title": "Вопрос 20. Основные операторы языка SQL для манипулирования данными (INSERT, UPDATE, DELETE)",
           "file": "audio/svetlana/04_sql/20_vopros_20.mp3",
-          "duration": 240.1
+          "duration": 90.6
         },
         {
-          "id": "25_vopros_25",
-          "title": "Вопрос 25. Типы данных",
-          "file": "audio/svetlana/04_sql/25_vopros_25.mp3",
-          "duration": 202.7
+          "id": "21_vopros_21",
+          "title": "Вопрос 21. Основные операторы языка SQL для манипулирования данными (SELECT: WHERE, JOIN, GROUP, ORDER)",
+          "file": "audio/svetlana/04_sql/21_vopros_21.mp3",
+          "duration": 177.6
         },
         {
-          "id": "04_summary",
-          "title": "Быстрое повторение",
-          "file": "audio/svetlana/04_sql/04_summary.mp3",
-          "duration": 57.3
+          "id": "22_vopros_22",
+          "title": "Вопрос 22. SQL: средства сравнения данных, сортировки, групповые операции",
+          "file": "audio/svetlana/04_sql/22_vopros_22.mp3",
+          "duration": 102.9
+        },
+        {
+          "id": "23_vopros_23",
+          "title": "Вопрос 23. Технология ORM",
+          "file": "audio/svetlana/04_sql/23_vopros_23.mp3",
+          "duration": 52.1
         }
       ]
     },
@@ -230,79 +212,32 @@
       "voice": "ru-RU-SvetlanaNeural",
       "voice_short": "svetlana",
       "rate": "+0%",
-      "duration": 404.2,
+      "duration": 782.5,
       "chapter_file": "audio/svetlana/05_proektirovanie/05_proektirovanie.mp3",
       "tracks": [
         {
           "id": "00_intro",
           "title": "Введение",
           "file": "audio/svetlana/05_proektirovanie/00_intro.mp3",
-          "duration": 11.7
+          "duration": 11.6
         },
         {
-          "id": "21_vopros_21",
-          "title": "Вопрос 21. Концептуальное проектирование",
-          "file": "audio/svetlana/05_proektirovanie/21_vopros_21.mp3",
-          "duration": 206.3
+          "id": "24_vopros_24",
+          "title": "Вопрос 24. Общие положения моделирования предметной области (компоненты, требования)",
+          "file": "audio/svetlana/05_proektirovanie/24_vopros_24.mp3",
+          "duration": 293.4
         },
         {
-          "id": "22_vopros_22",
-          "title": "Вопрос 22. Даталогическое проектирование",
-          "file": "audio/svetlana/05_proektirovanie/22_vopros_22.mp3",
-          "duration": 148.6
-        },
-        {
-          "id": "03_summary",
-          "title": "Быстрое повторение",
-          "file": "audio/svetlana/05_proektirovanie/03_summary.mp3",
-          "duration": 35.0
-        }
-      ]
-    },
-    {
-      "chapter": "06_bazy_znaniy",
-      "title": "Базы знаний и искусственный интеллект",
-      "voice": "ru-RU-SvetlanaNeural",
-      "voice_short": "svetlana",
-      "rate": "+0%",
-      "duration": 1026.4,
-      "chapter_file": "audio/svetlana/06_bazy_znaniy/06_bazy_znaniy.mp3",
-      "tracks": [
-        {
-          "id": "00_intro",
-          "title": "Введение",
-          "file": "audio/svetlana/06_bazy_znaniy/00_intro.mp3",
-          "duration": 12.6
+          "id": "25_vopros_25",
+          "title": "Вопрос 25. ER-модель в нотации Чена",
+          "file": "audio/svetlana/05_proektirovanie/25_vopros_25.mp3",
+          "duration": 316.5
         },
         {
           "id": "26_vopros_26",
-          "title": "Вопрос 26. Понятие базы знаний, отличие баз данных и баз знаний",
-          "file": "audio/svetlana/06_bazy_znaniy/26_vopros_26.mp3",
-          "duration": 218.0
-        },
-        {
-          "id": "27_vopros_27",
-          "title": "Вопрос 27. Направления развития искусственного интеллекта",
-          "file": "audio/svetlana/06_bazy_znaniy/27_vopros_27.mp3",
-          "duration": 204.5
-        },
-        {
-          "id": "28_vopros_28",
-          "title": "Вопрос 28. Модели представления знаний",
-          "file": "audio/svetlana/06_bazy_znaniy/28_vopros_28.mp3",
-          "duration": 312.1
-        },
-        {
-          "id": "29_vopros_29",
-          "title": "Вопрос 29. Вывод знаний (прямой и обратный). Машина вывода",
-          "file": "audio/svetlana/06_bazy_znaniy/29_vopros_29.mp3",
-          "duration": 218.0
-        },
-        {
-          "id": "05_summary",
-          "title": "Быстрое повторение",
-          "file": "audio/svetlana/06_bazy_znaniy/05_summary.mp3",
-          "duration": 56.9
+          "title": "Вопрос 26. Общие положения даталогического проектирования",
+          "file": "audio/svetlana/05_proektirovanie/26_vopros_26.mp3",
+          "duration": 158.3
         }
       ]
     }

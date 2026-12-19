@@ -4,32 +4,32 @@
   "voice": "ru-RU-SvetlanaNeural",
   "voice_short": "svetlana",
   "rate": "+0%",
-  "duration": 404.2,
+  "duration": 782.5,
   "chapter_file": "audio/svetlana/05_proektirovanie/05_proektirovanie.mp3",
   "tracks": [
     {
       "id": "00_intro",
       "title": "Введение",
       "file": "audio/svetlana/05_proektirovanie/00_intro.mp3",
-      "duration": 11.7
+      "duration": 11.6
     },
     {
-      "id": "21_vopros_21",
-      "title": "Вопрос 21. Концептуальное проектирование",
-      "file": "audio/svetlana/05_proektirovanie/21_vopros_21.mp3",
-      "duration": 206.3
+      "id": "24_vopros_24",
+      "title": "Вопрос 24. Общие положения моделирования предметной области (компоненты, требования)",
+      "file": "audio/svetlana/05_proektirovanie/24_vopros_24.mp3",
+      "duration": 293.4
     },
     {
-      "id": "22_vopros_22",
-      "title": "Вопрос 22. Даталогическое проектирование",
-      "file": "audio/svetlana/05_proektirovanie/22_vopros_22.mp3",
-      "duration": 148.6
+      "id": "25_vopros_25",
+      "title": "Вопрос 25. ER-модель в нотации Чена",
+      "file": "audio/svetlana/05_proektirovanie/25_vopros_25.mp3",
+      "duration": 316.5
     },
     {
-      "id": "03_summary",
-      "title": "Быстрое повторение",
-      "file": "audio/svetlana/05_proektirovanie/03_summary.mp3",
-      "duration": 35.0
+      "id": "26_vopros_26",
+      "title": "Вопрос 26. Общие положения даталогического проектирования",
+      "file": "audio/svetlana/05_proektirovanie/26_vopros_26.mp3",
+      "duration": 158.3
     }
   ]
 }

@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>SQL — Подготовка к экзамену по БД</title>
+<title>SQL и ORM — Подготовка к экзамену по БД</title>
 <script>
 (function(){
   try {
@@ -157,6 +157,10 @@ th{background:var(--th-bg); font-weight:650}
 .badge.ready{background:var(--min-bg); color:var(--min)}
 .badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
 .card.soon{opacity:.72}
+.qgroups{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 28px; margin-top:1rem}
+.qgroup h3{margin:0 0 8px; font-size:1rem}
+.qlist{margin:0; padding-left:1.5rem; font-size:.92rem}
+.qlist li{margin:.3rem 0}
 .plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
 .note{
   background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
@@ -249,6 +253,7 @@ th{background:var(--th-bg); font-weight:650}
 @media (max-width:700px){
   .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
   .cards{grid-template-columns:1fr}
+  .qgroups{grid-template-columns:1fr}
   .topbar{padding:12px 16px 0}
   .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
   html{scroll-padding-top:190px}
@@ -288,7 +293,7 @@ th{background:var(--th-bg); font-weight:650}
 </style>
 </head>
 <body>
-<nav class="topbar"><a href="../index.html">← Все материалы</a><span>Вопросы 19, 20, 25</span></nav>
+<nav class="topbar"><a href="../index.html">← Все материалы</a><span>Вопросы 18–23</span></nav>
 
 <div class="chapter-audio no-print" id="chapter-audio">
   <div class="ca-top">
@@ -300,7 +305,7 @@ th{background:var(--th-bg); font-weight:650}
     <button class="ca-btn" id="ca-prev" type="button" aria-label="Предыдущая">◀</button>
     <button class="ca-btn play" id="ca-play" type="button" aria-label="Играть">▶</button>
     <button class="ca-btn" id="ca-next" type="button" aria-label="Следующая">▶|</button>
-    <select class="ca-track" id="ca-track" aria-label="Дорожка"><option value="0">Введение</option><option value="1">Вопрос 19. Общая характеристика языка SQL</option><option value="2">Вопрос 20. Основные операторы SQL</option><option value="3">Вопрос 25. Типы данных</option><option value="4">Быстрое повторение</option></select>
+    <select class="ca-track" id="ca-track" aria-label="Дорожка"><option value="0">Введение</option><option value="1">Вопрос 18. Общая характеристика языка SQL</option><option value="2">Вопрос 19. Основные операторы языка SQL (DDL и транзакции)</option><option value="3">Вопрос 20. Основные операторы языка SQL для манипулирования данными (INSERT, UPDATE, DELETE)</option><option value="4">Вопрос 21. Основные операторы языка SQL для манипулирования данными (SELECT: WHERE, JOIN, GROUP, ORDER)</option><option value="5">Вопрос 22. SQL: средства сравнения данных, сортировки, групповые операции</option><option value="6">Вопрос 23. Технология ORM</option></select>
     <input id="ca-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка">
     <span class="ca-time" id="ca-time">0:00 / 0:00</span>
     <select class="ca-speed" id="ca-speed" aria-label="Скорость">
@@ -314,7 +319,7 @@ th{background:var(--th-bg); font-weight:650}
   </div>
   <audio id="ca-audio" preload="metadata"></audio>
 </div>
-<script>window.__CHAPTER_AUDIO__ = {"chapter": "04_sql", "voice": "Светлана", "tracks": [{"title": "Введение", "file": "../audio/svetlana/04_sql/00_intro.mp3", "duration": 11.0, "anchor": ""}, {"title": "Вопрос 19. Общая характеристика языка SQL", "file": "../audio/svetlana/04_sql/19_vopros_19.mp3", "duration": 150.6, "anchor": "vopros-19"}, {"title": "Вопрос 20. Основные операторы SQL", "file": "../audio/svetlana/04_sql/20_vopros_20.mp3", "duration": 240.1, "anchor": "vopros-20"}, {"title": "Вопрос 25. Типы данных", "file": "../audio/svetlana/04_sql/25_vopros_25.mp3", "duration": 202.7, "anchor": "vopros-25"}, {"title": "Быстрое повторение", "file": "../audio/svetlana/04_sql/04_summary.mp3", "duration": 57.3, "anchor": "summary"}]};</script>
+<script>window.__CHAPTER_AUDIO__ = {"chapter": "04_sql", "voice": "Светлана", "tracks": [{"title": "Введение", "file": "../audio/svetlana/04_sql/00_intro.mp3", "duration": 12.0, "anchor": ""}, {"title": "Вопрос 18. Общая характеристика языка SQL", "file": "../audio/svetlana/04_sql/18_vopros_18.mp3", "duration": 175.2, "anchor": "vopros-18"}, {"title": "Вопрос 19. Основные операторы языка SQL (DDL и транзакции)", "file": "../audio/svetlana/04_sql/19_vopros_19.mp3", "duration": 97.4, "anchor": "vopros-19"}, {"title": "Вопрос 20. Основные операторы языка SQL для манипулирования данными (INSERT, UPDATE, DELETE)", "file": "../audio/svetlana/04_sql/20_vopros_20.mp3", "duration": 90.6, "anchor": "vopros-20"}, {"title": "Вопрос 21. Основные операторы языка SQL для манипулирования данными (SELECT: WHERE, JOIN, GROUP, ORDER)", "file": "../audio/svetlana/04_sql/21_vopros_21.mp3", "duration": 177.6, "anchor": "vopros-21"}, {"title": "Вопрос 22. SQL: средства сравнения данных, сортировки, групповые операции", "file": "../audio/svetlana/04_sql/22_vopros_22.mp3", "duration": 102.9, "anchor": "vopros-22"}, {"title": "Вопрос 23. Технология ORM", "file": "../audio/svetlana/04_sql/23_vopros_23.mp3", "duration": 52.1, "anchor": "vopros-23"}]};</script>
 <script>
 (function(){
   var data = window.__CHAPTER_AUDIO__;
@@ -480,68 +485,107 @@ th{background:var(--th-bg); font-weight:650}
 </script>
 
 <main class="page">
-<h1>SQL</h1>
-<h2 id="vopros-19">Вопрос 19. Общая характеристика языка SQL</h2>
-<p><strong>Определение.</strong> SQL — структурированный язык запросов, основанный на реляционном исчислении с переменными кортежами. Применяется для работы с БД: определения структуры, манипулирования данными и выборки.</p>
-<p><strong>Стандарты.</strong> Наиболее известны SQL-89 и SQL-92. Современные СУБД поддерживают более поздние стандарты и собственные расширения.</p>
-<p><strong>Диалекты.</strong> PostgreSQL использует SERIAL, JSONB, RETURNING; MySQL — AUTO_INCREMENT, LIMIT; SQL Server — TOP, IDENTITY; Oracle — SEQUENCE, ROWNUM, PL/SQL. Стандарт задаёт основу, но конкретные типы и функции различаются.</p>
-<p><strong>Подсистемы SQL:</strong></p>
-<ul><li><strong>DDL</strong> — определение объектов БД: CREATE, ALTER, DROP.</li><li><strong>DML</strong> — манипулирование данными: SELECT, INSERT, UPDATE, DELETE.</li><li><strong>DCL</strong> — управление правами: GRANT, REVOKE.</li><li><strong>TCL</strong> — управление транзакциями: COMMIT, ROLLBACK.</li></ul>
-<p><strong>Особенности:</strong></p>
-<ul><li>SQL — декларативный язык: описывает, что нужно получить, а не как это сделать;</li><li>работает с множествами строк;</li><li>может использоваться как интерактивный язык запросов и как встраиваемый язык программирования;</li><li>поддерживает реляционную алгебру: выборку, проекцию, соединение, объединение, разность.</li></ul>
-<p><strong>ORM.</strong> ORM — объектно-реляционное отображение, технология, которая связывает объекты приложения с таблицами БД. Плюсы: меньше кода, не нужно писать SQL вручную, удобная объектная модель. Минусы: скрывает особенности СУБД, может порождать неэффективные запросы, добавляет сложность.</p>
-<p><strong>Пример.</strong> <code>SELECT name, phone FROM client WHERE active = true ORDER BY name;</code> — запрос описывает результат, способ выполнения выбирает СУБД.</p>
-<p><strong>Не путать.</strong> SQL — язык, а не СУБД. PostgreSQL, MySQL и Oracle — СУБД, которые поддерживают SQL со своими расширениями.</p>
-<h2 id="vopros-20">Вопрос 20. Основные операторы SQL</h2>
-<p><strong>DDL — структура:</strong></p>
-<div class="table-wrap"><table><thead><tr><th>Оператор</th><th>Назначение</th></tr></thead><tbody><tr><td>CREATE DATABASE</td><td>создать БД</td></tr><tr><td>DROP DATABASE</td><td>удалить БД</td></tr><tr><td>CREATE TABLE</td><td>создать таблицу</td></tr><tr><td>ALTER TABLE</td><td>изменить таблицу</td></tr><tr><td>DROP TABLE</td><td>удалить таблицу</td></tr><tr><td>CREATE DOMAIN</td><td>создать домен</td></tr><tr><td>ALTER DOMAIN</td><td>изменить домен</td></tr><tr><td>DROP DOMAIN</td><td>удалить домен</td></tr><tr><td>CREATE VIEW</td><td>создать представление</td></tr><tr><td>DROP VIEW</td><td>удалить представление</td></tr></tbody></table></div>
-<p><strong>DML — данные:</strong></p>
-<div class="table-wrap"><table><thead><tr><th>Оператор</th><th>Назначение</th></tr></thead><tbody><tr><td>SELECT</td><td>выбрать строки</td></tr><tr><td>INSERT</td><td>добавить строки</td></tr><tr><td>UPDATE</td><td>изменить строки</td></tr><tr><td>DELETE</td><td>удалить строки</td></tr></tbody></table></div>
-<pre><code>INSERT INTO client (name, phone) VALUES (&#x27;Иванов&#x27;, &#x27;+7...&#x27;);
-UPDATE client SET phone = &#x27;+7...&#x27; WHERE id = 1;
-DELETE FROM client WHERE id = 1;</code></pre>
-<p><strong>SELECT:</strong></p>
-<ul><li><strong>FROM</strong> — таблицы-источники;</li><li><strong>DISTINCT</strong> — убрать одинаковые строки;</li><li><strong>JOIN</strong> — соединить таблицы: INNER, LEFT, RIGHT, FULL, CROSS, SELF;</li><li><strong>WHERE</strong> — условие отбора строк;</li><li><strong>GROUP BY</strong> — разбиение выборки на подгруппы;</li><li><strong>HAVING</strong> — условие отбора групп после группировки;</li><li><strong>ORDER BY</strong> — сортировка по возрастанию (ASC) или убыванию (DESC);</li><li><strong>LIMIT и OFFSET</strong> — ограничение количества строк и смещение.</li></ul>
-<pre><code>SELECT c.name, COUNT(s.id) AS subscriptions
-FROM client c
-LEFT JOIN subscription s ON s.client_id = c.id
-WHERE c.active = true
-GROUP BY c.name
-HAVING COUNT(s.id) &gt; 1
-ORDER BY subscriptions DESC
-LIMIT 10;</code></pre>
-<p><strong>Порядок выполнения SELECT:</strong></p>
-<ol><li>FROM и JOIN — источники данных.</li><li>WHERE — фильтрация строк.</li><li>GROUP BY — группировка.</li><li>HAVING — фильтрация групп.</li><li>SELECT — выбор столбцов и вычисления.</li><li>DISTINCT — удаление дублей.</li><li>ORDER BY — сортировка.</li><li>LIMIT и OFFSET — ограничение вывода.</li></ol>
-<p><strong>Подзапросы и объединения.</strong> Внутри SELECT можно использовать вложенный SELECT, EXISTS, IN. Для объединения результатов — UNION и UNION ALL, для пересечения — INTERSECT, для разности — EXCEPT.</p>
-<p><strong>Операторы сравнения:</strong> <code>&lt;</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>=</code>, <code>IS NULL</code>, <code>LIKE</code>, <code>IN</code>, <code>BETWEEN</code>.</p>
-<p><strong>Функции:</strong> <code>CURRENT_DATE</code>, <code>CURRENT_TIME</code>, <code>CHAR_LENGTH</code>, <code>LOWER</code>, <code>UPPER</code>, <code>MONTH</code>, <code>YEAR</code>.</p>
-<p><strong>Агрегаты:</strong> <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>.</p>
-<p><strong>TCL и права:</strong> <code>COMMIT</code>, <code>ROLLBACK</code>; <code>GRANT</code> — предоставить права, <code>REVOKE</code> — отозвать.</p>
-<p><strong>DELETE, TRUNCATE и DROP:</strong></p>
-<div class="table-wrap"><table><thead><tr><th>Команда</th><th>Что делает</th><th>Можно откатить</th></tr></thead><tbody><tr><td>DELETE</td><td>удаляет строки по условию</td><td>да, в транзакции</td></tr><tr><td>TRUNCATE</td><td>быстро очищает таблицу</td><td>зависит от СУБД</td></tr><tr><td>DROP</td><td>удаляет таблицу целиком</td><td>нет</td></tr></tbody></table></div>
-<p><strong>Не путать.</strong> WHERE фильтрует строки до группировки, HAVING — группы после. ORDER BY не влияет на результат, только на порядок вывода.</p>
-<h2 id="vopros-25">Вопрос 25. Типы данных</h2>
-<p><strong>Определение.</strong> Тип данных задаёт домен допустимых значений, объём хранения и набор операций над столбцом. Правильный выбор типа влияет на точность, скорость и размер БД.</p>
-<p><strong>Основные группы типов:</strong></p>
-<div class="table-wrap"><table><thead><tr><th>Группа</th><th>Примеры</th><th>Когда использовать</th></tr></thead><tbody><tr><td>Целые числа</td><td>INT, BIGINT, SMALLINT</td><td>ID, количества, годы</td></tr><tr><td>Точные дробные</td><td>DECIMAL, NUMERIC</td><td>деньги, скидки, НДС</td></tr><tr><td>Приближённые дробные</td><td>FLOAT, REAL, DOUBLE</td><td>научные расчёты</td></tr><tr><td>Строки</td><td>CHAR, VARCHAR, TEXT</td><td>имена, адреса, описания</td></tr><tr><td>Дата и время</td><td>DATE, TIME, TIMESTAMP, INTERVAL</td><td>даты операций, расписания</td></tr><tr><td>Логический</td><td>BOOLEAN</td><td>флаги, статусы</td></tr><tr><td>Двоичные</td><td>BYTEA, BLOB</td><td>файлы, изображения</td></tr><tr><td>Полуструктурированные</td><td>JSON, JSONB, XML</td><td>гибкие атрибуты</td></tr><tr><td>Специальные</td><td>UUID, ENUM, ARRAY</td><td>идентификаторы, справочники</td></tr></tbody></table></div>
-<p><strong>Общая классификация.</strong> Типы данных делят на простые, с множеством значений, уникальные (идентификаторы), дата и время. Это помогает выбрать, хранить значение в одном поле или выносить его в отдельную таблицу.</p>
-<p><strong>CHAR и VARCHAR.</strong> CHAR хранит строку фиксированной длины и дополняет пробелами. VARCHAR хранит переменную длину. Для имён и адресов обычно используют VARCHAR, для кодов фиксированной длины — CHAR.</p>
-<p><strong>DECIMAL и FLOAT.</strong> DECIMAL хранит точное десятичное значение, подходит для денег. FLOAT хранит приближённое значение и может давать ошибки округления, поэтому для финансов не рекомендуется.</p>
-<p><strong>Дата и время.</strong> DATE — только дата, TIME — только время, TIMESTAMP — дата и время. TIMESTAMPTZ хранит часовой пояс. INTERVAL задаёт длительность.</p>
-<p><strong>NULL.</strong> NULL означает отсутствие значения, а не ноль и не пустую строку. Сравнение с NULL делается через <code>IS NULL</code> и <code>IS NOT NULL</code>, а не через <code>=</code>.</p>
-<p><strong>Пример:</strong></p>
-<pre><code>CREATE TABLE subscription (
-    id UUID PRIMARY KEY,
-    client_id INT NOT NULL,
-    price DECIMAL(10,2) NOT NULL CHECK (price &gt;= 0),
-    starts_on DATE NOT NULL,
-    ends_on DATE,
-    status VARCHAR(20) NOT NULL DEFAULT &#x27;active&#x27;,
-    metadata JSONB
-);</code></pre>
-<p><strong>Не путать.</strong> VARCHAR(100) — это ограничение длины, а TEXT обычно без ограничения. NULL — отсутствие значения, а не пустая строка. Тип данных — часть схемы, а не формат отображения.</p>
-<h2 id="summary">Быстрое повторение блока</h2>
-<div class="table-wrap"><table><thead><tr><th>Вопрос</th><th>Ответ в одном предложении</th></tr></thead><tbody><tr><td>19. Общая характеристика SQL</td><td>Декларативный язык реляционных БД: DDL, DML, DCL, TCL; стандарты SQL-89/92; встраивается в программы; ORM.</td></tr><tr><td>20. Основные операторы</td><td>CREATE/ALTER/DROP, SELECT/INSERT/UPDATE/DELETE, WHERE, JOIN, GROUP BY, ORDER BY, COMMIT/ROLLBACK.</td></tr><tr><td>25. Типы данных</td><td>Числовые, строковые, дата-время, логические, двоичные, JSON, UUID; выбираются по точности и размеру.</td></tr></tbody></table></div>
+<h1>SQL и ORM</h1>
+<blockquote><p>Вопросы 18–23. По конспекту лекций lectures_update.pdf.</p></blockquote>
+<h2 id="vopros-18">Вопрос 18. Общая характеристика языка SQL</h2>
+<h3>Определение и особенности</h3>
+<p><strong>SQL (Structured Query Language)</strong> — структурированный язык запросов, предназначенный для работы с базами данных, в том числе для манипулирования данными.</p>
+<p>SQL основан на реляционном исчислении с переменными кортежами. Имеет стандарты SQL-89 и SQL-92.</p>
+<p>SQL является непроцедурным (описательным, декларативным) языком: запрос описывает желаемый результат, а не способ его получения. Предложения SQL по существу являются таблицами, формируемыми в результате выполнения запроса.</p>
+<h3>Классификация операторов</h3>
+<p><strong>DDL (Data Definition Language)</strong> — операторы определения объектов БД: CREATE DATABASE, DROP DATABASE, CREATE TABLE, ALTER TABLE, DROP TABLE, CREATE DOMAIN, ALTER DOMAIN, DROP DOMAIN, CREATE VIEW, DROP VIEW.</p>
+<p><strong>DML (Data Manipulation Language)</strong> — операторы манипулирования данными: SELECT — отобрать строки из таблицы; INSERT — добавить строки в таблицу; UPDATE — изменить строки в таблице; DELETE — удалить строки из таблицы.</p>
+<p><strong>TCL (Transaction Control Language)</strong> — команды управления транзакциями: BEGIN, COMMIT, ROLLBACK.</p>
+<p><strong>DCL (Data Control Language)</strong> — команды управления правами доступа: GRANT — предоставить привилегии; REVOKE — отменить привилегии.</p>
+<h3>Способы использования SQL в приложениях</h3>
+<p><strong>Встроенный SQL.</strong> SQL-операторы вставляются прямо в код программы на языке-хозяине (например, <code>EXEC SQL SELECT</code>). Специальный препроцессор переводит их в вызовы API СУБД. Плюсы: тесная интеграция с языком, проверка на этапе компиляции. Минусы: привязка к синтаксису СУБД, нужна предкомпиляция.</p>
+<p><strong>Интерфейс вызова (API).</strong> Приложение вызывает функции библиотеки или клиента: ODBC, JDBC, OLE DB, ADO.NET, DBI. Запрос передаётся как строка, результат — через наборы записей. Плюсы: независимость от СУБД и языка, универсальность. Минусы: низкоуровневость, много ручного кода.</p>
+<p><strong>Хранимые процедуры, функции, триггеры.</strong> Логика выполняется на стороне СУБД. Плюсы: высокая производительность, централизованный контроль и безопасность. Минусы: привязка к конкретной СУБД.</p>
+<h2 id="vopros-19">Вопрос 19. Основные операторы языка SQL (DDL и транзакции)</h2>
+<h3>Операторы DDL — определения объектов БД</h3>
+<div class="table-wrap"><table><thead><tr><th><strong>Оператор</strong></th><th><strong>Назначение</strong></th></tr></thead><tbody><tr><td>CREATE DATABASE</td><td>Создать базу данных.</td></tr><tr><td>DROP DATABASE</td><td>Удалить базу данных.</td></tr><tr><td>CREATE TABLE</td><td>Создать таблицу.</td></tr><tr><td>ALTER TABLE</td><td>Изменить таблицу.</td></tr><tr><td>DROP TABLE</td><td>Удалить таблицу.</td></tr><tr><td>CREATE DOMAIN</td><td>Создать домен.</td></tr><tr><td>ALTER DOMAIN</td><td>Изменить домен.</td></tr><tr><td>DROP DOMAIN</td><td>Удалить домен.</td></tr><tr><td>CREATE VIEW</td><td>Создать представление.</td></tr><tr><td>DROP VIEW</td><td>Удалить представление.</td></tr></tbody></table></div>
+<h3>Транзакции и команды управления ими</h3>
+<p><strong>Транзакция</strong> — последовательность операций (одна или несколько), выполняемых как единое целое.</p>
+<p><strong>Команды управления транзакциями (TCL):</strong></p>
+<ol><li><strong>BEGIN</strong> — начало транзакции.</li><li><strong>COMMIT</strong> — подтверждение (фиксация) изменений.</li><li><strong>ROLLBACK</strong> — откат изменений.</li></ol>
+<p>Управление транзакциями с помощью TCL обеспечивает свойства: атомарность, согласованность, изолированность и долговечность.</p>
+<h2 id="vopros-20">Вопрос 20. Основные операторы языка SQL для манипулирования данными (INSERT, UPDATE, DELETE)</h2>
+<h3>Назначение операторов</h3>
+<p><strong>INSERT</strong> — добавить строки в таблицу.</p>
+<p><strong>UPDATE</strong> — изменить строки в таблице.</p>
+<p><strong>DELETE</strong> — удалить строки из таблицы.</p>
+<h3>INSERT — добавление строк</h3>
+<p>Синтаксис:</p>
+<pre><code>INSERT INTO люди (ID, Фам, Имя, Отчество)
+VALUES (4, &#x27;Сидоров&#x27;, &#x27;Иван&#x27;, &#x27;Петрович&#x27;);</code></pre>
+<p>После имени таблицы в скобках перечисляются столбцы, для которых задаются значения; после VALUES — соответствующие значения в том же порядке. Если значения задаются для всех столбцов таблицы в порядке их следования, список столбцов можно опустить.</p>
+<h3>UPDATE — изменение строк</h3>
+<p>Синтаксис:</p>
+<pre><code>UPDATE люди
+SET Имя = &#x27;Пётр&#x27;
+WHERE ID = 1;</code></pre>
+<p>После SET перечисляются изменяемые столбцы и их новые значения. Условие WHERE определяет, какие строки изменяются; если WHERE не указан, изменяются все строки таблицы.</p>
+<h3>DELETE — удаление строк</h3>
+<p>Синтаксис:</p>
+<pre><code>DELETE FROM люди
+WHERE ID = 2;</code></pre>
+<p>Удаляются строки, удовлетворяющие условию WHERE. Если WHERE не указан, удаляются все строки таблицы (сама таблица при этом сохраняется).</p>
+<h3>Фиксация изменений</h3>
+<p>Изменения, выполненные операторами INSERT, UPDATE и DELETE, фиксируются в БД командой COMMIT; до фиксации их можно отменить командой ROLLBACK.</p>
+<h2 id="vopros-21">Вопрос 21. Основные операторы языка SQL для манипулирования данными (SELECT: WHERE, JOIN, GROUP, ORDER)</h2>
+<h3>Структура запроса SELECT</h3>
+<p>Для выборки данных используется команда SELECT. Перечень таблиц, из которых осуществляется выборка данных, указывается в секции FROM. Выборка возможна как из одной, так и из нескольких таблиц, логически взаимосвязанных.</p>
+<pre><code>SELECT [DISTINCT] столбцы_или_выражения
+FROM таблицы
+[JOIN таблица ON условие_связи]
+[WHERE условие_отбора_строк]
+[GROUP BY столбцы_группировки]
+[HAVING условие_отбора_групп]
+[ORDER BY столбцы_сортировки [ASC | DESC]];</code></pre>
+<p><strong>DISTINCT</strong> используется при встрече одинаковых строк: чтобы избавиться от повторов, ключевое слово DISTINCT указывается перед списком столбцов. Пример: таблица «люди» (ID, Фам., Имя, Отчество); запрос <code>SELECT DISTINCT Familiya FROM люди</code>.</p>
+<h3>Секция WHERE</h3>
+<p>Синтаксис: <code>WHERE [NOT] &lt;усл 1&gt; [AND|OR &lt;усл 2&gt;]</code>.</p>
+<p>Условия предикатов имеют конструкцию вида: <code>&lt;столбец таблицы, константа или выражение&gt; &lt;оператор сравнения&gt; &lt;столбец таблицы, константа или выражение&gt;</code>. Также применяются <code>IS [NOT] NULL</code>, <code>[NOT] LIKE &lt;шаблон&gt;</code>, <code>[NOT] IN (&lt;список значений&gt;)</code>, <code>[NOT] BETWEEN &lt;нижняя граница&gt; AND &lt;верхняя граница&gt;</code>.</p>
+<p>Операторы сравнения: <code>&lt;</code> меньше; <code>&lt;=</code> меньше либо равно; <code>&lt;&gt;</code> не равно; <code>&gt;</code> больше; <code>&gt;=</code> больше либо равно; <code>=</code> равно.</p>
+<h3>Секция JOIN</h3>
+<p>JOIN позволяет связывать таблицы, если нужные данные находятся в нескольких таблицах.</p>
+<p><strong>JOIN</strong> — записи, значения полей в которых совпадают. <strong>LEFT JOIN</strong> — все записи из Table1 и соответствующие записи из Table2; если соответствий нет, поля из Table2 пустые (NULL). <strong>RIGHT JOIN</strong> — то же, но наоборот. <strong>FULL JOIN</strong> — абсолютно все строки из обеих таблиц; несовпадающие поля заполняются NULL. <strong>CROSS JOIN</strong> — полное декартово произведение (каждая строка Table1 с каждой строкой Table2) без условий связи.</p>
+<h3>Секция GROUP BY и HAVING</h3>
+<p>GROUP BY разбивает исходную выборку на подгруппы: строки с одинаковыми значениями указанных столбцов объединяются в группы. Для каждой группы вычисляются агрегатные функции: SUM, AVG, MIN, MAX, COUNT.</p>
+<p>WHERE фильтрует строки до группировки, HAVING — уже сформированные группы после GROUP BY.</p>
+<p>Пример:</p>
+<pre><code>SELECT Отчество, COUNT(*) AS Количество
+FROM люди
+WHERE Имя &lt;&gt; &#x27;Пётр&#x27;
+GROUP BY Отчество
+HAVING COUNT(*) &gt;= 1
+ORDER BY Количество DESC;</code></pre>
+<h3>Секция ORDER BY</h3>
+<p>ORDER BY предназначена для сортировки строк упорядочиваемого набора данных. Синтаксис: <code>ORDER BY Field1 [ASC|DESC], Field2 [ASC|DESC] [, ...]</code>. ASC (по умолчанию) — сортировка по возрастанию, DESC — по убыванию.</p>
+<h3>Порядок выполнения операций</h3>
+<p>FROM и JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</p>
+<h2 id="vopros-22">Вопрос 22. SQL: средства сравнения данных, сортировки, групповые операции</h2>
+<h3>Средства сравнения данных</h3>
+<p>В секции WHERE используются логические связки <code>[NOT]</code>, <code>AND</code>, <code>OR</code> и условия-предикаты: сравнение столбца (константы, выражения) с помощью операторов сравнения; <code>IS [NOT] NULL</code>; <code>[NOT] LIKE &lt;шаблон&gt;</code>; <code>[NOT] IN (&lt;список значений&gt;)</code>; <code>[NOT] BETWEEN &lt;нижняя граница&gt; AND &lt;верхняя граница&gt;</code>.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Оператор</strong></th><th><strong>Значение</strong></th></tr></thead><tbody><tr><td>&lt;</td><td>Меньше</td></tr><tr><td>&lt;=</td><td>Меньше либо равно</td></tr><tr><td>&lt;&gt;</td><td>Не равно</td></tr><tr><td>&gt;</td><td>Больше</td></tr><tr><td>&gt;=</td><td>Больше либо равно</td></tr><tr><td>=</td><td>Равно</td></tr></tbody></table></div>
+<h3>Сортировка данных</h3>
+<p>Секция ORDER BY предназначена для сортировки строк упорядочиваемого набора данных. Синтаксис: <code>ORDER BY Field1 [ASC|DESC], Field2 [ASC|DESC] [, ...]</code>. ASC (по умолчанию) предполагает сортировку по возрастанию, DESC — по убыванию.</p>
+<h3>Групповые операции</h3>
+<p>Секция GROUP BY разбивает исходную выборку на подгруппы. Для обработки групп используются агрегатные функции: SUM — сумма значений; AVG — среднее значение; MIN и MAX — минимальное и максимальное значения; COUNT — подсчёт числа строк или значений.</p>
+<p>Пример:</p>
+<pre><code>SELECT Отчество, COUNT(*) AS Количество
+FROM люди
+GROUP BY Отчество
+HAVING COUNT(*) &gt; 1
+ORDER BY Количество DESC;</code></pre>
+<h2 id="vopros-23">Вопрос 23. Технология ORM</h2>
+<h3>Определение и цель</h3>
+<p><strong>ORM (Object-Relational Mapping — объектно-реляционное отображение)</strong> — технология, которая создаёт слой между БД и её объектным представлением.</p>
+<p><strong>Цель ORM</strong> — облегчить работу с данными в терминах классов, а не таблиц данных.</p>
+<h3>Преимущества</h3>
+<p>Меньше количество кода; возможность не использовать язык запросов SQL для работы с СУБД; автоматическое преобразование типов СУБД в типы объектно-ориентированных языков программирования и наоборот.</p>
+<h3>Недостатки</h3>
+<p>Обязательное знание концепции ООП; высокая сложность проектирования объектного представления базы данных; снижение скорости работы с БД.</p>
 </main>
 <footer class="footer">Подготовка к экзамену по базам данных · 2026</footer>
 <button id="theme-toggle" class="theme-toggle no-print" type="button" aria-label="Включить тёмную тему">

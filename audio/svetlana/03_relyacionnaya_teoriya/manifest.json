@@ -4,7 +4,7 @@
   "voice": "ru-RU-SvetlanaNeural",
   "voice_short": "svetlana",
   "rate": "+0%",
-  "duration": 669.9,
+  "duration": 722.7,
   "chapter_file": "audio/svetlana/03_relyacionnaya_teoriya/03_relyacionnaya_teoriya.mp3",
   "tracks": [
     {
@@ -14,40 +14,40 @@
       "duration": 11.7
     },
     {
+      "id": "12_vopros_12",
+      "title": "Вопрос 12. Типы данных",
+      "file": "audio/svetlana/03_relyacionnaya_teoriya/12_vopros_12.mp3",
+      "duration": 75.6
+    },
+    {
+      "id": "13_vopros_13",
+      "title": "Вопрос 13. Ключи",
+      "file": "audio/svetlana/03_relyacionnaya_teoriya/13_vopros_13.mp3",
+      "duration": 143.4
+    },
+    {
       "id": "14_vopros_14",
       "title": "Вопрос 14. Нормализация",
       "file": "audio/svetlana/03_relyacionnaya_teoriya/14_vopros_14.mp3",
-      "duration": 168.0
+      "duration": 193.6
     },
     {
       "id": "15_vopros_15",
-      "title": "Вопрос 15. Ключи",
+      "title": "Вопрос 15. Индексирование",
       "file": "audio/svetlana/03_relyacionnaya_teoriya/15_vopros_15.mp3",
-      "duration": 124.2
+      "duration": 82.1
     },
     {
       "id": "16_vopros_16",
-      "title": "Вопрос 16. Индексирование",
+      "title": "Вопрос 16. Связывание таблиц",
       "file": "audio/svetlana/03_relyacionnaya_teoriya/16_vopros_16.mp3",
-      "duration": 95.2
+      "duration": 117.6
     },
     {
       "id": "17_vopros_17",
-      "title": "Вопрос 17. Связывание таблиц",
+      "title": "Вопрос 17. Контроль целостности связей",
       "file": "audio/svetlana/03_relyacionnaya_teoriya/17_vopros_17.mp3",
-      "duration": 88.1
-    },
-    {
-      "id": "18_vopros_18",
-      "title": "Вопрос 18. Контроль целостности связей",
-      "file": "audio/svetlana/03_relyacionnaya_teoriya/18_vopros_18.mp3",
-      "duration": 101.3
-    },
-    {
-      "id": "06_summary",
-      "title": "Быстрое повторение",
-      "file": "audio/svetlana/03_relyacionnaya_teoriya/06_summary.mp3",
-      "duration": 76.2
+      "duration": 93.4
     }
   ]
 }

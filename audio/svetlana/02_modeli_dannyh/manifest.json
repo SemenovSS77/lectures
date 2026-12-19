@@ -4,7 +4,7 @@
   "voice": "ru-RU-SvetlanaNeural",
   "voice_short": "svetlana",
   "rate": "+0%",
-  "duration": 1238.8,
+  "duration": 786.9,
   "chapter_file": "audio/svetlana/02_modeli_dannyh/02_modeli_dannyh.mp3",
   "tracks": [
     {
@@ -14,58 +14,40 @@
       "duration": 11.3
     },
     {
+      "id": "06_vopros_6",
+      "title": "Вопрос 6. Модели (уровни) данных",
+      "file": "audio/svetlana/02_modeli_dannyh/06_vopros_6.mp3",
+      "duration": 192.0
+    },
+    {
       "id": "07_vopros_7",
-      "title": "Вопрос 7. Модели и типы данных",
+      "title": "Вопрос 7. Иерархическая модель",
       "file": "audio/svetlana/02_modeli_dannyh/07_vopros_7.mp3",
-      "duration": 134.1
+      "duration": 104.1
     },
     {
       "id": "08_vopros_8",
-      "title": "Вопрос 8. Иерархическая модель",
+      "title": "Вопрос 8. Сетевая модель",
       "file": "audio/svetlana/02_modeli_dannyh/08_vopros_8.mp3",
-      "duration": 126.2
+      "duration": 111.6
     },
     {
       "id": "09_vopros_9",
-      "title": "Вопрос 9. Сетевая модель",
+      "title": "Вопрос 9. Реляционная модель",
       "file": "audio/svetlana/02_modeli_dannyh/09_vopros_9.mp3",
-      "duration": 140.6
+      "duration": 165.3
     },
     {
       "id": "10_vopros_10",
-      "title": "Вопрос 10. Реляционная модель",
+      "title": "Вопрос 10. Постреляционная модель",
       "file": "audio/svetlana/02_modeli_dannyh/10_vopros_10.mp3",
-      "duration": 180.1
+      "duration": 108.8
     },
     {
       "id": "11_vopros_11",
-      "title": "Вопрос 11. Постреляционная модель",
+      "title": "Вопрос 11. Многомерная модель",
       "file": "audio/svetlana/02_modeli_dannyh/11_vopros_11.mp3",
-      "duration": 132.1
-    },
-    {
-      "id": "12_vopros_12",
-      "title": "Вопрос 12. Многомерная модель",
-      "file": "audio/svetlana/02_modeli_dannyh/12_vopros_12.mp3",
-      "duration": 141.2
-    },
-    {
-      "id": "13_vopros_13",
-      "title": "Вопрос 13. Объектно-ориентированная модель",
-      "file": "audio/svetlana/02_modeli_dannyh/13_vopros_13.mp3",
-      "duration": 194.2
-    },
-    {
-      "id": "08_section",
-      "title": "Сравнение моделей",
-      "file": "audio/svetlana/02_modeli_dannyh/08_section.mp3",
-      "duration": 100.0
-    },
-    {
-      "id": "09_summary",
-      "title": "Быстрое повторение",
-      "file": "audio/svetlana/02_modeli_dannyh/09_summary.mp3",
-      "duration": 71.1
+      "duration": 88.5
     }
   ]
 }

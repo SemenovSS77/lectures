@@ -124,6 +124,40 @@ ORDINALS = [
 
 # Порядок важен: сначала длинные термины, потом короткие.
 TERMS: list[tuple[str, str]] = [
+    (r"\bSQL-89\b", "эс кю эл восемьдесят девять"),
+    (r"\bSQL-92\b", "эс кю эл девяносто два"),
+    (r"\b1НФ\b", "первая нормальная форма"),
+    (r"\b2НФ\b", "вторая нормальная форма"),
+    (r"\b3НФ\b", "третья нормальная форма"),
+    (r"\b4НФ\b", "четвёртая нормальная форма"),
+    (r"\b5НФ\b", "пятая нормальная форма"),
+    (r"\b6НФ\b", "шестая нормальная форма"),
+    (r"\bНФБК\b", "эн эф бэ ка"),
+    (r"1\s*…\s*∞", "от одного до бесконечности"),
+    (r"0\s*…\s*∞", "от нуля до бесконечности"),
+    (r"\b1\s*…\s*N\b", "от одного до эн"),
+    (r"\bER-моделью\b", "и эр моделью"),
+    (r"\bER-моделей\b", "и эр моделей"),
+    (r"\bER-модели\b", "и эр модели"),
+    (r"\bER-модель\b", "и эр модель"),
+    (r"\bER-диаграмм", "и эр диаграмм"),
+    (r"\bER\b", "и эр"),
+    (r"\bCASE-средствами\b", "кейс средствами"),
+    (r"\bCASE-средства\b", "кейс средства"),
+    (r"\bCASE-средств\b", "кейс средств"),
+    (r"\bCASE\b", "кейс"),
+    (r"\bCODASYL\b", "кодасил"),
+    (r"\bDBTG\b", "дэ бэ тэ гэ"),
+    (r"\bDBI\b", "ди би ай"),
+    (r"\bM:N\b", "многие ко многим"),
+    (r"\b1:М\b", "один ко многим"),
+    (r"\bМ:1\b", "многие к одному"),
+    (r"\bМ:М\b", "многие ко многим"),
+    (r"\b1:1\b", "один к одному"),
+    (r"\bАИС\b", "а ис"),
+    (r"\bАСУ\b", "а эс у"),
+    (r"\bЭВМ\b", "э вэ эм"),
+    (r"\bООП\b", "о о п"),
     (r"\bASP\.NET\b", "эй эс пи дот нет"),
     (r"\bADO\.NET\b", "адо дот нет"),
     (r"\s*\.NET\b", " дот нет"),
@@ -1115,12 +1149,13 @@ def build_audio_page(
         for idx, t in enumerate(tracks)
     )
 
+    question_count = sum(1 for t in tracks if t.title.lower().startswith("вопрос"))
     body = f"""
 <style>{PLAYER_CSS}</style>
 <section class="audio-hero">
-  <div class="eyebrow">Аудиоверсия · глава 1</div>
+  <div class="eyebrow">Аудиоверсия</div>
   <h1>{chapter_title}</h1>
-  <p class="lead">6 вопросов · {int(total_duration // 60)} мин · голос {voice_label} · edge-tts</p>
+  <p class="lead">Вопросов: {question_count} · {int(total_duration // 60)} мин · голос {voice_label} · edge-tts</p>
   <div class="actions">
     <button class="btn primary" id="play-all" type="button">Слушать главу</button>
     <a class="btn" href="{chapter_file.relative_to(BASE).as_posix()}" download>Скачать главу MP3</a>
@@ -1153,8 +1188,8 @@ def build_audio_page(
 </ol>
 
 <p class="audio-note">
-  Это черновик аудиоверсии первой главы. Текст читается без таблиц-картинок и SQL-кода,
-  но схемы и сравнения проговариваются словами. Позиция и скорость запоминаются в браузере.
+  Текст читается без таблиц-картинок и SQL-кода, но схемы и сравнения проговариваются словами.
+  Позиция и скорость запоминаются в браузере.
 </p>
 
 <script>window.__AUDIO_TRACKS__ = {tracks_json};</script>
@@ -1173,7 +1208,7 @@ def build_audio_page(
     out.write_text(
         build.page_shell(
             f"Аудио: {chapter_title}",
-            "Глава 1 · аудиоверсия",
+            "Аудиоверсия",
             body,
             "index.html",
         ),

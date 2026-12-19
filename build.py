@@ -19,33 +19,11 @@ MAT = BASE / "materials"
 
 # (файл, заголовок, подпись)
 PAGES = [
-    ("00_shablon_otveta.md", "Шаблон ответа", "Каркас ответа и тактика"),
-    ("01_osnovy_bd.md", "Основы БД", "Вопросы 1–6"),
-    ("02_modeli_dannyh.md", "Модели данных", "Вопросы 7–13"),
-    ("03_relyacionnaya_teoriya.md", "Реляционная теория", "Вопросы 14–18"),
-    ("04_sql.md", "SQL", "Вопросы 19, 20, 25"),
-    ("05_proektirovanie.md", "Проектирование БД", "Вопросы 21–22"),
-    ("06_bazy_znaniy.md", "Базы знаний и ИИ", "Вопросы 26–29"),
-    ("razbor_zadachi_1_er.md", "Задача 1: ER-модель", "Разбор на примере фитнес-клуба"),
-    ("razbor_zadachi_2_3nf.md", "Задача 2: 3НФ", "Разбор на примере накладной"),
-    ("chek_list_14_dney.md", "Чек-лист на 14 дней", "План на 14 дней"),
-]
-
-PLAN = [
-    ("Д1", "Вопросы 1–4 + шаблон ответа"),
-    ("Д2", "Вопросы 5–8"),
-    ("Д3", "Вопросы 9–12: модели данных"),
-    ("Д4", "Вопросы 13 и 25: объектная модель и типы данных"),
-    ("Д5", "Вопрос 14 + разбор задачи 2 (3НФ)"),
-    ("Д6", "Вопросы 15–18: ключи, индексы, связи, целостность"),
-    ("Д7", "Буфер: догнать или отдохнуть"),
-    ("Д8", "Вопросы 19–20 + SQL-практика"),
-    ("Д9", "Вопросы 21–22 + задача 1 (ER-модель)"),
-    ("Д10", "ER ещё на двух предметных областях"),
-    ("Д11", "Вопросы 26–29: базы знаний"),
-    ("Д12", "Прогон задач 1 и 2 на время"),
-    ("Д13", "Мок: два билета «вопрос + задача»"),
-    ("Д14", "Только повторение по материалам"),
+    ("01_osnovy_bd.md", "Основы БД и информационных систем", "Вопросы 1–5"),
+    ("02_modeli_dannyh.md", "Модели данных", "Вопросы 6–11"),
+    ("03_relyacionnaya_teoriya.md", "Реляционная теория", "Вопросы 12–17"),
+    ("04_sql.md", "SQL и ORM", "Вопросы 18–23"),
+    ("05_proektirovanie.md", "Проектирование баз данных", "Вопросы 24–26"),
 ]
 
 
@@ -463,6 +441,10 @@ th{background:var(--th-bg); font-weight:650}
 .badge.ready{background:var(--min-bg); color:var(--min)}
 .badge.soon{background:var(--badge-bg); color:var(--badge-ink)}
 .card.soon{opacity:.72}
+.qgroups{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 28px; margin-top:1rem}
+.qgroup h3{margin:0 0 8px; font-size:1rem}
+.qlist{margin:0; padding-left:1.5rem; font-size:.92rem}
+.qlist li{margin:.3rem 0}
 .plan-table td:first-child{white-space:nowrap; font-weight:650; color:var(--accent)}
 .note{
   background:var(--note-bg); border:1px solid var(--note-border); border-radius:10px;
@@ -555,6 +537,7 @@ th{background:var(--th-bg); font-weight:650}
 @media (max-width:700px){
   .page{margin:10px; padding:28px 20px 36px; border-radius:10px}
   .cards{grid-template-columns:1fr}
+  .qgroups{grid-template-columns:1fr}
   .topbar{padding:12px 16px 0}
   .theme-toggle{right:12px; bottom:12px; padding:8px 12px; font-size:.78rem}
   html{scroll-padding-top:190px}
@@ -1291,6 +1274,32 @@ def build_search_index() -> list[dict]:
     return index
 
 
+def question_groups_html() -> str:
+    """Список всех вопросов по главам для главной страницы."""
+    groups = []
+    for filename, title, _subtitle in PAGES:
+        md_file = MAT / filename
+        if not md_file.exists():
+            continue
+        sections = extract_sections(md_file.read_text(encoding="utf-8"))
+        items = []
+        for sec in sections:
+            if sec["num"] is None:
+                continue
+            items.append(
+                f'<li><a href="materials/{md_file.stem}.html#{sec["anchor"]}">'
+                f'{html.escape(sec["title"])}</a></li>'
+            )
+        if items:
+            groups.append(
+                '<div class="qgroup">'
+                f'<h3><a href="materials/{md_file.stem}.html">{html.escape(title)}</a></h3>'
+                f'<ol class="qlist">{"".join(items)}</ol>'
+                "</div>"
+            )
+    return "".join(groups)
+
+
 def build_index(ready_count: int, audio_manifest: dict | None = None) -> None:
     cards = []
     for filename, title, subtitle in PAGES:
@@ -1310,22 +1319,19 @@ def build_index(ready_count: int, audio_manifest: dict | None = None) -> None:
             f"<p>{html.escape(subtitle)}</p>{link_close}"
         )
 
-    plan_rows = "".join(
-        f"<tr><td>{day}</td><td>{html.escape(text)}</td></tr>" for day, text in PLAN
-    )
     total = len(PAGES)
-    pct = round(ready_count / total * 100)
+    pct = round(ready_count / total * 100) if total else 0
+    groups_html = question_groups_html()
 
     body = f"""
 <section class="hero">
-  <div class="eyebrow">Экзамен через 2 недели · 1 вопрос + 1 задача</div>
-  <h1>Подготовка к экзамену по базам данных</h1>
-  <p class="lead">Полные ответы на 27 вопросов (Access не включён — его не будет на экзамене),
-  разборы двух типов задач и план на 14 дней. Читать по 60–90 минут в день, отвечать вслух, задачи решать руками.</p>
+  <div class="eyebrow">Экзаменационные вопросы · 26 вопросов</div>
+  <h1>Ответы на экзаменационные вопросы по дисциплине «Базы данных»</h1>
+  <p class="lead">26 вопросов по конспекту лекций lectures_update.pdf: определения, классификации, схемы, таблицы и примеры SQL.</p>
   <div class="search" id="site-search">
     <div class="search-box">
       <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input class="search-input" id="search-input" type="search" placeholder="Найти вопрос: «нормализация», «Вопрос 14», «3НФ»" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-label="Поиск по вопросам и разделам" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-haspopup="listbox">
+      <input class="search-input" id="search-input" type="search" placeholder="Найти вопрос: «нормализация», «Вопрос 14», «SQL»" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-label="Поиск по вопросам и разделам" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-haspopup="listbox">
       <kbd class="search-kbd" title="Нажмите / или Ctrl+K">/</kbd>
     </div>
     <ul class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
@@ -1337,7 +1343,7 @@ def build_index(ready_count: int, audio_manifest: dict | None = None) -> None:
   </div>
   <div class="actions">
     <a class="btn primary" href="all.html">Печать всех материалов</a>
-    <a class="btn" href="materials/00_shablon_otveta.html">Начать с шаблона ответа</a>
+    <a class="btn" href="materials/01_osnovy_bd.html">Начать с первого вопроса</a>
   </div>
 </section>
 
@@ -1349,30 +1355,10 @@ def build_index(ready_count: int, audio_manifest: dict | None = None) -> None:
 </section>
 
 <section>
-  <h2>План на 14 дней</h2>
-  <div class="table-wrap">
-    <table class="plan-table">
-      <thead><tr><th>День</th><th>Что делать</th></tr></thead>
-      <tbody>{plan_rows}</tbody>
-    </table>
+  <h2>Все вопросы</h2>
+  <div class="qgroups">
+    {groups_html}
   </div>
-  <div class="note">
-    <strong>Правило дня:</strong> 15 минут читаешь материал → 15 минут отвечаешь по памяти →
-    30 минут практика → 10 минут карточки. Пропустил день — используй Д7 или Д14 как буфер,
-    а не пытайся догнать всё сразу.
-  </div>
-</section>
-
-<section>
-  <h2>Как отвечать, если знаешь мало</h2>
-  <ol>
-    <li><strong>Определение.</strong> «По определению, это...»</li>
-    <li><strong>Состав.</strong> «Можно выделить следующие компоненты...»</li>
-    <li><strong>Механизм.</strong> «Это работает следующим образом...»</li>
-    <li><strong>Пример.</strong> «Например...»</li>
-    <li><strong>Вывод.</strong> «Таким образом...»</li>
-  </ol>
-  <p>Подробнее — в <a href="materials/00_shablon_otveta.html">шаблоне ответа</a>.</p>
 </section>
 """
     search_index = build_search_index()
@@ -1382,7 +1368,7 @@ def build_index(ready_count: int, audio_manifest: dict | None = None) -> None:
         f"<script>{SEARCH_JS}</script>\n"
     )
     out = BASE / "index.html"
-    out.write_text(page_shell("Подготовка к экзамену по БД", "План и материалы", body, None), encoding="utf-8")
+    out.write_text(page_shell("Подготовка к экзамену по БД", "Ответы на вопросы", body, None), encoding="utf-8")
     print(f"  + {out.relative_to(BASE)} (поиск: {len(search_index)} разделов)")
 
 
@@ -1401,8 +1387,8 @@ def build_all() -> None:
         )
 
     body = (
-        "<h1>Материалы к экзамену по базам данных</h1>"
-        '<p class="lead">Основа — лекции. Дополнения помечены.</p>'
+        "<h1>Ответы на экзаменационные вопросы по дисциплине «Базы данных»</h1>"
+        '<p class="lead">26 вопросов по конспекту лекций lectures_update.pdf.</p>'
         f'<nav class="no-print"><h2 style="border-top:0;padding-top:0">Содержание</h2><ol>{"".join(toc)}</ol></nav>'
         + "".join(sections)
     )
